@@ -14,12 +14,12 @@ from api.v1.auth.config import SESSION_COOKIE_NAME
 from api.v1.auth.router import API_V1_AUTH_ROUTER
 from api.v1.auth.users import PASSWORD_HELPER
 from models.sql.api_key import ApiKey
-from models.sql.t0_cloud_provider import T0办公CloudProvider
+from models.sql.t0_office_cloud_provider import T0OfficeCloudProvider
 from models.sql.provider_settings import ProviderSettings
 from models.sql.user import User
 from services.database import get_async_session
-from services.t0_cloud import store_t0_credentials
-from utils.get_env import get_t0_oauth_issuer
+from services.t0_office_cloud import store_t0_office_credentials
+from utils.get_env import get_t0_office_oauth_issuer
 
 
 @pytest.fixture(autouse=True)
@@ -39,7 +39,7 @@ def _build_client(tmp_path, lifespan=None) -> tuple[TestClient, object]:
             await connection.run_sync(User.__table__.create)
             await connection.run_sync(ApiKey.__table__.create)
             await connection.run_sync(ProviderSettings.__table__.create)
-            await connection.run_sync(T0办公CloudProvider.__table__.create)
+            await connection.run_sync(T0OfficeCloudProvider.__table__.create)
 
     asyncio.run(create_user_table())
 
@@ -307,9 +307,9 @@ def test_admin_provider_settings_include_safe_global_t0_status(
     async def seed_provider():
         session_maker = async_sessionmaker(engine, expire_on_commit=False)
         async with session_maker() as session:
-            await store_t0_credentials(
+            await store_t0_office_credentials(
                 session,
-                issuer=get_t0_oauth_issuer(),
+                issuer=get_t0_office_oauth_issuer(),
                 subject="cloud-admin",
                 email="cloud-admin@example.com",
                 access_token="user.jwt.signature",

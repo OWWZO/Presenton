@@ -196,7 +196,7 @@ def _http_request(
     if forwarded_proto:
         headers.append((b"x-forwarded-proto", forwarded_proto.encode()))
     if mcp:
-        headers.append((b"x-t0-mcp-request", b"1"))
+        headers.append((b"x-t0-office-mcp-request", b"1"))
     return Request(
         {
             "type": "http",

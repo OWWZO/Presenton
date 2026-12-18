@@ -35,7 +35,7 @@ const LOCAL_PROVIDERS = ["ollama", "lmstudio"];
 const OTHER_PROVIDERS = Object.values(LLM_PROVIDERS).filter(
     (provider) =>
         provider.value !== "codex" &&
-        provider.value !== "T0Office" &&
+        provider.value !== "t0-office" &&
         !LOCAL_PROVIDERS.includes(provider.value)
 );
 const OTHER_PROVIDER_VALUES = new Set(OTHER_PROVIDERS.map((provider) => provider.value));
@@ -835,7 +835,7 @@ const T0Mode = ({
 
     const handleContinue = async () => {
         if (providerStep === 1) {
-            if (llmConfig.LLM === "T0Office") {
+            if (llmConfig.LLM === "t0-office") {
                 await handleT0Continue();
                 return;
             }
@@ -891,7 +891,7 @@ const T0Mode = ({
         try {
             setSavingConfig(true);
             const statusResponse = await fetch(
-                getApiUrl("/api/v1/auth/T0Office/status"),
+                getApiUrl("/api/v1/auth/t0-office/status"),
                 {
                     credentials: "include",
                     cache: "no-store",
@@ -907,16 +907,16 @@ const T0Mode = ({
                 );
                 return;
             }
-            const t0Config = { ...llmConfig, LLM: "T0Office" };
+            const t0Config = { ...llmConfig, LLM: "t0-office" };
             await handleSaveLLMConfig(t0Config);
             setLlmConfig(t0Config);
             trackEvent(MixpanelEvent.Onboarding_Step_Continued, {
                 from_step: "text_provider",
                 to_step: "generation",
-                provider: "T0Office",
+                provider: "t0-office",
             });
             trackEvent(MixpanelEvent.Onboarding_Completed, {
-                provider: "T0Office",
+                provider: "t0-office",
             });
             router.push('/upload');
         } catch (error) {
@@ -1091,7 +1091,7 @@ const T0Mode = ({
 
     return (
         <div className='w-full max-w-[660px] font-syne pb-10'>
-            <p className='px-2.5 py-0.5 w-fit text-[#7A5AF8] rounded-[50px]  border border-[#EDEEEF] text-[10px] font-medium mb-5 font-syne'>T0Office</p>
+            <p className='px-2.5 py-0.5 w-fit text-[#7A5AF8] rounded-[50px]  border border-[#EDEEEF] text-[10px] font-medium mb-5 font-syne'>T0 Office</p>
             <div className=''>
 
                 <h2 className='mb-4 text-black text-[26px] font-normal font-syne '>
@@ -1099,9 +1099,9 @@ const T0Mode = ({
                 </h2>
                 <p className='text-[#000000CC] text-xl font-normal font-syne'>
                     {providerStep === 1
-                        ? "Use your T0Office account, or configure your own AI providers."
+                        ? "Use your T0 Office account, or configure your own AI providers."
                         : providerStep === 2
-                            ? "Choose how T0Office creates visuals, or continue without image generation."
+                            ? "Choose how T0 Office creates visuals, or continue without image generation."
                             : "Add current web context to presentations, or continue with web search disabled."}
                 </p>
             </div>
@@ -1569,7 +1569,7 @@ const T0Mode = ({
                         </div>
                     )}
                 </div>
-                {llmConfig.LLM !== "T0Office" && (
+                {llmConfig.LLM !== "t0-office" && (
                     <div className="mt-5 w-full">
                         <AdvancedTextProviderSettings
                             config={llmConfig}
@@ -1764,8 +1764,8 @@ const T0Mode = ({
                     onClick={handleContinue}
                     className='border font-syne border-[#EDEEEF] bg-[#7C51F8]  rounded-[58px] px-5 py-2.5 text-white text-xs  font-semibold'>
                     {providerStep === 1
-                        ? llmConfig.LLM === "T0Office"
-                            ? "Continue with T0Office"
+                        ? llmConfig.LLM === "t0-office"
+                            ? "Continue with T0 Office"
                             : "Continue to image provider"
                         : providerStep === 2
                             ? llmConfig.DISABLE_IMAGE_GENERATION ? "Disable image generation & Continue" : "Continue to web search"

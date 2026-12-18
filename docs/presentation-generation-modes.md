@@ -1,6 +1,6 @@
 # Presentation generation modes
 
-T0办公 supports two presentation-generation workflows:
+T0 Office supports two presentation-generation workflows:
 
 - **Standard** uses predefined, fixed layouts for consistent and predictable
   results. It includes the outline-review step and supports built-in and custom
@@ -24,7 +24,7 @@ The default is `both`. An unset, empty, or unrecognized value also falls back
 to `both`. Values are case-insensitive and surrounding whitespace is ignored.
 
 > [!NOTE]
-> This setting configures the web UI and the tools exposed by T0办公's MCP
+> This setting configures the web UI and the tools exposed by T0 Office's MCP
 > server. It is not an authorization control for the underlying REST API.
 
 ## Configure Docker Compose
@@ -67,11 +67,11 @@ docker compose up -d --force-recreate production
 Pass the variable with `-e` when starting the container:
 
 ```bash
-docker run -it --name T0办公 \
+docker run -it --name T0 Office \
   -p 5001:80 \
   -e PRESENTATION_GENERATION_MODE=standard \
   -v "./app_data:/app_data" \
-  ghcr.io/T0办公/T0办公:latest
+  ghcr.io/owwzo/t0-office:latest
 ```
 
 Replace `standard` with `smart` or `both` as needed. If the container already
@@ -80,7 +80,7 @@ environment does not update a running container.
 
 ## Configure a source deployment
 
-Set the variable before starting T0办公:
+Set the variable before starting T0 Office:
 
 ```bash
 export PRESENTATION_GENERATION_MODE=both
@@ -96,7 +96,7 @@ server environment and is not a per-user preference.
 ## Choosing a mode
 
 - Choose `standard` when everyone should use fixed layouts, review outlines,
-  or work with T0办公 templates.
+  or work with T0 Office templates.
 - Choose `smart` when everyone should use adaptive layouts and proceed directly
   to streamed presentation generation.
 - Choose `both` when users should decide per presentation. This is the most
@@ -104,7 +104,7 @@ server environment and is not a per-user preference.
 
 ## Verify the configuration
 
-After restarting T0办公, open the presentation creation page:
+After restarting T0 Office, open the presentation creation page:
 
 - With `both`, a **Standard** or **Smart** mode button appears above the prompt.
 - With `standard`, no mode button appears and generation follows the Standard
@@ -131,4 +131,4 @@ recognized; any other value falls back to `both`.
 ### Templates disappeared
 
 This is expected in `smart` mode. Select `standard` or `both` and restart
-T0办公 to restore template and custom-template features.
+T0 Office to restore template and custom-template features.

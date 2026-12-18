@@ -58,7 +58,7 @@ class GenerateSmartPresentationRequest(BaseModel):
     include_title_slide: bool = True
     files: Optional[List[str]] = Field(
         default=None,
-        description="Previously uploaded T0办公 file paths",
+        description="Previously uploaded T0 Office file paths",
     )
     community_design_ids: Optional[List[int]] = None
     export_as: Literal["pptx", "pdf"] = "pptx"

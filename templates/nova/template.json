@@ -22041,7 +22041,7 @@
                           "name": "metric_chart_icon",
                           "is_icon": true,
                           "icon_type": "fill",
-                          "__presenton_manual_position": true,
+                          "__t0_manual_position": true,
                           "position": {
                             "x": 232.52,
                             "y": 13.75
@@ -22188,7 +22188,7 @@
                               "name": "metric_chart_icon",
                               "is_icon": true,
                               "icon_type": "fill",
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 232.53,
                                 "y": 16.05
@@ -22338,7 +22338,7 @@
                               "name": "metric_chart_icon",
                               "is_icon": true,
                               "icon_type": "fill",
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 232.53,
                                 "y": 4.59
@@ -41220,7 +41220,7 @@
                           "name": "metric_chart_icon",
                           "is_icon": true,
                           "icon_type": "fill",
-                          "__presenton_manual_position": true,
+                          "__t0_manual_position": true,
                           "position": {
                             "x": 232.52,
                             "y": 13.75
@@ -41367,7 +41367,7 @@
                               "name": "metric_chart_icon",
                               "is_icon": true,
                               "icon_type": "fill",
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 232.53,
                                 "y": 16.05
@@ -41517,7 +41517,7 @@
                               "name": "metric_chart_icon",
                               "is_icon": true,
                               "icon_type": "fill",
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 232.53,
                                 "y": 4.59

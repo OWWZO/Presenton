@@ -36,15 +36,15 @@ def test_other_app_data_prefixes_still_require_auth():
     assert middleware._requires_auth("/app_data/exports/deck.pdf") is True
 
 
-def test_t0_provider_endpoints_require_a_local_session():
+def test_t0_office_provider_endpoints_require_a_local_session():
     middleware = SessionAuthMiddleware(app=None)
 
-    assert middleware._requires_auth("/api/v1/auth/t0/status") is True
-    assert middleware._requires_auth("/api/v1/auth/t0/device/start") is True
-    assert middleware._requires_auth("/api/v1/auth/t0/device/poll") is True
+    assert middleware._requires_auth("/api/v1/auth/t0-office/status") is True
+    assert middleware._requires_auth("/api/v1/auth/t0-office/device/start") is True
+    assert middleware._requires_auth("/api/v1/auth/t0-office/device/poll") is True
 
 
-def test_auth_disabled_runtime_still_checks_t0_cloud_proxy(monkeypatch):
+def test_auth_disabled_runtime_still_checks_t0_office_cloud_proxy(monkeypatch):
     captured = {}
 
     class SessionContext:
@@ -65,7 +65,7 @@ def test_auth_disabled_runtime_still_checks_t0_cloud_proxy(monkeypatch):
     monkeypatch.setattr(middlewares, "async_session_maker", SessionContext)
     monkeypatch.setattr(
         middlewares,
-        "maybe_proxy_t0_cloud_request",
+        "maybe_proxy_t0_office_cloud_request",
         proxy,
     )
 
@@ -136,7 +136,7 @@ def test_template_generation_routes_allow_authenticated_normal_users(monkeypatch
     monkeypatch.setattr(middlewares, "async_session_maker", SessionContext)
     monkeypatch.setattr(middlewares, "resolve_request_principal", resolve_principal)
     monkeypatch.setattr(
-        middlewares, "maybe_proxy_t0_cloud_request", no_cloud_proxy
+        middlewares, "maybe_proxy_t0_office_cloud_request", no_cloud_proxy
     )
     request = Request(
         {
@@ -245,7 +245,7 @@ def test_custom_provider_discovery_requires_admin_browser_session(monkeypatch, p
     monkeypatch.setattr(middlewares, "is_disable_auth_enabled", lambda: disabled)
     monkeypatch.setattr(middlewares, "async_session_maker", SessionContext)
     monkeypatch.setattr(middlewares, "resolve_request_principal", resolve_principal)
-    monkeypatch.setattr(middlewares, "maybe_proxy_t0_cloud_request", no_cloud_proxy)
+    monkeypatch.setattr(middlewares, "maybe_proxy_t0_office_cloud_request", no_cloud_proxy)
     request = Request({"type": "http", "method": request_method, "scheme": "http", "path": path,
                        "query_string": b"", "headers": [], "client": ("127.0.0.1", 1234),
                        "server": ("127.0.0.1", 5001)})

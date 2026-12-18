@@ -162,7 +162,7 @@ class ExportTaskService:
         env["APP_DATA_DIRECTORY"] = app_data_directory
 
         temp_directory = get_temp_directory_env() or os.path.join(
-            tempfile.gettempdir(), "t0"
+            tempfile.gettempdir(), "t0-office"
         )
         owner_id = get_current_owner_id()
         if owner_id is not None:
@@ -242,13 +242,16 @@ class ExportTaskService:
     @staticmethod
     def _resolve_trusted_runtime_path(path_or_url: str) -> str | None:
         parsed = urlparse(path_or_url)
-        candidate = unquote(parsed.path) if parsed.scheme else path_or_url
+        if parsed.scheme in ("http", "https"):
+            candidate = unquote(parsed.path)
+        else:
+            candidate = path_or_url
         if parsed.scheme == "file" and os.name == "nt" and candidate.startswith("/"):
             candidate = candidate[1:]
 
         allowed_roots = [
             get_app_data_directory_env(),
-            get_temp_directory_env() or os.path.join(tempfile.gettempdir(), "t0"),
+            get_temp_directory_env() or os.path.join(tempfile.gettempdir(), "t0-office"),
         ]
         try:
             resolved = os.path.realpath(os.path.abspath(candidate))
@@ -277,12 +280,12 @@ class ExportTaskService:
 
     @staticmethod
     def _permission_roots() -> list[str | None]:
-        return [get_app_data_directory_env(), get_temp_directory_env() or os.path.join(tempfile.gettempdir(), "t0")]
+        return [get_app_data_directory_env(), get_temp_directory_env() or os.path.join(tempfile.gettempdir(), "t0-office")]
 
     @staticmethod
     def _create_task_paths() -> tuple[str, str, str]:
         temp_root = get_temp_directory_env() or os.path.join(
-            tempfile.gettempdir(), "t0"
+            tempfile.gettempdir(), "t0-office"
         )
         owner_id = get_current_owner_id()
         if owner_id is not None:

@@ -1620,8 +1620,8 @@ async def regenerate_smart_presentation(
     if not presentation:
         raise HTTPException(404, "Presentation not found")
     settings = await get_provider_settings(sql_session)
-    if settings.get("LLM") == "t0":
-        raise HTTPException(400, "T0办公 Cloud does not support regeneration")
+    if settings.get("LLM") == "t0-office":
+        raise HTTPException(400, "T0 Office Cloud does not support regeneration")
     if (
         presentation.generation_mode != "smart"
         or not _presentation_response_data(presentation)["can_regenerate"]

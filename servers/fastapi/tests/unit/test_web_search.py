@@ -91,7 +91,7 @@ def test_format_web_search_context_excludes_source_urls():
     context = web_search.format_web_search_context(
         [
             web_search.WebSearchResult(
-                title="T0办公",
+                title="T0 Office",
                 url="https://example.com/t0",
                 snippet=(
                     "Presentation generation [6][7] with "
@@ -178,7 +178,7 @@ def test_search_web_logs_provider_and_clamps_max_results(monkeypatch, caplog):
         captured.update(query=query, limit=limit)
         return [
             web_search.WebSearchResult(
-                title="T0办公",
+                title="T0 Office",
                 url="https://example.com/t0",
             )
     ]
@@ -216,7 +216,7 @@ def test_exa_search_requests_highlights_and_maps_results(monkeypatch):
             return {
                 "results": [
                     {
-                        "title": "T0办公",
+                        "title": "T0 Office",
                         "url": "https://example.com/t0",
                         "highlights": ["AI presentations.", "Open source."],
                     },
@@ -251,7 +251,7 @@ def test_exa_search_requests_highlights_and_maps_results(monkeypatch):
     }
     assert results == [
         web_search.WebSearchResult(
-            title="T0办公",
+            title="T0 Office",
             url="https://example.com/t0",
             snippet="AI presentations. Open source.",
         ),

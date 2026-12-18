@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./readme_assets/images/t0-office-logo.svg" alt="T0办公" width="180" />
+  <img src="./readme_assets/images/t0-office-logo.svg" alt="T0 Office" width="180" />
 </p>
 
 <p align="center">
@@ -15,15 +15,15 @@
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat" alt="Platform" />
 </p>
 
-# T0办公：本地优先的 AI 演示文稿生成与表达平台
+# T0 Office：本地优先的 AI 演示文稿生成与表达平台
 
-**T0办公（T0 Office）**是一款面向个人与中小团队的本地优先 AI 演示文稿平台。输入一句话、上传一份文档或基于已有 PPT，就能生成第一版可用演示文稿，再在可视化编辑器中反复修改，最终导出完全可编辑的 PPTX 或 PDF。
+**T0 Office**是一款面向个人与中小团队的本地优先 AI 演示文稿平台。输入一句话、上传一份文档或基于已有 PPT，就能生成第一版可用演示文稿，再在可视化编辑器中反复修改，最终导出完全可编辑的 PPTX 或 PDF。
 
 项目名中的“T0”寓意把用户从零散素材和繁琐排版中解放出来，用最低的启动成本直接抵达“第一版可用演示文稿”。
 
 > **一句话定位：** 输入想法或文档，在本地生成一份好看、可改、可导出的演示文稿。
 
-T0办公由陈文主导设计与开发，围绕演示文稿创作中的真实痛点，设计了本地优先、模型自选、模板资产化和可视化编辑的一体化工作流。
+T0 Office围绕演示文稿创作中的真实痛点，设计了本地优先、模型自选、模板资产化和可视化编辑的一体化工作流。
 
 [▶ 查看演示](./readme_assets/t0-office-demo.mp4)
 
@@ -35,7 +35,7 @@ T0办公由陈文主导设计与开发，围绕演示文稿创作中的真实痛
 - **生成不是终点**：所有生成结果都进入可视化编辑器，支持拖拽、缩放、改字、换图、图表编辑与 AI 对话改稿。
 - **可编辑交付**：导出可继续编辑的 PowerPoint（`.pptx`）与 PDF，而不是不可修改的图片快照。
 - **多端与可集成**：提供 Electron 桌面端、Docker 私有部署、REST API、异步任务、Webhook 与 MCP 服务。
-- **源码开放**：项目按 Apache 2.0 许可证发布，便于查看、修改和二次开发。
+- **源码开放**：项目按 Apache 2.0 许可证发布，便于查看和修改源码。
 
 ## 🎯 目标用户
 
@@ -48,7 +48,7 @@ T0办公由陈文主导设计与开发，围绕演示文稿创作中的真实痛
 
 ## 🔧 核心功能
 
-T0办公围绕“准备 → 生成 → 编辑 → 交付 → 沉淀”组织功能：
+T0 Office围绕“准备 → 生成 → 编辑 → 交付 → 沉淀”组织功能：
 
 1. **新建演示与配置**：输入提示词，或上传 DOCX、PPTX、XLSX、PDF、TXT、图片等文档，配置页数、语言、语气、详略和模板，并在标准/智能模式之间切换。
 2. **大纲生成与确认**：流式生成大纲，支持逐页要点编辑、拖拽排序、重新生成，再进入幻灯片生成。
@@ -64,15 +64,15 @@ T0办公围绕“准备 → 生成 → 编辑 → 交付 → 沉淀”组织功�
 ## 🖥️ 界面预览
 
 <p align="center">
-  <img src="./readme_assets/images/banner_bg.gif" alt="T0办公 AI 演示生成与编辑流程" />
+  <img src="./readme_assets/images/banner_bg.gif" alt="T0 Office AI 演示生成与编辑流程" />
 </p>
 
 <p align="center">
-  <img src="./readme_assets/images/drag-and-edit.gif" alt="T0办公幻灯片拖拽编辑" />
+  <img src="./readme_assets/images/drag-and-edit.gif" alt="T0 Office幻灯片拖拽编辑" />
 </p>
 
 <p align="center">
-  <img src="./readme_assets/images/features.png" alt="T0办公功能：自定义设计、AI 生成、自带模型密钥、内置模板" />
+  <img src="./readme_assets/images/features.png" alt="T0 Office功能：自定义设计、AI 生成、自带模型密钥、内置模板" />
 </p>
 
 <p align="center">
@@ -127,7 +127,7 @@ docker compose up production
 T0_OFFICE_HTTP_HOST_PORT=8080 docker compose up production
 ```
 
-也可以直接使用已发布的 T0办公镜像：
+也可以直接使用已发布的 T0 Office镜像：
 
 ```bash
 docker run -it --name t0-office -p 5001:80 -v "./app_data:/app_data" ghcr.io/owwzo/t0-office:latest
@@ -201,7 +201,7 @@ docker run -it --name t0-office -p 5001:80 \
 
 ## 🔌 API 与 MCP
 
-T0办公提供 REST API 与 MCP（Streamable HTTP）端点。启用认证后，REST 与 MCP 使用同一种由管理员创建的用户级 API Key。
+T0 Office提供 REST API 与 MCP（Streamable HTTP）端点。启用认证后，REST 与 MCP 使用同一种由管理员创建的用户级 API Key。
 
 ```json
 {
@@ -238,7 +238,7 @@ API Key 的前缀属于运行协议的一部分，部署和调用时应保持一
 ## 📁 项目结构
 
 ```text
-T0办公/
+T0 Office/
 ├── servers/nextjs/       # Next.js 前端与编辑器
 ├── servers/fastapi/      # FastAPI 后端、生成流程与 API
 ├── electron/             # Electron 桌面应用
@@ -250,4 +250,4 @@ T0办公/
 
 ## 📄 许可证
 
-T0办公依据 [Apache License 2.0](./LICENSE) 发布；第三方组件的版权与许可声明随项目一并保留。
+T0 Office依据 [Apache License 2.0](./LICENSE) 发布；第三方组件的版权与许可声明随项目一并保留。

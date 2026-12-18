@@ -26,13 +26,13 @@ from models.sql.user import User
 from models.sql.api_key import ApiKey
 from services.database import get_async_session
 from services.provider_settings import get_provider_settings, save_provider_settings
-from services.t0_cloud import get_t0_provider, has_cloud_credentials
+from services.t0_office_cloud import get_t0_office_provider, has_cloud_credentials
 from services.api_keys import issue_api_key, reveal_api_key
 from utils.datetime_utils import get_current_utc_datetime
 from utils.get_env import (
     get_app_data_directory_env,
     get_temp_directory_env,
-    get_t0_oauth_issuer,
+    get_t0_office_oauth_issuer,
     is_disable_auth_enabled,
 )
 from utils.user_config import update_env_with_user_config
@@ -147,7 +147,7 @@ async def read_provider_settings(
     session: AsyncSession = Depends(get_async_session),
 ) -> dict[str, Any]:
     settings = await get_provider_settings(session)
-    provider = await get_t0_provider(session, get_t0_oauth_issuer())
+    provider = await get_t0_office_provider(session, get_t0_office_oauth_issuer())
     return {
         **settings,
         "T0_OFFICE_CONNECTED": has_cloud_credentials(provider),
@@ -255,7 +255,7 @@ async def delete_user(
         os.path.join(get_app_data_directory_env(), "uploads", "users"),
         os.path.join(get_app_data_directory_env(), "pptx-to-html", "users"),
         os.path.join(get_app_data_directory_env(), "pptx-to-json", "users"),
-        get_temp_directory_env() or "/tmp/t0",
+        get_temp_directory_env() or "/tmp/t0-office",
     )
     for root in roots:
         owned_dir = os.path.realpath(os.path.join(root, str(user_id)))

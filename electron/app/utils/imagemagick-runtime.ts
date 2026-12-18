@@ -19,7 +19,7 @@ type ImageMagickRuntimeManifest = {
   kind?: string;
 };
 
-const RUNTIME_MANIFEST_NAME = "T0办公-runtime.json";
+const RUNTIME_MANIFEST_NAME = "T0 Office-runtime.json";
 
 function runVersion(command: string, homeDir = path.dirname(command)): string | null {
   const result = spawnSync(command, ["-version"], {

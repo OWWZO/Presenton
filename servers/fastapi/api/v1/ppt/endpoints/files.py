@@ -54,7 +54,7 @@ class McpFilesUploadResponse(BaseModel):
     file_paths: list[str] = Field(
         min_length=1,
         description=(
-            "T0办公-owned file paths. Pass this exact array as files to Standard "
+            "T0 Office-owned file paths. Pass this exact array as files to Standard "
             "or Smart presentation generation."
         ),
     )

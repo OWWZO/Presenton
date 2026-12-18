@@ -1,6 +1,6 @@
 # macOS Development & Distribution
 
-Guides for building and signing the T0办公 Electron app on macOS.
+Guides for building and signing the T0 Office Electron app on macOS.
 
 | Guide | Description |
 |-------|-------------|
@@ -35,11 +35,11 @@ Output is written to `electron/dist/`. The default macOS target is a DMG built v
 For public releases outside the Mac App Store, use the signed and notarized direct distribution flow:
 
 ```bash
-export APPLE_KEYCHAIN_PROFILE="T0办公-notary"
+export APPLE_KEYCHAIN_PROFILE="T0 Office-notary"
 npm run build:all:mac:signed
 ```
 
-That assumes the release Mac already has a **Developer ID Application** certificate and a stored `notarytool` profile named `T0办公-notary`. See [Direct distribution](./direct-distribution.md) for the exact one-time setup and verification commands.
+That assumes the release Mac already has a **Developer ID Application** certificate and a stored `notarytool` profile named `T0 Office-notary`. See [Direct distribution](./direct-distribution.md) for the exact one-time setup and verification commands.
 
 **Build for the Mac App Store**
 

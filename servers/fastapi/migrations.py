@@ -142,7 +142,7 @@ def _infer_revision_from_schema(
             inspector, "template_v2", "theme"
         ):
             return REVISION_TEMPLATE_V2_THEME
-        if "t0_cloud_provider" in tables:
+        if "t0_office_cloud_provider" in tables:
             return REVISION_T0_OFFICE_CLOUD_PROVIDER
         if "presentations" in tables and _has_column(
             inspector, "presentations", "generation_mode"
@@ -309,7 +309,7 @@ def _is_unversioned_populated_database(database_url: str) -> bool:
         "user",
         "access_tokens",
         "provider_settings",
-        "t0_cloud_provider",
+        "t0_office_cloud_provider",
     }
     engine = create_engine(database_url)
     try:

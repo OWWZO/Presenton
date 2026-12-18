@@ -1,5 +1,5 @@
 /**
- * Docker / startup terminal banner for T0办公.
+ * Docker / startup terminal banner for T0 Office.
  * Renders a compact brand logo + startup status.
  */
 
@@ -47,7 +47,7 @@ function styleAsciiArt(rawAscii) {
 
 function loadAsciiBanner() {
   const thisDir = path.dirname(fileURLToPath(import.meta.url));
-  const asciiPath = path.join(thisDir, "T0办公-ascii.txt");
+  const asciiPath = path.join(thisDir, "T0 Office-ascii.txt");
 
   try {
     const raw = fs.readFileSync(asciiPath, "utf8").trimEnd();
@@ -87,7 +87,7 @@ function padVis(styled, width) {
  * @param {number} [opts.fastapiPort]
  * @param {string} [opts.hostHttpPort] — host-published HTTP port (docker -p HOST:80). Default from env or "5001".
  */
-export function printT0办公StartupBanner(opts = {}) {
+export function printT0OfficeStartupBanner(opts = {}) {
   const mode = opts.mode === "development" ? "development" : "production";
   const nextPort = opts.nextPort ?? 3000;
   const fastapiPort = opts.fastapiPort ?? 8000;
@@ -110,16 +110,7 @@ export function printT0办公StartupBanner(opts = {}) {
 
   const title = [
     "",
-    BOLD + fgRgb(138, 99, 255, "   Open Source AI Presentation Generator"),
-    ...(mode === "development"
-      ? [
-          "   " +
-            accent("Love the Project?  ") +
-            brand("Star us on github: ") +
-            BOLD +
-            fgRgb(224, 218, 255, "https://github.com/T0办公/T0办公"),
-        ]
-      : []),
+    BOLD + fgRgb(138, 99, 255, "   AI Presentation Generator"),
     muted("   ─────────────────────────────────────────────────────────"),
     "",
   ].join("\n");
@@ -170,7 +161,7 @@ export function printT0办公StartupBanner(opts = {}) {
           pipe(
             padVis(
               "  " +
-                muted("Open T0办公:     ") +
+                muted("Open T0 Office:     ") +
                 BOLD +
                 fgRgb(255, 255, 255, publicUrl),
               W,
@@ -183,7 +174,7 @@ export function printT0办公StartupBanner(opts = {}) {
     ...summaryLines,
     boxBottom,
     "",
-    "   " + muted("Made with ❤️  by the T0办公 team"),
+    "   " + muted("Made with ❤️  by the T0 Office team"),
   ].join("\n");
 
   const bannerHeader = iconBlock ? `${iconBlock}\n` : "";

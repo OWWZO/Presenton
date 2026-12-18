@@ -11,7 +11,7 @@ import uuid
 class TempFileService:
 
     def __init__(self):
-        self.base_dir = get_temp_directory_env() or "/tmp/t0"
+        self.base_dir = get_temp_directory_env() or "/tmp/t0-office"
         self.cleanup_base_dir()
         os.makedirs(self.base_dir, exist_ok=True)
 

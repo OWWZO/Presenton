@@ -1,5 +1,5 @@
 $root = Split-Path -Parent $PSScriptRoot
-$scheduledTaskName = 'T0办公DevClean'
+$scheduledTaskName = 'T0OfficeDevClean'
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $outLog = Join-Path $PSScriptRoot "dev-out-$stamp.log"
 $errLog = Join-Path $PSScriptRoot "dev-err-$stamp.log"
@@ -16,8 +16,8 @@ while ($currentProcessId -and $currentProcessId -notin $ancestorIds) {
 $processIds = @(
   Get-CimInstance Win32_Process |
     Where-Object {
-      ($_.Name -eq 'electron.exe' -and $_.ExecutablePath -eq 'D:\T0办公\electron\node_modules\electron\dist\electron.exe') -or
-      ($_.CommandLine -match 'D:\\T0办公\\servers\\nextjs\\node_modules\\next\\dist\\server\\lib\\start-server\.js') -or
+      ($_.Name -eq 'electron.exe' -and $_.ExecutablePath -eq 'D:\T0 Office\electron\node_modules\electron\dist\electron.exe') -or
+      ($_.CommandLine -match 'D:\\T0 Office\\servers\\nextjs\\node_modules\\next\\dist\\server\\lib\\start-server\.js') -or
       ($_.CommandLine -match 'next dev .*-p \d+') -or
       ($_.CommandLine -match 'server\.py --port \d+ --reload true')
     } |
@@ -46,5 +46,5 @@ $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(-1)
 Register-ScheduledTask -TaskName $scheduledTaskName -Action $action -Trigger $trigger -Settings $settings -RunLevel Limited -Force | Out-Null
 Start-ScheduledTask -TaskName $scheduledTaskName
 
-Write-Host "T0办公 is starting. Logs: $outLog"
+Write-Host "T0 Office is starting. Logs: $outLog"
 

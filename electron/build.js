@@ -10,7 +10,7 @@ const {
   validateExportRuntime,
 } = require("../scripts/sync-presentation-export.cjs")
 
-const APP_ID = "com.T0办公.T0办公"
+const APP_ID = "com.t0office.t0office"
 const TEAM_ID = "S6W5C54KL6"
 const macTarget = process.env.T0_OFFICE_MAC_TARGET
 const isMasBuild = macTarget === "mas" || macTarget === "mas-dev"
@@ -239,7 +239,7 @@ async function signDirectMacApp(signOptions) {
 
 function installCodesignTimestampRetry() {
   const osxSignUtil = require("@electron/osx-sign/dist/cjs/util.js")
-  if (osxSignUtil.execFileAsync.__T0办公TimestampRetryInstalled) {
+  if (osxSignUtil.execFileAsync.__t0OfficeTimestampRetryInstalled) {
     return
   }
 
@@ -270,7 +270,7 @@ function installCodesignTimestampRetry() {
     }
   }
 
-  execFileAsyncWithTimestampRetry.__T0办公TimestampRetryInstalled = true
+  execFileAsyncWithTimestampRetry.__t0OfficeTimestampRetryInstalled = true
   osxSignUtil.execFileAsync = execFileAsyncWithTimestampRetry
 }
 
@@ -487,10 +487,10 @@ function assertCodesignCanUseIdentity(identity) {
     return
   }
 
-  const tempDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "T0办公-codesign-"))
+  const tempDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "T0 Office-codesign-"))
   const tempFile = path.join(tempDir, "preflight")
   try {
-    fs.writeFileSync(tempFile, "T0办公 MAS signing preflight\n")
+    fs.writeFileSync(tempFile, "T0 Office MAS signing preflight\n")
     execFileSync(
       "codesign",
       ["--force", "--sign", identity, "--timestamp=none", tempFile],
@@ -623,10 +623,10 @@ function assertDirectMacNotarizationCredentials() {
 }
 
 function assertCodesignCanUseDirectIdentity(identity) {
-  const tempDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "T0办公-codesign-"))
+  const tempDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "T0 Office-codesign-"))
   const tempFile = path.join(tempDir, "preflight")
   try {
-    fs.writeFileSync(tempFile, "T0办公 direct macOS signing preflight\n")
+    fs.writeFileSync(tempFile, "T0 Office direct macOS signing preflight\n")
     execFileSync(
       "codesign",
       ["--force", "--sign", identity, "--options", "runtime", tempFile],
@@ -687,7 +687,7 @@ function collectMissingBundleResources(resourcesRoot) {
     resourcesRoot,
     "export",
     "node_modules",
-    "@T0办公",
+    "@t0-office",
     "export-core",
     "dist",
     "index.js"
@@ -873,14 +873,14 @@ function findDirectoriesNamed(root, name) {
 
 const config = {
   appId: APP_ID,
-  productName: "T0办公",
+  productName: "T0 Office",
   asar: true,
   asarUnpack: [
     "resources/**",
     // LiteParse runs from FastAPI via Electron-as-Node and needs real package dirs.
     "node_modules/**",
   ],
-  copyright: "Copyright © 2026 T0办公",
+  copyright: "Copyright © 2026 T0 Office",
   directories: {
     output: "dist",
     buildResources: "build",
@@ -898,7 +898,7 @@ const config = {
   ],
   afterPack,
   mac: {
-    artifactName: "T0办公-${version}.${ext}",
+    artifactName: "T0-Office-${version}.${ext}",
     target: [macTarget || "dmg"],
     category: "public.app-category.productivity",
     hardenedRuntime: !isMasBuild,
@@ -937,7 +937,7 @@ const config = {
     additionalArguments: masSigningExtraArgs,
   },
   linux: {
-    artifactName: "T0办公-${version}.${ext}",
+    artifactName: "T0-Office-${version}.${ext}",
     target: ["AppImage", "deb"],
     icon: "build/icons",
     category: "Office",
@@ -948,8 +948,8 @@ const config = {
   win: {
     target: ["nsis", "appx"],
     icon: "build/icon.ico",
-    artifactName: "T0办公-${version}.${ext}",
-    executableName: "T0办公",
+    artifactName: "T0-Office-${version}.${ext}",
+    executableName: "T0 Office",
   },
   nsis: {
     oneClick: false,
@@ -961,19 +961,19 @@ const config = {
     installerHeaderIcon: "build/icon.ico",
     createDesktopShortcut: true,
     createStartMenuShortcut: true,
-    shortcutName: "T0办公",
-    uninstallDisplayName: "T0办公",
+    shortcutName: "T0 Office",
+    uninstallDisplayName: "T0 Office",
   },
   dmg: {
     sign: shouldSignDirectMacDmg,
     size: "2300m",
   },
   appx: {
-    identityName: "T0办公AI.T0办公",
+    identityName: "T0Office.T0Office",
     publisher: "CN=8A2C57B5-F1C6-473A-93EE-2E9B72134341",
-    displayName: "T0办公",
-    publisherDisplayName: "T0办公 Inc.",
-    applicationId: "T0办公AI.T0办公",
+    displayName: "T0 Office",
+    publisherDisplayName: "T0 Office Inc.",
+    applicationId: "T0Office.T0Office",
     
   },
 }

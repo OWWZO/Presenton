@@ -19,7 +19,7 @@ function installedVersion(root) {
   const packagePath = path.join(
     root,
     "node_modules",
-    "@T0办公",
+    "@t0-office",
     "export-core",
     "package.json",
   );

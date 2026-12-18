@@ -9,7 +9,7 @@ const { updateUserConfigFile, readUserConfigFile } = require("../app_dist/utils/
 
 const posix = { skip: typeof process.getuid !== "function" ? "POSIX ownership/modes" : false };
 let directory;
-test.before(() => { directory = fs.mkdtempSync(path.join(os.tmpdir(), "T0办公-private-storage-")); });
+test.before(() => { directory = fs.mkdtempSync(path.join(os.tmpdir(), "T0 Office-private-storage-")); });
 test.after(() => { fs.rmSync(directory, { recursive: true, force: true }); });
 const mode = (file) => fs.statSync(file).mode & 0o777;
 
@@ -59,7 +59,7 @@ test("a private home keeps existing data safe below a group-writable config dire
   const configBase = path.join(home, ".config");
   fs.mkdirSync(configBase);
   fs.chmodSync(configBase, 0o770);
-  const userData = path.join(configBase, "T0办公 Open Source");
+  const userData = path.join(configBase, "T0 Office");
   fs.mkdirSync(userData);
   const config = path.join(userData, "userConfig.json");
   fs.writeFileSync(config, JSON.stringify({ token: "existing" }));

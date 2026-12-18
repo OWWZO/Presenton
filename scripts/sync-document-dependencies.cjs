@@ -4,7 +4,7 @@ const { createHash } = require("node:crypto");
 const { execFileSync, spawnSync } = require("node:child_process");
 
 const CRITICAL_PACKAGES = ["@llamaindex/liteparse", "sharp", "zod", "axios", "form-data", "follow-redirects"];
-const MARKER = ".T0办公-document-lock.sha256";
+const MARKER = ".T0 Office-document-lock.sha256";
 
 function criticalVersionsMatch(directory, lock) {
   return Object.entries(lock.packages || {}).every(([relative, entry]) => {

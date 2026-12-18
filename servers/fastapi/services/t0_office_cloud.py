@@ -12,13 +12,13 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.v1.auth.config import get_or_create_auth_secret
-from models.sql.t0_cloud_provider import T0办公CloudProvider
+from models.sql.t0_office_cloud_provider import T0OfficeCloudProvider
 from utils.datetime_utils import get_current_utc_datetime
 
 GLOBAL_PROVIDER_ID = 1
 
 
-class T0办公CloudError(RuntimeError):
+class T0OfficeCloudError(RuntimeError):
     def __init__(self, status_code: int, detail: str) -> None:
         super().__init__(detail)
         self.status_code = status_code
@@ -41,9 +41,9 @@ def _decrypt_token(token: str | None) -> str | None:
     try:
         return _token_cipher().decrypt(token.encode("utf-8")).decode("utf-8")
     except (InvalidToken, ValueError) as exc:
-        raise T0办公CloudError(
+        raise T0OfficeCloudError(
             401,
-            "Stored T0办公 credentials cannot be decrypted; reconnect the account",
+            "Stored T0 Office credentials cannot be decrypted; reconnect the account",
         ) from exc
 
 
@@ -53,7 +53,7 @@ def _as_utc(value: datetime) -> datetime:
     return value.astimezone(UTC)
 
 
-def has_cloud_credentials(provider: T0办公CloudProvider | None) -> bool:
+def has_cloud_credentials(provider: T0OfficeCloudProvider | None) -> bool:
     if (
         not provider
         or not provider.access_token_encrypted
@@ -66,22 +66,22 @@ def has_cloud_credentials(provider: T0办公CloudProvider | None) -> bool:
     )
 
 
-async def get_t0_provider(
+async def get_t0_office_provider(
     session: AsyncSession,
     issuer: str,
     *,
     for_update: bool = False,
-) -> T0办公CloudProvider | None:
-    statement = select(T0办公CloudProvider).where(
-        T0办公CloudProvider.id == GLOBAL_PROVIDER_ID,
-        T0办公CloudProvider.issuer == issuer,
+) -> T0OfficeCloudProvider | None:
+    statement = select(T0OfficeCloudProvider).where(
+        T0OfficeCloudProvider.id == GLOBAL_PROVIDER_ID,
+        T0OfficeCloudProvider.issuer == issuer,
     )
     if for_update:
         statement = statement.with_for_update()
     return await session.scalar(statement)
 
 
-async def store_t0_credentials(
+async def store_t0_office_credentials(
     session: AsyncSession,
     *,
     issuer: str,
@@ -89,14 +89,14 @@ async def store_t0_credentials(
     email: str,
     access_token: str,
     expires_in: int,
-) -> T0办公CloudProvider:
+) -> T0OfficeCloudProvider:
     provider = await session.get(
-        T0办公CloudProvider,
+        T0OfficeCloudProvider,
         GLOBAL_PROVIDER_ID,
         with_for_update=True,
     )
     if provider is None:
-        provider = T0办公CloudProvider(
+        provider = T0OfficeCloudProvider(
             id=GLOBAL_PROVIDER_ID,
             issuer=issuer,
             subject=subject,
@@ -127,19 +127,19 @@ async def get_valid_t0_access_token(
     session: AsyncSession,
     *,
     issuer: str,
-) -> tuple[str, T0办公CloudProvider]:
-    provider = await get_t0_provider(session, issuer)
+) -> tuple[str, T0OfficeCloudProvider]:
+    provider = await get_t0_office_provider(session, issuer)
     if not has_cloud_credentials(provider):
-        raise T0办公CloudError(401, "Connect the global T0办公 provider first")
+        raise T0OfficeCloudError(401, "Connect the global T0 Office provider first")
     assert provider is not None
 
     access_token = _decrypt_token(provider.access_token_encrypted)
     if not access_token:
-        raise T0办公CloudError(401, "Reconnect your T0办公 account")
+        raise T0OfficeCloudError(401, "Reconnect your T0 Office account")
     return access_token, provider
 
 
-async def open_t0_cloud_response(
+async def open_t0_office_cloud_response(
     session: AsyncSession,
     *,
     issuer: str,
@@ -176,9 +176,9 @@ async def open_t0_cloud_response(
             return client, response
         except httpx.HTTPError as exc:
             await client.aclose()
-            raise T0办公CloudError(
+            raise T0OfficeCloudError(
                 502,
-                "Could not connect to the T0办公 cloud API",
+                "Could not connect to the T0 Office cloud API",
             ) from exc
 
     return await send(access_token)
@@ -186,13 +186,13 @@ async def open_t0_cloud_response(
 
 async def revoke_and_clear_t0_provider(
     session: AsyncSession,
-    provider: T0办公CloudProvider,
+    provider: T0OfficeCloudProvider,
     provider_request: Callable[..., Awaitable[httpx.Response]] | None = None,
 ) -> None:
     access_token: str | None
     try:
         access_token = _decrypt_token(provider.access_token_encrypted)
-    except T0办公CloudError:
+    except T0OfficeCloudError:
         access_token = None
 
     if access_token:

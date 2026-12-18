@@ -4,8 +4,8 @@ import httpx
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from models.sql.t0_cloud_provider import T0办公CloudProvider
-from services import t0_cloud
+from models.sql.t0_office_cloud_provider import T0OfficeCloudProvider
+from services import t0_office_cloud
 
 
 def test_t0_jwt_is_encrypted_and_used_server_side(monkeypatch, tmp_path):
@@ -43,14 +43,14 @@ def test_t0_jwt_is_encrypted_and_used_server_side(monkeypatch, tmp_path):
         async def aclose(self):
             self.closed = True
 
-    monkeypatch.setattr(t0_cloud.httpx, "AsyncClient", FakeAsyncClient)
+    monkeypatch.setattr(t0_office_cloud.httpx, "AsyncClient", FakeAsyncClient)
 
     async def run():
         async with engine.begin() as connection:
-            await connection.run_sync(T0办公CloudProvider.__table__.create)
+            await connection.run_sync(T0OfficeCloudProvider.__table__.create)
 
         async with session_maker() as session:
-            await t0_cloud.store_t0_credentials(
+            await t0_office_cloud.store_t0_office_credentials(
                 session,
                 issuer="https://accounts.t0.test",
                 subject="cloud-user",
@@ -59,12 +59,12 @@ def test_t0_jwt_is_encrypted_and_used_server_side(monkeypatch, tmp_path):
                 expires_in=3600,
             )
 
-            stored = await session.scalar(select(T0办公CloudProvider))
+            stored = await session.scalar(select(T0OfficeCloudProvider))
             assert stored.subject == "cloud-user"
             assert stored.email == "cloud@example.com"
             assert stored.access_token_encrypted != "user.jwt.signature"
 
-            client, response = await t0_cloud.open_t0_cloud_response(
+            client, response = await t0_office_cloud.open_t0_office_cloud_response(
                 session,
                 issuer="https://accounts.t0.test",
                 method="POST",

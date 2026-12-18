@@ -192,7 +192,7 @@ export const IMAGE_PROVIDERS: Record<string, ImageProviderOption> = {
 export const LLM_PROVIDERS: Record<string, LLMProviderOption> = {
   t0: {
     value: "t0-office",
-    label: "t0-office",
+    label: "T0 Office",
     description: "Generate with your connected T0 Office Cloud account",
     icon: "/providers/t0.png",
   },

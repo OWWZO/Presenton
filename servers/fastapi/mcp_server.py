@@ -17,9 +17,9 @@ from fastmcp.server.providers.openapi import MCPType, RouteMap
 from utils.get_env import (
     PresentationGenerationMode,
     get_presentation_generation_mode,
-    get_t0_public_url,
+    get_t0_office_public_url,
     is_disable_auth_enabled,
-    is_t0_electron_desktop,
+    is_t0_office_electron_desktop,
 )
 from services.database import async_session_maker
 from services.api_keys import API_KEY_PREFIX, verify_api_key
@@ -128,7 +128,7 @@ def get_mcp_route_maps(
 def get_mcp_allowed_origins() -> list[str]:
     """Return browser origins trusted by the MCP DNS-rebinding guard."""
     origins = list(MCP_LOCAL_ALLOWED_ORIGINS)
-    public_url = get_t0_public_url()
+    public_url = get_t0_office_public_url()
     if not public_url:
         return origins
 
@@ -151,9 +151,9 @@ def get_mcp_instructions(generation_mode: PresentationGenerationMode) -> str:
         "standard": "start_standard_presentation",
         "smart": "start_smart_presentation",
     }[generation_mode]
-    instructions = f"""# T0办公 MCP
+    instructions = f"""# T0 Office MCP
 
-Create and export presentations with T0办公. Enabled workflows: {enabled_workflows}.
+Create and export presentations with T0 Office. Enabled workflows: {enabled_workflows}.
 Follow the workflows below exactly. Tool results from the current run are the only
 source of truth for IDs, paths, URLs, job state, and generated assets.
 
@@ -163,13 +163,13 @@ source of truth for IDs, paths, URLs, job state, and generated assets.
 2. Never invent, shorten, edit, decode, or reconstruct an ID, path, or URL returned by
    a tool. Copy returned values exactly into the next tool call.
 3. A client attachment ID, OpenWebUI UUID, filename, browser blob URL, and local client
-   path are not uploaded T0办公 files. If binary bytes are unavailable, stop and
+   path are not uploaded T0 Office files. If binary bytes are unavailable, stop and
    explain that the attachment cannot be uploaded.
 4. For every upload, send standard base64 of the raw file bytes only. Do not send a
    data-URI prefix, Markdown, a filename in place of bytes, or base64 of an attachment ID.
 5. Start one asynchronous job for one requested result. Do not start a duplicate job
    merely because the first job is still pending.
-6. Never ask the user to paste a T0办公 API key into chat.
+6. Never ask the user to paste a T0 Office API key into chat.
 
 # Choose the workflow
 
@@ -282,7 +282,7 @@ with OPENAPI_SPEC_PATH.open("r", encoding="utf-8") as f:
     openapi_spec = json.load(f)
 
 
-class T0办公TokenVerifier(TokenVerifier):
+class T0OfficeTokenVerifier(TokenVerifier):
     """Validate the same user-scoped API keys accepted by the REST API."""
 
     async def verify_token(self, token: str) -> AccessToken | None:
@@ -318,14 +318,14 @@ class T0办公TokenVerifier(TokenVerifier):
 
 def is_mcp_server_enabled() -> bool:
     """MCP is only supported in server/Docker deployments, not the Electron app."""
-    return not is_t0_electron_desktop()
+    return not is_t0_office_electron_desktop()
 
 
 def create_mcp_auth_provider() -> TokenVerifier | None:
     """Require user-scoped bearer auth whenever server auth is enabled."""
     if is_disable_auth_enabled():
         return None
-    return T0办公TokenVerifier()
+    return T0OfficeTokenVerifier()
 
 
 def get_mcp_api_timeout() -> httpx2.Timeout:
@@ -346,7 +346,7 @@ def create_openapi_api_client() -> httpx2.AsyncClient:
 def create_mcp_server(
     api_client: httpx.AsyncClient | httpx2.AsyncClient,
     *,
-    name: str = "T0办公",
+    name: str = "T0 Office",
     auth: TokenVerifier | None = None,
 ) -> FastMCP:
     """Create the MCP server with only the public presentation workflow exposed."""
@@ -404,7 +404,7 @@ async def attach_request_auth_header(request: httpx.Request | httpx2.Request) ->
             return
         if claims.get("user_id"):
             raise RuntimeError(
-                "Unable to create an internal T0办公 session for the MCP request"
+                "Unable to create an internal T0 Office session for the MCP request"
             )
         request.headers["Authorization"] = f"Bearer {access_token.token}"
         return
@@ -418,7 +418,7 @@ async def main():
     try:
         if not is_mcp_server_enabled():
             print(
-                "INFO: MCP server is disabled in the T0办公 Electron desktop app "
+                "INFO: MCP server is disabled in the T0 Office Electron desktop app "
                 "(T0_OFFICE_ELECTRON=true)."
             )
             return
@@ -434,7 +434,7 @@ async def main():
         parser.add_argument(
             "--name",
             type=str,
-            default="T0办公 API (OpenAPI)",
+            default="T0 Office API (OpenAPI)",
             help="Display name for the generated MCP server",
         )
         args = parser.parse_args()

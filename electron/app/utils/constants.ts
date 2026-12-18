@@ -18,7 +18,7 @@ export const nextjsDir = isDev
   ? path.resolve(baseDir, "..", "servers", "nextjs")
   : path.join(resourceBaseDir, "resources/nextjs");
 
-const appDirectoryName = "T0办公 Open Source";
+const appDirectoryName = "T0 Office";
 
 export type ElectronAppPaths = {
   userDataDir: string;
@@ -141,7 +141,7 @@ function getTempRoot(): string {
 
 function getAppDataBaseDir(tempRoot: string): string {
   const home = getHomeDir();
-  const fallback = path.join(tempRoot, "T0办公-app-data");
+  const fallback = path.join(tempRoot, "T0 Office-app-data");
 
   if (process.platform === "win32") {
     return firstWritableDirectory(
@@ -225,7 +225,7 @@ function setElectronPath(name: string, dir: string): void {
   try {
     app.setPath(name, dir);
   } catch (error) {
-    console.warn(`[T0办公] Failed to set Electron path ${name}=${dir}`, error);
+    console.warn(`[T0 Office] Failed to set Electron path ${name}=${dir}`, error);
   }
 }
 
@@ -233,7 +233,7 @@ function appendDiskCacheSwitch(cacheDir: string): void {
   try {
     app.commandLine.appendSwitch("disk-cache-dir", cacheDir);
   } catch (error) {
-    console.warn("[T0办公] Failed to configure Chromium disk cache path", error);
+    console.warn("[T0 Office] Failed to configure Chromium disk cache path", error);
   }
 }
 
@@ -248,7 +248,7 @@ export function initializeAppPaths(): ElectronAppPaths {
     unique([
       electronPathCandidate("userData"),
       path.join(appDataBaseDir, appDirectoryName),
-      process.platform === "win32" ? undefined : path.join(tempRoot, "T0办公-user-data"),
+      process.platform === "win32" ? undefined : path.join(tempRoot, "T0 Office-user-data"),
     ]),
     "user data", true
   );
@@ -260,7 +260,7 @@ export function initializeAppPaths(): ElectronAppPaths {
     : userDataDir;
   const tempDir = firstWritableDirectory(
     unique([
-      ...(process.platform === "win32" ? [] : [path.join(tempRoot, "T0办公")]),
+      ...(process.platform === "win32" ? [] : [path.join(tempRoot, "T0 Office")]),
       path.join(userDataDir, "temp"),
     ]),
     "temporary", true

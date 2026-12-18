@@ -1,15 +1,15 @@
-# 参与 T0办公开发
+# 参与 T0 Office开发
 
 Welcome! 🚀  
-感谢你参与改进 **T0办公 —— 本地优先的 AI 演示文稿平台**。
+感谢你参与改进 **T0 Office —— 本地优先的 AI 演示文稿平台**。
 
 ## 快速链接
 
-- **GitHub：** https://github.com/T0办公/T0办公
-- **文档：** https://docs.T0办公.ai
-- **项目主页：** https://T0办公.ai
+- **GitHub：** https://github.com/OWWZO/T0-Office
+- **文档：** https://docs.t0-office.local
+- **项目主页：** https://github.com/OWWZO/T0-Office
 - **社区：** https://discord.gg/9ZsKKxudNE
-- **X：** https://x.com/T0办公ai
+- **X：** https://x.com/t0office
 
 ---
 
@@ -181,5 +181,5 @@ CODE_OF_CONDUCT.md
 
 ---
 
-感谢你让 **T0办公** 变得更好。
+感谢你让 **T0 Office** 变得更好。
 ```

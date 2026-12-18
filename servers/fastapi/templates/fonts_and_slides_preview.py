@@ -662,7 +662,7 @@ def _tailwind_fallback_css_for_slide_html(slide_html: str) -> str:
 
 
 def _app_data_directory() -> str:
-    app_data_dir = get_app_data_directory_env() or "/tmp/t0"
+    app_data_dir = get_app_data_directory_env() or "/tmp/t0-office"
     os.makedirs(app_data_dir, exist_ok=True)
     return app_data_dir
 

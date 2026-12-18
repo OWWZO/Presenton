@@ -16,7 +16,7 @@ from api.v1.auth.router import API_V1_AUTH_ROUTER
 from api.v1.auth.users import read_user_from_cookie
 from api.v1.ppt.endpoints import images
 from models.sql.api_key import ApiKey
-from models.sql.t0_cloud_provider import T0办公CloudProvider
+from models.sql.t0_office_cloud_provider import T0OfficeCloudProvider
 from models.sql.provider_settings import ProviderSettings
 from models.sql.user import User
 from services.database import get_async_session
@@ -42,7 +42,7 @@ def desktop_client(monkeypatch, tmp_path):
 
     async def initialize():
         async with engine.begin() as connection:
-            for table in (User, ApiKey, ProviderSettings, T0办公CloudProvider):
+            for table in (User, ApiKey, ProviderSettings, T0OfficeCloudProvider):
                 await connection.run_sync(table.__table__.create)
         async with sessions() as session:
             session.add(ProviderSettings(id=1, config={"LLM": "openai", "OPENAI_API_KEY": "saved-provider-key"}))
@@ -58,7 +58,7 @@ def desktop_client(monkeypatch, tmp_path):
         return None
 
     monkeypatch.setattr(middlewares, "async_session_maker", sessions)
-    monkeypatch.setattr(middlewares, "maybe_proxy_t0_cloud_request", no_cloud)
+    monkeypatch.setattr(middlewares, "maybe_proxy_t0_office_cloud_request", no_cloud)
     app = FastAPI()
     app.include_router(API_V1_ADMIN_ROUTER)
     app.include_router(API_V1_AUTH_ROUTER)

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { runNodeScript } from "./run-node-script.mjs";
 
 test("startup Node helpers preserve literal paths, arguments, environment and exit errors", async () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "T0办公 node & scripts "));
+  const directory = mkdtempSync(path.join(tmpdir(), "T0 Office node & scripts "));
   try {
     const script = path.join(directory, "sync & helper; script.cjs");
     const output = path.join(directory, "output.json");
@@ -28,9 +28,9 @@ test("startup Node helpers preserve literal paths, arguments, environment and ex
 });
 
 test("export credentials are scoped to the two desktop origins without installing a hostname cookie", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "T0办公-desktop-export-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "T0 Office-desktop-export-"));
   try {
-    const packageDirectory = path.join(directory, "node_modules", "@T0办公", "export-core");
+    const packageDirectory = path.join(directory, "node_modules", "@t0-office", "export-core");
     mkdirSync(packageDirectory, { recursive: true });
     writeFileSync(path.join(packageDirectory, "package.json"), JSON.stringify({ type: "module", exports: "./index.mjs" }));
     writeFileSync(path.join(packageDirectory, "index.mjs"), "export async function runTask(task, options) { return JSON.stringify({ task, options }); }");

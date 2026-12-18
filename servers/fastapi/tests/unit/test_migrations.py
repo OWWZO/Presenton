@@ -111,7 +111,7 @@ def test_upgrade_from_baseline_stamp_skips_existing_theme_column(tmp_path):
             provider_columns = {
                 row[1]
                 for row in connection.execute(
-                    text("PRAGMA table_info('t0_cloud_provider')")
+                    text("PRAGMA table_info('t0_office_cloud_provider')")
                 )
             }
 
@@ -122,8 +122,8 @@ def test_upgrade_from_baseline_stamp_skips_existing_theme_column(tmp_path):
         assert "api_keys" in tables
         assert "access_tokens" not in tables
         assert "mcp_credentials" not in tables
-        assert "t0_oauth_identity" not in tables
-        assert "t0_cloud_provider" in tables
+        assert "t0_office_oauth_identity" not in tables
+        assert "t0_office_cloud_provider" in tables
         assert "access_token_encrypted" in provider_columns
         assert "refresh_token_encrypted" not in provider_columns
         assert "scopes" not in provider_columns

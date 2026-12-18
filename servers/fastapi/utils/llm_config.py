@@ -93,7 +93,7 @@ from utils.set_env import (
 )
 
 
-CHATGPT_AUTH_REQUIRED_HEADERS = {"X-T0办公-Auth-Action": "codex-reauth"}
+CHATGPT_AUTH_REQUIRED_HEADERS = {"X-T0-Office-Auth-Action": "codex-reauth"}
 CHATGPT_AUTH_REQUIRED_PREFIX = "CHATGPT_AUTH_REQUIRED:"
 
 

@@ -28,7 +28,7 @@ def model_client(monkeypatch):
     monkeypatch.setattr(ollama, "is_disable_auth_enabled", lambda: False)
     monkeypatch.setattr(middlewares, "async_session_maker", Context)
     monkeypatch.setattr(middlewares, "resolve_request_principal", principal)
-    monkeypatch.setattr(middlewares, "maybe_proxy_t0_cloud_request", no_proxy)
+    monkeypatch.setattr(middlewares, "maybe_proxy_t0_office_cloud_request", no_proxy)
     models = AsyncMock(return_value=[])
     monkeypatch.setattr(ollama, "list_available_ollama_models", models)
     app = FastAPI()

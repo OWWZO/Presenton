@@ -170,11 +170,11 @@ export function prepareChromiumCacheRecovery(
 
   if (status.errors.length > 0) {
     status.status = "failed";
-    safeWarn("[T0办公] Chromium cache recovery finished with errors:", status);
+    safeWarn("[T0 Office] Chromium cache recovery finished with errors:", status);
     return status;
   }
 
-  safeLog("[T0办公] Chromium cache recovery prepared:", {
+  safeLog("[T0 Office] Chromium cache recovery prepared:", {
     mode: status.mode,
     quarantined: status.quarantined,
     removedStaleDirectories: status.removedStaleDirectories,
@@ -223,7 +223,7 @@ export async function finishChromiumCacheRecovery(
     status.status = "failed";
     const message = error instanceof Error ? error.message : String(error);
     status.errors.push(`session-clear: ${message}`);
-    safeError("[T0办公] Chromium cache recovery failed:", error);
+    safeError("[T0 Office] Chromium cache recovery failed:", error);
     captureMainException(error, {
       area: "chromium-cache-recovery",
       mode: status.mode,

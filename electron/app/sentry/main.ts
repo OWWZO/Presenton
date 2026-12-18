@@ -47,7 +47,7 @@ function getRelease(): string {
     return process.env.SENTRY_RELEASE;
   }
 
-  return `T0办公-electron@${app.getVersion()}`;
+  return `T0 Office-electron@${app.getVersion()}`;
 }
 
 export function initMainSentry(): void {
@@ -117,7 +117,7 @@ export function setMainSentryRuntimeContext(context: MainSentryRuntimeContext): 
     if (context.cacheRecoveryMode) {
       Sentry.setTag("cache_recovery.mode", context.cacheRecoveryMode);
     }
-    Sentry.setContext("T0办公", {
+    Sentry.setContext("T0 Office", {
       profileHash: context.profileHash,
       cacheRecoveryStatus: context.cacheRecoveryStatus,
       cacheRecoveryMode: context.cacheRecoveryMode,
@@ -138,7 +138,7 @@ export function captureMainException(
   try {
     Sentry.withScope((scope) => {
       if (context) {
-        scope.setContext("T0办公", context);
+        scope.setContext("T0 Office", context);
       }
       Sentry.captureException(error);
     });

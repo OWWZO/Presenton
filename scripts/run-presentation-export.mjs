@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { runTask } from "@T0办公/export-core";
+import { runTask } from "@t0-office/export-core";
 import { finalizeExportPermissions } from "./export-permissions.cjs";
 
 // Keep generated artifacts private until the owning service/proxy can read them.

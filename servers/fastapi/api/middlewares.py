@@ -15,7 +15,7 @@ from api.v1.auth.principal import resolve_request_principal
 from api.v1.auth.users import get_jwt_strategy
 from models.sql.user import User
 from services.database import async_session_maker
-from services.t0_cloud_proxy import maybe_proxy_t0_cloud_request
+from services.t0_office_cloud_proxy import maybe_proxy_t0_office_cloud_request
 from utils.get_env import is_disable_auth_enabled
 from utils.user_config import update_env_with_user_config
 
@@ -58,10 +58,10 @@ class SessionAuthMiddleware(BaseHTTPMiddleware):
             return denied
         if is_disable_auth_enabled():
             # Electron uses the auth-disabled, single-user runtime. It still
-            # needs the T0办公 Cloud provider proxy when that provider is
+            # needs the T0 Office Cloud provider proxy when that provider is
             # selected; desktop-owned rows use the existing nullable owner_id.
             async with async_session_maker() as session:
-                cloud_response = await maybe_proxy_t0_cloud_request(
+                cloud_response = await maybe_proxy_t0_office_cloud_request(
                     request,
                     session,
                     None,
@@ -128,7 +128,7 @@ class SessionAuthMiddleware(BaseHTTPMiddleware):
             admin_context_token = set_current_owner_is_admin(principal.is_admin)
             try:
                 if principal.method == "jwt":
-                    cloud_response = await maybe_proxy_t0_cloud_request(
+                    cloud_response = await maybe_proxy_t0_office_cloud_request(
                         request,
                         session,
                         user,

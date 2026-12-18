@@ -10,7 +10,7 @@ from utils.datetime_utils import get_current_utc_datetime
 
 
 class ApiKey(SQLModel, table=True):
-    """A revocable API key scoped to one T0办公 user."""
+    """A revocable API key scoped to one T0 Office user."""
 
     __tablename__ = "api_keys"
 

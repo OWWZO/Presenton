@@ -11,38 +11,38 @@ from starlette.responses import JSONResponse
 from api.v1.auth.users import read_user_from_cookie
 from models.sql.user import User
 from services.database import get_async_session
-from services.t0_cloud import (
-    T0办公CloudError,
-    get_t0_provider,
+from services.t0_office_cloud import (
+    T0OfficeCloudError,
+    get_t0_office_provider,
     has_cloud_credentials,
     revoke_and_clear_t0_provider,
-    store_t0_credentials,
+    store_t0_office_credentials,
 )
 from services.provider_settings import get_provider_settings, save_provider_settings
 from utils.get_env import (
-    get_t0_oauth_client_id,
-    get_t0_oauth_issuer,
+    get_t0_office_oauth_client_id,
+    get_t0_office_oauth_issuer,
     is_disable_auth_enabled,
 )
 from utils.user_config import update_env_with_user_config
 
 T0_OFFICE_OAUTH_ROUTER = APIRouter(
-    prefix="/t0",
-    tags=["T0办公 Provider"],
+    prefix="/t0-office",
+    tags=["T0 Office Provider"],
 )
 DEVICE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:device_code"
 NO_STORE_HEADERS = {"Cache-Control": "no-store", "Pragma": "no-cache"}
 
 
-class T0办公DeviceStartRequest(BaseModel):
+class T0OfficeDeviceStartRequest(BaseModel):
     device_name: str | None = Field(default=None, max_length=120)
 
 
-class T0办公DevicePollRequest(BaseModel):
+class T0OfficeDevicePollRequest(BaseModel):
     device_code: str = Field(min_length=16, max_length=512)
 
 
-class T0办公UserInfo(BaseModel):
+class T0OfficeUserInfo(BaseModel):
     sub: str = Field(min_length=1, max_length=255)
     email: str = Field(min_length=3, max_length=320)
     name: str | None = Field(default=None, max_length=255)
@@ -50,7 +50,7 @@ class T0办公UserInfo(BaseModel):
 
 
 def _oauth_config() -> tuple[str, str]:
-    return get_t0_oauth_issuer(), get_t0_oauth_client_id()
+    return get_t0_office_oauth_issuer(), get_t0_office_oauth_client_id()
 
 
 def _can_manage_provider(current_user: User | None) -> bool:
@@ -122,8 +122,8 @@ async def t0_provider_status(
     session: AsyncSession = Depends(get_async_session),
     current_user: User | None = Depends(read_user_from_cookie),
 ):
-    issuer = get_t0_oauth_issuer()
-    provider = await get_t0_provider(session, issuer)
+    issuer = get_t0_office_oauth_issuer()
+    provider = await get_t0_office_provider(session, issuer)
     linked = has_cloud_credentials(provider)
     can_manage = _can_manage_provider(current_user)
     return {
@@ -143,8 +143,8 @@ async def logout_t0_account(
     session: AsyncSession = Depends(get_async_session),
     _current_manager: User | None = Depends(require_t0_manager),
 ):
-    issuer = get_t0_oauth_issuer()
-    provider = await get_t0_provider(session, issuer)
+    issuer = get_t0_office_oauth_issuer()
+    provider = await get_t0_office_provider(session, issuer)
     if provider is not None:
         await revoke_and_clear_t0_provider(
             session,
@@ -152,18 +152,18 @@ async def logout_t0_account(
             provider_request=_provider_request,
         )
     settings = await get_provider_settings(session)
-    if settings.get("LLM") == "t0":
+    if settings.get("LLM") == "t0-office":
         # Disconnecting the active cloud account leaves no usable text
         # provider. Keep that state explicit so the UI can require a new
         # provider choice instead of silently selecting an unconfigured one.
         await save_provider_settings(session, {"LLM": None})
         update_env_with_user_config()
-    return {"detail": "Disconnected from T0办公 successfully"}
+    return {"detail": "Disconnected from T0 Office successfully"}
 
 
 @T0_OFFICE_OAUTH_ROUTER.post("/device/start")
 async def start_t0_provider_connection(
-    body: T0办公DeviceStartRequest,
+    body: T0OfficeDeviceStartRequest,
     _current_manager: User | None = Depends(require_t0_manager),
 ):
     issuer, client_id = _oauth_config()
@@ -173,20 +173,20 @@ async def start_t0_provider_connection(
             f"{issuer}/oauth/device_authorization",
             data={
                 "client_id": client_id,
-                "device_name": (body.device_name or "T0办公 self-hosted")[:120],
+                "device_name": (body.device_name or "T0 Office self-hosted")[:120],
             },
         )
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail="Could not connect to the T0办公 authorization service",
+            detail="Could not connect to the T0 Office authorization service",
         ) from exc
 
     payload = _provider_json(response)
     if not response.is_success:
         raise HTTPException(
             status_code=502 if response.status_code >= 500 else response.status_code,
-            detail=_provider_error(payload, "Could not connect T0办公 Cloud"),
+            detail=_provider_error(payload, "Could not connect T0 Office Cloud"),
         )
     required = {
         "device_code",
@@ -199,7 +199,7 @@ async def start_t0_provider_connection(
     if not required.issubset(payload):
         raise HTTPException(
             status_code=502,
-            detail="T0办公 returned an invalid device authorization response",
+            detail="T0 Office returned an invalid device authorization response",
         )
     # Always send the browser to the plain approval page. The user enters the
     # displayed code there, keeping it out of URLs, browser history, and logs.
@@ -216,7 +216,7 @@ async def start_t0_provider_connection(
 
 @T0_OFFICE_OAUTH_ROUTER.post("/device/poll")
 async def poll_t0_provider_connection(
-    body: T0办公DevicePollRequest,
+    body: T0OfficeDevicePollRequest,
     session: AsyncSession = Depends(get_async_session),
     _current_manager: User | None = Depends(require_t0_manager),
 ):
@@ -234,7 +234,7 @@ async def poll_t0_provider_connection(
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail="Could not connect to the T0办公 authorization service",
+            detail="Could not connect to the T0 Office authorization service",
         ) from exc
 
     token_payload = _provider_json(token_response)
@@ -248,14 +248,14 @@ async def poll_t0_provider_connection(
             )
         raise HTTPException(
             status_code=400 if token_response.status_code < 500 else 502,
-            detail=_provider_error(token_payload, "T0办公 connection failed"),
+            detail=_provider_error(token_payload, "T0 Office connection failed"),
         )
 
     access_token = token_payload.get("access_token")
     expires_in = token_payload.get("expires_in")
     if not isinstance(access_token, str) or not access_token:
         raise HTTPException(
-            status_code=502, detail="T0办公 did not return an access token"
+            status_code=502, detail="T0 Office did not return an access token"
         )
 
     expires_in_value = expires_in if isinstance(expires_in, int) else 30 * 24 * 60 * 60
@@ -270,22 +270,22 @@ async def poll_t0_provider_connection(
         except httpx.HTTPError as exc:
             raise HTTPException(
                 status_code=502,
-                detail="Could not verify the T0办公 account",
+                detail="Could not verify the T0 Office account",
             ) from exc
         userinfo_payload = _provider_json(userinfo_response)
         if not userinfo_response.is_success:
             raise HTTPException(
-                status_code=502, detail="Could not verify the T0办公 account"
+                status_code=502, detail="Could not verify the T0 Office account"
             )
         try:
-            profile = T0办公UserInfo.model_validate(userinfo_payload)
+            profile = T0OfficeUserInfo.model_validate(userinfo_payload)
         except ValueError as exc:
             raise HTTPException(
                 status_code=502,
-                detail="T0办公 returned an invalid user profile",
+                detail="T0 Office returned an invalid user profile",
             ) from exc
         try:
-            await store_t0_credentials(
+            await store_t0_office_credentials(
                 session,
                 issuer=issuer,
                 subject=profile.sub,
@@ -293,7 +293,7 @@ async def poll_t0_provider_connection(
                 access_token=access_token,
                 expires_in=expires_in_value,
             )
-        except T0办公CloudError as exc:
+        except T0OfficeCloudError as exc:
             raise HTTPException(
                 status_code=exc.status_code,
                 detail=exc.detail,

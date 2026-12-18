@@ -54,7 +54,7 @@ class UsernameUserDatabase(BaseUserDatabase[User, uuid.UUID]):
         return await self.session.get(User, id)
 
     async def get_by_email(self, email: str) -> User | None:
-        """FastAPI Users names this hook after email; T0办公 passes a username."""
+        """FastAPI Users names this hook after email; T0 Office passes a username."""
         statement = select(User).where(
             func.lower(User.username) == func.lower(email.strip())
         )
@@ -105,7 +105,7 @@ async def get_user_db(
 
 
 class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
-    # T0办公 intentionally exposes neither self-service password reset nor
+    # T0 Office intentionally exposes neither self-service password reset nor
     # verification routes. FastAPI Users still requires these class attributes.
     reset_password_token_secret = "t0-admin-managed-passwords"
     verification_token_secret = reset_password_token_secret

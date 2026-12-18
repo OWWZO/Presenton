@@ -216,7 +216,7 @@ async def _cloud_get(path: str, params: dict[str, Any] | None = None) -> Any:
     try:
         async with aiohttp.ClientSession(
             timeout=timeout,
-            headers={"User-Agent": "T0办公-Open-Source/1.0"},
+            headers={"User-Agent": "T0-Office/1.0"},
             trust_env=True,
         ) as session:
             async with session.get(url, params=params, allow_redirects=False) as response:

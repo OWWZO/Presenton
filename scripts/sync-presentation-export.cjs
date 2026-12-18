@@ -1,5 +1,5 @@
 /**
- * Install the architecture-independent @T0办公/export-core open-source
+ * Install the architecture-independent @t0-office/export-core release
  * release into repo-root `presentation-export/`.
  *
  * CLI: --force       reinstall even when the pinned package is already valid
@@ -19,18 +19,18 @@ const targetRunner = path.join(targetRoot, "runner.mjs");
 const installedPackageJson = path.join(
   targetRoot,
   "node_modules",
-  "@T0办公",
+  "@t0-office",
   "export-core",
   "package.json",
 );
 const sourceRunner = path.join(repoRoot, "scripts", "run-presentation-export.mjs");
 const sourcePermissions = path.join(repoRoot, "scripts", "export-permissions.cjs");
 const targetPermissions = path.join(targetRoot, "export-permissions.cjs");
-const versionManifestPath = path.join(targetRoot, "T0办公-export-version.json");
+const versionManifestPath = path.join(targetRoot, "T0 Office-export-version.json");
 const packageJsonFile = path.join(repoRoot, "package.json");
 const cacheDir = path.join(repoRoot, ".cache", "presentation-export");
 const exportRepoBase =
-  "https://github.com/T0办公/T0办公-export/releases/download";
+  "https://github.com/OWWZO/T0-Office-export/releases/download";
 
 const cliArgs = new Set(process.argv.slice(2));
 const forceInstall = cliArgs.has("--force");
@@ -58,7 +58,7 @@ function packagePath(root, packageName) {
   return path.join(root, "node_modules", ...packageName.split("/"), "package.json");
 }
 
-function resolvedPackagePath(root, packageName, fromPackage = packagePath(root, "@T0办公/export-core")) {
+function resolvedPackagePath(root, packageName, fromPackage = packagePath(root, "@t0-office/export-core")) {
   // Check the copy Node will load, including dependencies nested below the engine.
   const boundary = path.resolve(root) + path.sep;
   for (const directory of createRequire(fromPackage).resolve.paths(packageName) || []) {
@@ -168,7 +168,7 @@ async function getTargetVersion() {
 }
 
 function assetNameForVersion(version) {
-  return `T0办公-export-core-opensource-${normalizeVersion(version)}.tgz`;
+  return `T0 Office-export-core-opensource-${normalizeVersion(version)}.tgz`;
 }
 
 function requestClient(url) {
@@ -181,7 +181,7 @@ function requestJson(url, redirects = 5) {
       url,
       {
         headers: {
-          "User-Agent": "T0办公-presentation-export-sync",
+          "User-Agent": "T0 Office-presentation-export-sync",
           Accept: "application/vnd.github+json",
         },
       },
@@ -213,7 +213,7 @@ function requestJson(url, redirects = 5) {
 
 async function resolveLatestTag() {
   const latest = await requestJson(
-    "https://api.github.com/repos/T0办公/T0办公-export/releases/latest",
+    "https://api.github.com/repos/T0 Office/T0 Office-export/releases/latest",
   );
   if (!latest.tag_name) throw new Error("Latest export release has no tag_name.");
   return latest.tag_name;
@@ -225,7 +225,7 @@ function downloadFile(url, outputPath, redirects = 5) {
       url,
       {
         headers: {
-          "User-Agent": "T0办公-presentation-export-sync",
+          "User-Agent": "T0 Office-presentation-export-sync",
           Accept: "application/octet-stream",
         },
       },
@@ -304,7 +304,7 @@ function installRuntime(version, archivePath) {
       {
         private: true,
         type: "module",
-        dependencies: { "@T0办公/export-core": `file:${archivePath}` },
+        dependencies: { "@t0-office/export-core": `file:${archivePath}` },
         overrides: { sharp: "0.35.5", katex: "0.18.10" },
       },
       null,

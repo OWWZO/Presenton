@@ -1,6 +1,6 @@
 # macOS Direct Distribution
 
-Use this guide to ship T0办公 as a signed and notarized macOS app outside the Mac App Store. This is the correct path for a downloadable DMG from GitHub Releases or T0办公.ai.
+Use this guide to ship T0 Office as a signed and notarized macOS app outside the Mac App Store. This is the correct path for a downloadable DMG from GitHub Releases or T0 Office.ai.
 
 This is not a Mac App Store build. Do not use MAS provisioning profiles, App Store Connect upload, or App Review for this flow.
 
@@ -12,10 +12,10 @@ The signed release build creates:
 
 ```text
 electron/dist/
-  T0办公-<version>.dmg
+  T0 Office-<version>.dmg
 ```
 
-Users should be able to open the DMG and launch T0办公 without macOS warning that the app is from an unidentified developer.
+Users should be able to open the DMG and launch T0 Office without macOS warning that the app is from an unidentified developer.
 
 ## How This Differs From MAS
 
@@ -97,7 +97,7 @@ export T0_OFFICE_MAC_SIGN_IDENTITY="Developer ID Application: Your Company Name 
 Create an app-specific password for the Apple ID, then store notarization credentials in the local Keychain:
 
 ```bash
-xcrun notarytool store-credentials "T0办公-notary" \
+xcrun notarytool store-credentials "T0 Office-notary" \
   --apple-id "apple-id@example.com" \
   --team-id "TEAMID" \
   --password "app-specific-password"
@@ -106,13 +106,13 @@ xcrun notarytool store-credentials "T0办公-notary" \
 After that, the only notarization environment variable needed for normal local release builds is:
 
 ```bash
-export APPLE_KEYCHAIN_PROFILE="T0办公-notary"
+export APPLE_KEYCHAIN_PROFILE="T0 Office-notary"
 ```
 
 To avoid exporting it manually every shell session, add it to your shell profile:
 
 ```bash
-echo 'export APPLE_KEYCHAIN_PROFILE="T0办公-notary"' >> ~/.zshrc
+echo 'export APPLE_KEYCHAIN_PROFILE="T0 Office-notary"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
@@ -137,7 +137,7 @@ If `APPLE_KEYCHAIN_PROFILE` is not in your shell profile, run it inline:
 
 ```bash
 cd electron
-APPLE_KEYCHAIN_PROFILE="T0办公-notary" npm run build:all:mac:signed
+APPLE_KEYCHAIN_PROFILE="T0 Office-notary" npm run build:all:mac:signed
 ```
 
 For the very first build on a fresh checkout, run setup first:
@@ -200,8 +200,8 @@ Run these checks before publishing the DMG.
 Replace the app path if the architecture-specific output folder differs.
 
 ```bash
-codesign --verify --deep --strict --verbose=2 "dist/mac/T0办公.app"
-codesign -dv --verbose=4 "dist/mac/T0办公.app" 2>&1 | grep -E "Authority|TeamIdentifier|Runtime"
+codesign --verify --deep --strict --verbose=2 "dist/mac/T0 Office.app"
+codesign -dv --verbose=4 "dist/mac/T0 Office.app" 2>&1 | grep -E "Authority|TeamIdentifier|Runtime"
 ```
 
 Expected:
@@ -213,7 +213,7 @@ Expected:
 ### 2. Check Notarization Stapling
 
 ```bash
-xcrun stapler validate "dist/mac/T0办公.app"
+xcrun stapler validate "dist/mac/T0 Office.app"
 ```
 
 Expected:
@@ -225,8 +225,8 @@ The validate action worked!
 ### 3. Check Gatekeeper
 
 ```bash
-spctl --assess --type execute --verbose=4 "dist/mac/T0办公.app"
-spctl --assess --type open --verbose=4 "dist/T0办公-0.8.8-beta.dmg"
+spctl --assess --type execute --verbose=4 "dist/mac/T0 Office.app"
+spctl --assess --type open --verbose=4 "dist/T0 Office-0.8.8-beta.dmg"
 ```
 
 Expected shape:
@@ -238,7 +238,7 @@ source=Notarized Developer ID
 
 ### 4. Test On Another Mac
 
-Download the DMG on a Mac that did not build it, mount it, drag T0办公 to `/Applications`, and launch it normally. This catches quarantine and Gatekeeper behavior that local build machines can hide.
+Download the DMG on a Mac that did not build it, mount it, drag T0 Office to `/Applications`, and launch it normally. This catches quarantine and Gatekeeper behavior that local build machines can hide.
 
 ## Troubleshooting
 
@@ -255,7 +255,7 @@ export T0_OFFICE_MAC_SIGN_IDENTITY="Developer ID Application: Your Company Name 
 Set one complete credential group:
 
 ```bash
-export APPLE_KEYCHAIN_PROFILE="T0办公-notary"
+export APPLE_KEYCHAIN_PROFILE="T0 Office-notary"
 ```
 
 or:

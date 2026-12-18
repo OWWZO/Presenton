@@ -40,10 +40,10 @@ test_repository_tools() {
 test_fastapi() {
     cd "$SCRIPT_DIR/servers/fastapi" || return 1
     uv sync --locked --dev || return 1
-    mkdir -p /tmp/T0办公-tests/app-data /tmp/T0办公-tests/temp || return 1
-    APP_DATA_DIRECTORY=/tmp/T0办公-tests/app-data \
-        TEMP_DIRECTORY=/tmp/T0办公-tests/temp \
-        DATABASE_URL=sqlite+aiosqlite:////tmp/T0办公-tests/test.db \
+    mkdir -p /tmp/t0-office-tests/app-data /tmp/t0-office-tests/temp || return 1
+    APP_DATA_DIRECTORY=/tmp/t0-office-tests/app-data \
+        TEMP_DIRECTORY=/tmp/t0-office-tests/temp \
+        DATABASE_URL=sqlite+aiosqlite:////tmp/t0-office-tests/test.db \
         DISABLE_ANONYMOUS_TRACKING=true \
         DISABLE_IMAGE_GENERATION=true \
         uv run --locked python -m pytest --verbose --tb=short

@@ -16,7 +16,7 @@ def _is_truthy(value: str | None) -> bool:
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
-def get_t0_public_url() -> str | None:
+def get_t0_office_public_url() -> str | None:
     value = (os.getenv("T0_OFFICE_PUBLIC_URL") or "").strip().rstrip("/")
     if value.startswith(("http://", "https://")):
         return value
@@ -70,11 +70,11 @@ def get_disable_auth_env():
     return os.getenv("DISABLE_AUTH")
 
 
-def get_t0_oauth_issuer() -> str:
+def get_t0_office_oauth_issuer() -> str:
     return DEFAULT_T0_OFFICE_OAUTH_ISSUER
 
 
-def get_t0_oauth_client_id() -> str:
+def get_t0_office_oauth_client_id() -> str:
     return DEFAULT_T0_OFFICE_OAUTH_CLIENT_ID
 
 
@@ -82,8 +82,8 @@ def is_disable_auth_enabled():
     return _is_truthy(get_disable_auth_env())
 
 
-def is_t0_electron_desktop():
-    """True when running inside the T0办公 Electron desktop app."""
+def is_t0_office_electron_desktop():
+    """True when running inside the T0 Office Electron desktop app."""
     return _is_truthy(os.getenv("T0_OFFICE_ELECTRON"))
 
 

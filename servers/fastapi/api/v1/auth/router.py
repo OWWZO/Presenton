@@ -21,7 +21,7 @@ from api.v1.auth.config import (
     SESSION_TTL_SECONDS,
     persist_admin_credentials,
 )
-from api.v1.auth.t0_oauth import T0_OFFICE_OAUTH_ROUTER
+from api.v1.auth.t0_office_oauth import T0_OFFICE_OAUTH_ROUTER
 
 
 API_V1_AUTH_ROUTER = APIRouter(prefix="/api/v1/auth", tags=["Auth"])

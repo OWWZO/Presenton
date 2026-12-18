@@ -111,6 +111,6 @@ export async function showOpenTargetErrorDialog({
 
     await dialog.showMessageBox(options);
   } catch (error) {
-    safeWarn("[T0办公] Failed to show open target error dialog:", error);
+    safeWarn("[T0 Office] Failed to show open target error dialog:", error);
   }
 }

@@ -10,13 +10,13 @@ from models.sql.user import User
 
 
 def test_is_mcp_server_enabled_in_server_deployments(monkeypatch):
-    monkeypatch.setattr(mcp_server, "is_t0_electron_desktop", lambda: False)
+    monkeypatch.setattr(mcp_server, "is_t0_office_electron_desktop", lambda: False)
 
     assert mcp_server.is_mcp_server_enabled() is True
 
 
 def test_is_mcp_server_disabled_in_electron_desktop(monkeypatch):
-    monkeypatch.setattr(mcp_server, "is_t0_electron_desktop", lambda: True)
+    monkeypatch.setattr(mcp_server, "is_t0_office_electron_desktop", lambda: True)
 
     assert mcp_server.is_mcp_server_enabled() is False
 
@@ -31,7 +31,7 @@ def test_create_mcp_auth_provider_enabled_for_server_auth(monkeypatch):
     monkeypatch.setattr(mcp_server, "is_disable_auth_enabled", lambda: False)
 
     provider = mcp_server.create_mcp_auth_provider()
-    assert isinstance(provider, mcp_server.T0办公TokenVerifier)
+    assert isinstance(provider, mcp_server.T0OfficeTokenVerifier)
 
 
 def _mock_api_key_verifier(monkeypatch, token: str | None):
@@ -65,7 +65,7 @@ def _mock_api_key_verifier(monkeypatch, token: str | None):
 def test_t0_token_verifier_accepts_normal_user_api_key(monkeypatch):
     token = "sk-t0-0123456789abcdef." + "s" * 40
     user = _mock_api_key_verifier(monkeypatch, token)
-    verifier = mcp_server.T0办公TokenVerifier()
+    verifier = mcp_server.T0OfficeTokenVerifier()
 
     access_token = asyncio.run(verifier.verify_token(token))
 
@@ -92,7 +92,7 @@ def test_t0_token_verifier_uses_generation_length_internal_session(monkeypatch):
 
     monkeypatch.setattr(mcp_server, "get_jwt_strategy", strategy)
 
-    access_token = asyncio.run(mcp_server.T0办公TokenVerifier().verify_token(token))
+    access_token = asyncio.run(mcp_server.T0OfficeTokenVerifier().verify_token(token))
 
     assert access_token is not None
     assert access_token.claims["internal_session_token"] == "internal-session"
@@ -101,7 +101,7 @@ def test_t0_token_verifier_uses_generation_length_internal_session(monkeypatch):
 
 def test_t0_token_verifier_rejects_invalid_token(monkeypatch):
     _mock_api_key_verifier(monkeypatch, None)
-    verifier = mcp_server.T0办公TokenVerifier()
+    verifier = mcp_server.T0OfficeTokenVerifier()
 
     access_token = asyncio.run(
         verifier.verify_token("sk-t0-invalid-token")
@@ -207,7 +207,7 @@ def test_attach_request_auth_header_forwards_public_origin(monkeypatch):
 
     assert request.headers["X-Forwarded-Host"] == "t0.example.com"
     assert request.headers["X-Forwarded-Proto"] == "https"
-    assert request.headers["X-T0办公-MCP-Request"] == "1"
+    assert request.headers["X-T0-Office-MCP-Request"] == "1"
 
 
 def test_get_mcp_api_timeout_supports_long_running_requests():

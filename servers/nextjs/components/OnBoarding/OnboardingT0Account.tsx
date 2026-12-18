@@ -79,7 +79,7 @@ export default function OnboardingT0Account({
 
   const loadStatus = useCallback(async () => {
     try {
-      const response = await fetch(getApiUrl("/api/v1/auth/T0Office/status"), {
+      const response = await fetch(getApiUrl("/api/v1/auth/t0-office/status"), {
         method: "GET",
         credentials: "include",
         cache: "no-store",
@@ -111,7 +111,7 @@ export default function OnboardingT0Account({
   const startLink = async () => {
     if (isStarting) return;
     trackEvent(MixpanelEvent.Provider_Login_Clicked, {
-      provider: "T0Office",
+      provider: "t0-office",
       source: variant,
     });
     setIsStarting(true);
@@ -125,12 +125,12 @@ export default function OnboardingT0Account({
     approvalWindowRef.current = approvalWindow;
     if (approvalWindow) {
       approvalWindow.opener = null;
-      approvalWindow.document.title = "Connecting to T0Office…";
+      approvalWindow.document.title = "Connecting to T0 Office…";
     }
 
     try {
       const response = await fetch(
-        getApiUrl("/api/v1/auth/T0Office/device/start"),
+        getApiUrl("/api/v1/auth/t0-office/device/start"),
         {
           method: "POST",
           credentials: "include",
@@ -138,15 +138,15 @@ export default function OnboardingT0Account({
           body: JSON.stringify({
             device_name:
               variant === "settings"
-                ? "T0Office settings"
-                : "T0Office onboarding",
+                ? "T0 Office settings"
+                : "T0 Office onboarding",
           }),
         },
       );
       const payload: unknown = await response.json().catch(() => ({}));
       if (!response.ok || !payload || typeof payload !== "object") {
         throw new Error(
-          getErrorMessage(payload, "Could not start T0Office authorization."),
+          getErrorMessage(payload, "Could not start T0 Office authorization."),
         );
       }
 
@@ -174,7 +174,7 @@ export default function OnboardingT0Account({
     } catch (error) {
       approvalWindow?.close();
       notify.error(
-        "Could not connect T0Office",
+        "Could not connect T0 Office",
         error instanceof Error ? error.message : "Please try again.",
       );
     } finally {
@@ -185,13 +185,13 @@ export default function OnboardingT0Account({
   const signOut = async () => {
     if (isLoggingOut) return;
     trackEvent(MixpanelEvent.Provider_Logout_Clicked, {
-      provider: "T0Office",
+      provider: "t0-office",
       source: variant,
     });
     setIsLoggingOut(true);
     try {
       const response = await fetch(
-        getApiUrl("/api/v1/auth/T0Office/logout"),
+        getApiUrl("/api/v1/auth/t0-office/logout"),
         {
           method: "POST",
           credentials: "include",
@@ -200,12 +200,12 @@ export default function OnboardingT0Account({
       const payload: unknown = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(
-          getErrorMessage(payload, "Could not disconnect T0Office."),
+          getErrorMessage(payload, "Could not disconnect T0 Office."),
         );
       }
 
       trackEvent(MixpanelEvent.Provider_Connection_Deleted, {
-        provider: "T0Office",
+        provider: "t0-office",
         source: variant,
       });
 
@@ -215,7 +215,7 @@ export default function OnboardingT0Account({
       await loadStatus();
       await onDisconnect?.();
       notify.success(
-        "T0Office Cloud disconnected",
+        "T0 Office Cloud disconnected",
         variant === "settings"
           ? "Choose a text provider and save the configuration to continue."
           : "The global provider has been disconnected from this workspace.",
@@ -225,7 +225,7 @@ export default function OnboardingT0Account({
         "Sign-out failed",
         error instanceof Error
           ? error.message
-          : "Could not disconnect from T0Office. Please try again.",
+          : "Could not disconnect from T0 Office. Please try again.",
       );
     } finally {
       setIsLoggingOut(false);
@@ -236,7 +236,7 @@ export default function OnboardingT0Account({
     if (!flow) return;
     try {
       await navigator.clipboard.writeText(flow.userCode);
-      notify.success("Code copied", "Paste it in the T0Office approval page.");
+      notify.success("Code copied", "Paste it in the T0 Office approval page.");
     } catch {
       notify.error("Could not copy code", "Select and copy the code manually.");
     }
@@ -250,14 +250,14 @@ export default function OnboardingT0Account({
         setFlow(null);
         notify.error(
           "Authorization expired",
-          "Start again to connect your T0Office account.",
+          "Start again to connect your T0 Office account.",
         );
         return;
       }
 
       try {
         const response = await fetch(
-          getApiUrl("/api/v1/auth/T0Office/device/poll"),
+          getApiUrl("/api/v1/auth/t0-office/device/poll"),
           {
             method: "POST",
             credentials: "include",
@@ -282,12 +282,12 @@ export default function OnboardingT0Account({
         }
         if (!response.ok) {
           throw new Error(
-            getErrorMessage(payload, "Could not connect T0Office Cloud."),
+            getErrorMessage(payload, "Could not connect T0 Office Cloud."),
           );
         }
 
         trackEvent(MixpanelEvent.Provider_Connection_Completed, {
-          provider: "T0Office",
+          provider: "t0-office",
           source: variant,
           method: "device_flow",
         });
@@ -297,8 +297,8 @@ export default function OnboardingT0Account({
         approvalWindowRef.current = null;
         await loadStatus();
         notify.success(
-          "T0Office Cloud connected",
-          "T0Office is now available as a workspace provider.",
+          "T0 Office Cloud connected",
+          "T0 Office is now available as a workspace provider.",
         );
         if (variant === "onboarding") {
           await onContinueRef.current?.();
@@ -306,7 +306,7 @@ export default function OnboardingT0Account({
       } catch (error) {
         setFlow(null);
         notify.error(
-          "T0Office connection failed",
+          "T0 Office connection failed",
           error instanceof Error ? error.message : "Please try again.",
         );
       }
@@ -318,7 +318,7 @@ export default function OnboardingT0Account({
   if (isLoading) {
     return (
       <section
-        aria-label="Loading T0Office account connection"
+        aria-label="Loading T0 Office account connection"
         className="h-[82px] animate-pulse rounded-[12px] border border-[#EDEEEF] bg-[#FAFAFC]"
       />
     );
@@ -326,7 +326,7 @@ export default function OnboardingT0Account({
 
   return (
       <section
-        aria-label="T0Office Cloud connection"
+        aria-label="T0 Office Cloud connection"
         className="relative isolate font-syne"
       >
         <div className="relative z-10 overflow-hidden rounded-[12px] border border-[#EDEEEF] bg-white">
@@ -345,7 +345,7 @@ export default function OnboardingT0Account({
             }`}
           >
             <Image
-              src="/providers/T0Office.png"
+              src="/providers/t0.png"
               alt=""
               width={39}
               height={39}
@@ -354,7 +354,7 @@ export default function OnboardingT0Account({
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-2">
                 <span className="text-[16px] font-medium leading-normal tracking-[-0.32px] text-[#191919]">
-                  T0Office Cloud
+                  T0 Office Cloud
                 </span>
                 {status.linked ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F8EF] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#238553]">
@@ -364,10 +364,10 @@ export default function OnboardingT0Account({
               </span>
               <span className="mt-0.5 block truncate text-[14px] font-normal leading-normal text-[#4C4C4C]">
                 {status.linked
-                  ? status.email || "T0Office Cloud is ready for this workspace."
+                  ? status.email || "T0 Office Cloud is ready for this workspace."
                   : status.canManage
-                    ? "Use T0Office as provider for AI Presentations"
-                    : "A workspace administrator must connect T0Office Cloud."}
+                    ? "Use T0 Office as provider for AI Presentations"
+                    : "A workspace administrator must connect T0 Office Cloud."}
               </span>
             </span>
             {isStarting ? (
@@ -382,8 +382,8 @@ export default function OnboardingT0Account({
               type="button"
               onClick={() => void signOut()}
               disabled={isLoggingOut}
-              title="Disconnect T0Office Cloud"
-              aria-label="Disconnect T0Office Cloud"
+              title="Disconnect T0 Office Cloud"
+              aria-label="Disconnect T0 Office Cloud"
               className="absolute right-5 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#EDEEEF] bg-white text-[#4C4C4C] shadow-[0_3px_10px_rgba(16,24,40,0.04)] transition hover:border-[#DDD9E8] hover:bg-[#F7F6F9] disabled:opacity-50"
             >
               {isLoggingOut ? (
@@ -402,7 +402,7 @@ export default function OnboardingT0Account({
                   onClick={() => void onContinue()}
                   className="inline-flex h-9 items-center justify-center gap-2 rounded-full bg-[#7C51F8] px-4 text-[11px] font-semibold text-white transition hover:bg-[#6D46E6]"
                 >
-                  Continue with T0Office
+                  Continue with T0 Office
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               ) : (
@@ -413,8 +413,8 @@ export default function OnboardingT0Account({
                   type="button"
                   onClick={() => void signOut()}
                   disabled={isLoggingOut}
-                  title="Disconnect T0Office Cloud"
-                  aria-label="Disconnect T0Office Cloud"
+                  title="Disconnect T0 Office Cloud"
+                  aria-label="Disconnect T0 Office Cloud"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#EDEEEF] text-[#4C4C4C] transition hover:bg-[#F7F6F9] disabled:opacity-50"
                 >
                   {isLoggingOut ? (
@@ -432,7 +432,7 @@ export default function OnboardingT0Account({
           <div className="relative z-0 -mt-[10px] rounded-b-[12px] border border-[#EDEEEF] bg-white px-5 pb-5 pt-[30px]">
             <div className="flex items-end justify-between gap-3">
               <p className="min-w-0 truncate font-manrope text-[14px] font-normal leading-normal tracking-[-0.14px] text-[#333333]">
-                Approve this code in the T0Office window
+                Approve this code in the T0 Office window
               </p>
               <a
                 href={flow.verificationUri}

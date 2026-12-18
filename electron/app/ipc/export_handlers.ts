@@ -64,7 +64,7 @@ export function setupExportHandlers() {
           message:
             isDev
               ? "The export runtime is missing. Run npm run setup:desktop-runtime in the electron directory, then restart the desktop development app."
-              : "The export browser is missing from this installation. Reinstall T0办公 to restore export support.",
+              : "The export browser is missing from this installation. Reinstall T0 Office to restore export support.",
         };
       }
 
@@ -117,7 +117,7 @@ export function setupExportHandlers() {
         return {
           success: false,
           message:
-            "Export could not prepare Chromium for this Microsoft Store install. Restart T0办公 and try again.",
+            "Export could not prepare Chromium for this Microsoft Store install. Restart T0 Office and try again.",
         };
       }
       const puppeteerTempDir = path.join(tempDir, "puppeteer");

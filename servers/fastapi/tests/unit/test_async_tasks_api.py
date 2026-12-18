@@ -46,7 +46,7 @@ def _request(*, mcp: bool = False) -> Request:
     if mcp:
         headers.extend(
             [
-                (b"x-t0-mcp-request", b"1"),
+                (b"x-t0-office-mcp-request", b"1"),
                 (b"x-forwarded-proto", b"https"),
             ]
         )

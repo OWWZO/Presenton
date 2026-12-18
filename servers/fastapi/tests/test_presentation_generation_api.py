@@ -352,11 +352,11 @@ class TestPresentationGenerationAPI:
                 task_id = task.id
 
             request = FakeRequest()
-            request.headers = {"X-T0办公-MCP-Request": "1"}
+            request.headers = {"X-T0-Office-MCP-Request": "1"}
             try:
                 async with session_maker() as session:
                     with patch(
-                        "utils.mcp_public_urls.get_t0_public_url",
+                        "utils.mcp_public_urls.get_t0_office_public_url",
                         return_value="https://t0.example",
                     ):
                         response = await check_async_presentation_generation_status(

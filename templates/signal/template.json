@@ -7310,27 +7310,27 @@
                 "type": "timeline",
                 "items": [
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_11-94f6da36e5b5.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Research & Goal Setting",
                     "description": "Analyze the market, understand the target audience, and set clear marketing objectives."
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_13-d2779715da8f.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Strategy Planning",
                     "description": "Create a marketing plan by selecting the right channels, content, and budget."
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_33-4d72f6b688bb.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Content Creation & Execution",
                     "description": "Develop engaging content and launch campaigns across digital platforms."
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_14-0130e2407a85.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Performance Monitoring",
                     "description": "Track campaign performance using metrics such as traffic, engagement, and conversions."
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_15-0fb640d1e942.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Optimization & Growth",
                     "description": "Improve campaigns based on data insights to achieve better results."
                   }
@@ -13162,7 +13162,7 @@
                                 "x": -53.86,
                                 "y": -1.14
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             },
                             {
                               "type": "text",
@@ -13202,7 +13202,7 @@
                                 "x": -55.01,
                                 "y": 36.07
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             },
                             {
                               "type": "text",
@@ -13240,7 +13240,7 @@
                                 "x": -50.43,
                                 "y": 77.92
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             }
                           ],
                           "name": "cpc_current_metric",
@@ -13514,7 +13514,7 @@
                             "width": 0.67,
                             "line_cap": "butt"
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         },
                         {
                           "type": "flex",
@@ -17189,7 +17189,7 @@
                           ],
                           "decorative": false,
                           "name": "target_gauge",
-                          "__presenton_manual_position": true,
+                          "__t0_manual_position": true,
                           "position": {
                             "x": 141.91,
                             "y": 0
@@ -17268,7 +17268,7 @@
                               "name": "current_label",
                               "max_length": 10,
                               "min_length": 5,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": -48.13,
                                 "y": 0
@@ -17308,7 +17308,7 @@
                               "name": "current_value",
                               "max_length": 8,
                               "min_length": 1,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": -45.84,
                                 "y": 43.32
@@ -17334,7 +17334,7 @@
                           ],
                           "decorative": false,
                           "name": "current_gauge",
-                          "__presenton_manual_position": true,
+                          "__t0_manual_position": true,
                           "position": {
                             "x": 95.65,
                             "y": 0
@@ -17348,7 +17348,7 @@
                       "name": "gauge_current_section",
                       "max_children": 2,
                       "min_children": 2,
-                      "__presenton_manual_position": true,
+                      "__t0_manual_position": true,
                       "position": {
                         "x": 433.05,
                         "y": 1.15
@@ -19142,7 +19142,7 @@
                                 "x": 0,
                                 "y": 27.2
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             }
                           ],
                           "name": "card_copy",
@@ -19266,7 +19266,7 @@
                                 "x": 0,
                                 "y": 27.2
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             }
                           ],
                           "name": "card_copy",
@@ -19390,7 +19390,7 @@
                                 "x": 0,
                                 "y": 27.2
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             }
                           ],
                           "name": "card_copy",
@@ -23377,27 +23377,27 @@
                 "type": "timeline",
                 "items": [
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_11-94f6da36e5b5.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Research & Goal Setting",
                     "description": "Analyze the market, understand the target audience, and set clear marketing objectives."
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_13-d2779715da8f.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Strategy Planning",
                     "description": "Create a marketing plan by selecting the right channels, content, and budget."
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_33-4d72f6b688bb.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Content Creation & Execution",
                     "description": "Develop engaging content and launch campaigns across digital platforms."
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_14-0130e2407a85.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Performance Monitoring",
                     "description": "Track campaign performance using metrics such as traffic, engagement, and conversions."
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/ffe8abbf-a044-41f8-81dd-985891542a73/images/Freeform_15-0fb640d1e942.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Optimization & Growth",
                     "description": "Improve campaigns based on data insights to achieve better results."
                   }
@@ -28863,7 +28863,7 @@
                                 "x": -53.86,
                                 "y": -1.14
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             },
                             {
                               "type": "text",
@@ -28903,7 +28903,7 @@
                                 "x": -55.01,
                                 "y": 36.07
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             },
                             {
                               "type": "text",
@@ -28941,7 +28941,7 @@
                                 "x": -50.43,
                                 "y": 77.92
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             }
                           ],
                           "name": "cpc_current_metric",
@@ -29215,7 +29215,7 @@
                             "width": 0.67,
                             "line_cap": "butt"
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         },
                         {
                           "type": "flex",
@@ -29968,7 +29968,7 @@
                           ],
                           "decorative": false,
                           "name": "target_gauge",
-                          "__presenton_manual_position": true,
+                          "__t0_manual_position": true,
                           "position": {
                             "x": 141.91,
                             "y": 0
@@ -30047,7 +30047,7 @@
                               "name": "current_label",
                               "max_length": 10,
                               "min_length": 5,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": -48.13,
                                 "y": 0
@@ -30087,7 +30087,7 @@
                               "name": "current_value",
                               "max_length": 8,
                               "min_length": 1,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": -45.84,
                                 "y": 43.32
@@ -30113,7 +30113,7 @@
                           ],
                           "decorative": false,
                           "name": "current_gauge",
-                          "__presenton_manual_position": true,
+                          "__t0_manual_position": true,
                           "position": {
                             "x": 95.65,
                             "y": 0
@@ -30127,7 +30127,7 @@
                       "name": "gauge_current_section",
                       "max_children": 2,
                       "min_children": 2,
-                      "__presenton_manual_position": true,
+                      "__t0_manual_position": true,
                       "position": {
                         "x": 433.05,
                         "y": 1.15
@@ -38429,7 +38429,7 @@
                                 "x": 0,
                                 "y": 27.2
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             }
                           ],
                           "name": "card_copy",
@@ -38553,7 +38553,7 @@
                                 "x": 0,
                                 "y": 27.2
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             }
                           ],
                           "name": "card_copy",
@@ -38677,7 +38677,7 @@
                                 "x": 0,
                                 "y": 27.2
                               },
-                              "__presenton_manual_position": true
+                              "__t0_manual_position": true
                             }
                           ],
                           "name": "card_copy",

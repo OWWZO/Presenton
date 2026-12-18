@@ -6,14 +6,14 @@ from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from api.v1.auth import t0_oauth
+from api.v1.auth import t0_office_oauth
 from api.v1.auth.router import API_V1_AUTH_ROUTER
 from api.v1.auth.users import PASSWORD_HELPER
-from models.sql.t0_cloud_provider import T0办公CloudProvider
+from models.sql.t0_office_cloud_provider import T0OfficeCloudProvider
 from models.sql.provider_settings import ProviderSettings
 from models.sql.user import User
 from services.database import get_async_session
-from utils.get_env import get_t0_oauth_issuer
+from utils.get_env import get_t0_office_oauth_issuer
 
 
 def _build_client(tmp_path) -> tuple[TestClient, object, object]:
@@ -23,7 +23,7 @@ def _build_client(tmp_path) -> tuple[TestClient, object, object]:
     async def create_tables():
         async with engine.begin() as connection:
             await connection.run_sync(User.__table__.create)
-            await connection.run_sync(T0办公CloudProvider.__table__.create)
+            await connection.run_sync(T0OfficeCloudProvider.__table__.create)
             await connection.run_sync(ProviderSettings.__table__.create)
 
     asyncio.run(create_tables())
@@ -60,14 +60,14 @@ def test_t0_provider_connection_requires_local_admin(monkeypatch, tmp_path):
     client, engine, _session_maker = _build_client(tmp_path)
 
     assert client.post(
-        "/api/v1/auth/t0/device/start",
+        "/api/v1/auth/t0-office/device/start",
         json={"device_name": "Test device"},
     ).status_code == 401
     assert client.post(
-        "/api/v1/auth/t0/device/poll",
+        "/api/v1/auth/t0-office/device/poll",
         json={"device_code": "device-code-secret-12345"},
     ).status_code == 401
-    assert client.post("/api/v1/auth/t0/logout").status_code == 401
+    assert client.post("/api/v1/auth/t0-office/logout").status_code == 401
     asyncio.run(engine.dispose())
 
 
@@ -76,7 +76,7 @@ def test_auth_disabled_runtime_can_manage_t0_provider(monkeypatch, tmp_path):
     monkeypatch.setenv("USER_CONFIG_PATH", str(tmp_path / "userConfig.json"))
     client, engine, _session_maker = _build_client(tmp_path)
 
-    status = client.get("/api/v1/auth/t0/status")
+    status = client.get("/api/v1/auth/t0-office/status")
     assert status.status_code == 200
     assert status.json()["can_manage"] is True
 
@@ -113,25 +113,25 @@ def test_auth_disabled_runtime_can_manage_t0_provider(monkeypatch, tmp_path):
             return _response(200, {})
         raise AssertionError(f"Unexpected provider URL: {url}")
 
-    monkeypatch.setattr(t0_oauth, "_provider_request", provider_request)
+    monkeypatch.setattr(t0_office_oauth, "_provider_request", provider_request)
     started = client.post(
-        "/api/v1/auth/t0/device/start",
-        json={"device_name": "T0办公 desktop"},
+        "/api/v1/auth/t0-office/device/start",
+        json={"device_name": "T0 Office desktop"},
     )
     assert started.status_code == 200
     assert started.json()["verification_uri"] == "https://t0.test/device"
 
     connected = client.post(
-        "/api/v1/auth/t0/device/poll",
+        "/api/v1/auth/t0-office/device/poll",
         json={"device_code": "device-code-secret-12345"},
     )
     assert connected.status_code == 200
-    status = client.get("/api/v1/auth/t0/status").json()
+    status = client.get("/api/v1/auth/t0-office/status").json()
     assert status["linked"] is True
     assert status["email"] == "desktop@example.com"
 
-    assert client.post("/api/v1/auth/t0/logout").status_code == 200
-    assert client.get("/api/v1/auth/t0/status").json()["linked"] is False
+    assert client.post("/api/v1/auth/t0-office/logout").status_code == 200
+    assert client.get("/api/v1/auth/t0-office/status").json()["linked"] is False
     asyncio.run(engine.dispose())
 
 
@@ -175,9 +175,9 @@ def test_admin_connects_global_provider_without_replacing_local_login(
             )
         raise AssertionError(f"Unexpected provider URL: {method} {url}")
 
-    monkeypatch.setattr(t0_oauth, "_provider_request", provider_request)
+    monkeypatch.setattr(t0_office_oauth, "_provider_request", provider_request)
     started = client.post(
-        "/api/v1/auth/t0/device/start",
+        "/api/v1/auth/t0-office/device/start",
         json={"device_name": "Test device"},
     )
     assert started.json()["verification_uri"] == "https://t0.test/device"
@@ -187,7 +187,7 @@ def test_admin_connects_global_provider_without_replacing_local_login(
     )
     assert "user_code" not in started.json()["verification_uri_complete"]
     connected = client.post(
-        "/api/v1/auth/t0/device/poll",
+        "/api/v1/auth/t0-office/device/poll",
         json={"device_code": "device-code-secret-12345"},
     )
 
@@ -202,7 +202,7 @@ def test_admin_connects_global_provider_without_replacing_local_login(
     assert local_auth["authenticated"] is True
     assert local_auth["username"] == "local-admin"
 
-    status = client.get("/api/v1/auth/t0/status").json()
+    status = client.get("/api/v1/auth/t0-office/status").json()
     assert status["linked"] is True
     assert status["can_manage"] is True
     assert status["email"] == "provider@example.com"
@@ -212,7 +212,7 @@ def test_admin_connects_global_provider_without_replacing_local_login(
             user_count = int(
                 await session.scalar(select(func.count()).select_from(User)) or 0
             )
-            provider = await session.scalar(select(T0办公CloudProvider))
+            provider = await session.scalar(select(T0OfficeCloudProvider))
             return user_count, provider
 
     user_count, provider = asyncio.run(rows())
@@ -231,9 +231,9 @@ def test_admin_provider_poll_reports_pending_authorization(monkeypatch, tmp_path
         assert url.endswith("/oauth/token")
         return _response(400, {"error": "authorization_pending"})
 
-    monkeypatch.setattr(t0_oauth, "_provider_request", provider_request)
+    monkeypatch.setattr(t0_office_oauth, "_provider_request", provider_request)
     response = client.post(
-        "/api/v1/auth/t0/device/poll",
+        "/api/v1/auth/t0-office/device/poll",
         json={"device_code": "device-code-secret-12345"},
     )
 
@@ -252,11 +252,11 @@ def test_admin_can_disconnect_global_provider(monkeypatch, tmp_path):
 
     async def seed_provider():
         async with session_maker() as session:
-            session.add(ProviderSettings(id=1, config={"LLM": "t0"}))
+            session.add(ProviderSettings(id=1, config={"LLM": "t0-office"}))
             await session.commit()
-            await t0_oauth.store_t0_credentials(
+            await t0_office_oauth.store_t0_office_credentials(
                 session,
-                issuer=get_t0_oauth_issuer(),
+                issuer=get_t0_office_oauth_issuer(),
                 subject="hosted-provider-owner",
                 email="provider@example.com",
                 access_token="user.jwt.signature",
@@ -270,11 +270,11 @@ def test_admin_can_disconnect_global_provider(monkeypatch, tmp_path):
         assert kwargs["headers"]["Authorization"] == "Bearer user.jwt.signature"
         return _response(200, {})
 
-    monkeypatch.setattr(t0_oauth, "_provider_request", provider_request)
-    response = client.post("/api/v1/auth/t0/logout")
+    monkeypatch.setattr(t0_office_oauth, "_provider_request", provider_request)
+    response = client.post("/api/v1/auth/t0-office/logout")
 
     assert response.status_code == 200
-    assert client.get("/api/v1/auth/t0/status").json()["linked"] is False
+    assert client.get("/api/v1/auth/t0-office/status").json()["linked"] is False
 
     async def selected_provider():
         async with session_maker() as session:
@@ -312,15 +312,15 @@ def test_regular_user_cannot_manage_global_provider(monkeypatch, tmp_path):
     ).status_code == 200
 
     assert client.post(
-        "/api/v1/auth/t0/device/start",
+        "/api/v1/auth/t0-office/device/start",
         json={"device_name": "Test device"},
     ).status_code == 403
     assert client.post(
-        "/api/v1/auth/t0/device/poll",
+        "/api/v1/auth/t0-office/device/poll",
         json={"device_code": "member-device-code-12345"},
     ).status_code == 403
-    assert client.post("/api/v1/auth/t0/logout").status_code == 403
-    status = client.get("/api/v1/auth/t0/status").json()
+    assert client.post("/api/v1/auth/t0-office/logout").status_code == 403
+    status = client.get("/api/v1/auth/t0-office/status").json()
     assert status["can_manage"] is False
     assert status["email"] is None
     assert "scopes" not in status

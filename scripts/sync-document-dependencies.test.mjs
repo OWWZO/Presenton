@@ -6,10 +6,10 @@ import { createRequire } from "node:module";
 import test from "node:test";
 
 const { syncDocumentDependencies } = createRequire(import.meta.url)("./sync-document-dependencies.cjs");
-const markerName = ".T0办公-document-lock.sha256";
+const markerName = ".T0 Office-document-lock.sha256";
 
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "T0办公-document-lock-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "T0 Office-document-lock-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ dependencies: { sharp: "^0.35.5" } }));
   fs.writeFileSync(path.join(root, "package-lock.json"), JSON.stringify({ packages: { "node_modules/sharp": { version: "0.35.5" } } }));

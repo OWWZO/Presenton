@@ -62,7 +62,7 @@ def test_codex_reauth_keeps_action_header_and_hides_provider_message(monkeypatch
     from enums.llm_provider import LLMProvider
     monkeypatch.setattr("utils.llm_client_error_handler.get_llm_provider", lambda: LLMProvider.CODEX)
     error = handle_llm_client_exceptions(BaseError(401, "expired token secret"))
-    assert error.headers == {"X-T0办公-Auth-Action": "codex-reauth"}
+    assert error.headers == {"X-T0-Office-Auth-Action": "codex-reauth"}
     assert error.error_code == "chatgpt_auth_required"
     assert "CHATGPT_AUTH_REQUIRED:" in error.detail
     assert "secret" not in error.detail

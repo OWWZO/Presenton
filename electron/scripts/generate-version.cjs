@@ -18,9 +18,9 @@ const update = {
   version,
   message: process.env.UPDATE_MESSAGE || existing.message || "",
   downloads: {
-    linux: `https://github.com/T0办公/T0办公/releases/download/electron-v${version}/T0办公-${version}.deb`,
-    mac: `https://github.com/T0办公/T0办公/releases/download/electron-v${version}/T0办公-${version}.dmg`,
-    windows: `https://github.com/T0办公/T0办公/releases/download/electron-v${version}/T0办公-${version}.exe`,
+    linux: `https://github.com/OWWZO/T0-Office/releases/download/electron-v${version}/T0-Office-${version}.deb`,
+    mac: `https://github.com/OWWZO/T0-Office/releases/download/electron-v${version}/T0-Office-${version}.dmg`,
+    windows: `https://github.com/OWWZO/T0-Office/releases/download/electron-v${version}/T0-Office-${version}.exe`,
   },
 };
 

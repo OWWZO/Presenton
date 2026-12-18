@@ -8,7 +8,7 @@ ARG CHROMIUM_SNAPSHOT=20260625T180000Z
 
 # LiteParse (Node + @llamaindex/liteparse) for document extraction; OCR via Tesseract.
 ENV APP_DATA_DIRECTORY=/app_data \
-    TEMP_DIRECTORY=/tmp/T0办公 \
+    TEMP_DIRECTORY=/tmp/t0-office \
     UV_SYSTEM_PYTHON=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -16,8 +16,8 @@ ENV APP_DATA_DIRECTORY=/app_data \
     EXPORT_PACKAGE_ROOT=/app/presentation-export \
     T0_OFFICE_APP_ROOT=/app \
     HF_HOME=/root/.cache/huggingface \
-    FASTEMBED_CACHE_PATH=/root/.cache/T0办公/fastembed \
-    T0_OFFICE_FASTEMBED_ICON_CACHE_DIR=/root/.cache/T0办公/fastembed-icons \
+    FASTEMBED_CACHE_PATH=/root/.cache/t0-office/fastembed \
+    T0_OFFICE_FASTEMBED_ICON_CACHE_DIR=/root/.cache/t0-office/fastembed-icons \
     PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
 RUN printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99snapshot \
@@ -57,13 +57,13 @@ RUN node /app/scripts/sync-document-dependencies.cjs
 COPY scripts/sync-presentation-export.cjs /app/scripts/sync-presentation-export.cjs
 COPY scripts/run-presentation-export.mjs /app/scripts/run-presentation-export.mjs
 COPY scripts/export-permissions.cjs /app/scripts/export-permissions.cjs
-COPY scripts/T0办公-terminal-banner.mjs /app/scripts/T0办公-terminal-banner.mjs
+COPY scripts/t0-terminal-banner.mjs /app/scripts/t0-terminal-banner.mjs
 COPY scripts/user-config-env.cjs /app/scripts/user-config-env.cjs
 COPY scripts/run-node-script.mjs /app/scripts/run-node-script.mjs
 RUN rm -rf /app/presentation-export \
     && node /app/scripts/sync-presentation-export.cjs --force \
     && test -f /app/presentation-export/runner.mjs \
-    && test -f /app/presentation-export/node_modules/@T0办公/export-core/dist/index.js
+    && test -f /app/presentation-export/node_modules/@t0-office/export-core/dist/index.js
 
 # Bind mount `.:/app` hides any .venv under servers/fastapi at runtime — install deps into
 # system site-packages (same interpreter `start.js` uses as `python`).

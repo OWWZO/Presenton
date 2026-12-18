@@ -56,7 +56,7 @@ function resolveElectronNodeExecutable(): string {
   }
 
   safeConsoleLog(
-    `[T0办公] Electron Node helper not found at ${helperExecutable}; falling back to the main executable.`,
+    `[T0 Office] Electron Node helper not found at ${helperExecutable}; falling back to the main executable.`,
   );
   return process.execPath;
 }
@@ -73,7 +73,7 @@ function ensureNestedStandaloneAssets(bundleRoot: string, serverCwd: string): vo
     }
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     fs.cpSync(source, destination, { recursive: true });
-    safeConsoleLog(`[T0办公] Linked Next.js assets: ${path.basename(source)} -> ${destination}`);
+    safeConsoleLog(`[T0 Office] Linked Next.js assets: ${path.basename(source)} -> ${destination}`);
   };
 
   copyIfMissing(
@@ -177,7 +177,7 @@ export async function startFastApiServer(
   fastApiProcess.stdout.on("data", onFastApiStdoutData);
   fastApiProcess.stderr.on("data", onFastApiStderrData);
   fastApiProcess.on("error", onFastApiError);
-  safeConsoleLog("[T0办公] FastAPI process spawned:", {
+  safeConsoleLog("[T0 Office] FastAPI process spawned:", {
     pid: fastApiProcess.pid,
     memory: memorySnapshotMb(),
   });

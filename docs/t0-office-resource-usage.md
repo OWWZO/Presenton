@@ -1,11 +1,11 @@
-# T0办公 Resource Usage Report
+# T0 Office Resource Usage Report
 
 **Test date:** 2026-09-02
 **Observation window:** 17:28:23 to 18:20:13 (+05:45)
 **Duration:** 51 minutes 50 seconds
 **Samples:** 1,551
 **Sampling interval:** approximately 2 seconds
-**Container:** `T0办公`
+**Container:** `T0 Office`
 **Test type:** Controlled k6 concurrency/load and resource-usage test
 **Profile:** `presentation4`
 **Concurrent users:** 4 virtual users per wave
@@ -14,7 +14,7 @@
 
 ## Executive summary
 
-T0办公 remained comparatively steady for most of the 51-minute observation window, but entered a substantially heavier resource-usage period during the final minute. Across the full run, median CPU utilization was **3.70%**, the processor queue was zero in **97.4%** of samples, and memory utilization remained at or below **21.36%** through the 95th percentile.
+T0 Office remained comparatively steady for most of the 51-minute observation window, but entered a substantially heavier resource-usage period during the final minute. Across the full run, median CPU utilization was **3.70%**, the processor queue was zero in **97.4%** of samples, and memory utilization remained at or below **21.36%** through the 95th percentile.
 
 Before 18:19:15, memory utilization rose gradually from **17.42%** to **21.49%**, available/free memory declined from **6,031.36 MB** to **5,733.38 MB**, and heap memory increased from **2,670.32 MB** to **3,271.32 MB**. This long portion of the run had average CPU utilization of **14.78%** and a maximum processor queue length of **2**.
 
@@ -58,7 +58,7 @@ Each run recorded 4 completed iterations, 24 HTTP requests, 28 successful checks
 
 ## Targeted endpoints
 
-The base target was the local T0办公 service at `http://127.0.0.1:5001`. Authentication was completed sequentially during k6 setup; the five-step presentation workflow was then executed concurrently by all four VUs.
+The base target was the local T0 Office service at `http://127.0.0.1:5001`. Authentication was completed sequentially during k6 setup; the five-step presentation workflow was then executed concurrently by all four VUs.
 
 | Order | Method and endpoint | Purpose | Execution model |
 |---:|---|---|---|
@@ -163,7 +163,7 @@ The fourth k6 run began at 18:04:06 and lasted approximately **11 minutes 6 seco
 
 ## Conclusion
 
-T0办公 showed low typical CPU demand, an almost always empty processor queue, and moderate memory use for most of the observation period. The long-term telemetry nevertheless shows a gradual increase in both memory utilization and heap memory before the final burst.
+T0 Office showed low typical CPU demand, an almost always empty processor queue, and moderate memory use for most of the observation period. The long-term telemetry nevertheless shows a gradual increase in both memory utilization and heap memory before the final burst.
 
 The last minute is the principal concern: all pressure indicators worsened together, heap memory repeatedly expanded into the 8–12 GB range, and the recording ended at the maximum observed memory utilization with CPU still elevated. This occurred about four minutes after the fourth and final k6 wave completed. The supplied data is sufficient to identify the post-test resource event, but not the exact endpoint or background process responsible, whether it caused user-visible failures, or whether memory was subsequently released.
 
@@ -171,10 +171,10 @@ A follow-up capture should include workload-stage markers and continue through a
 
 ## Raw artifacts
 
-- `T0办公-resource-usage.csv`
-- `T0办公-resource-usage.html`
+- `T0 Office-resource-usage.csv`
+- `T0 Office-resource-usage.html`
 - `run-performance-matrix.sh`
-- `k6/T0办公-concurrency.js`
+- `k6/T0 Office-concurrency.js`
 - `results/k6-presentation-4vu-10-20-30-40-slides-run-1-20260902-172826.json`
 - `results/k6-presentation-4vu-10-20-30-40-slides-run-2-20260902-174107.json`
 - `results/k6-presentation-4vu-10-20-30-40-slides-run-3-20260902-175258.json`

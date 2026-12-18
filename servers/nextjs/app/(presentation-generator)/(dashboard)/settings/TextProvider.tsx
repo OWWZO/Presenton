@@ -37,7 +37,7 @@ import VertexAzureManualFields from "@/components/VertexAzureManualFields";
 import BedrockManualFields from "@/components/BedrockManualFields";
 import { MixpanelEvent, trackEvent } from "@/utils/mixpanel";
 import OllamaConfig from "@/components/OllamaConfig";
-import Onboardingt0Account from "@/components/OnBoarding/Onboardingt0Account";
+import OnboardingT0Account from "@/components/OnBoarding/OnboardingT0Account";
 import Image from "next/image";
 import CreatableModelInput from "@/components/CreatableModelInput";
 import AdvancedTextProviderSettings from "@/components/AdvancedTextProviderSettings";
@@ -586,7 +586,7 @@ const TextProvider = ({ onInputChange, llmConfig }: OpenAIConfigProps) => {
             >
               <div className="flex flex-col justify-start w-full ">
                 {selectedProvider === "t0-office" ? (
-                  <Onboardingt0Account
+                  <OnboardingT0Account
                     variant="settings"
                     onDisconnect={() => {
                       onInputChange("", "LLM");

@@ -1020,7 +1020,7 @@
                               "name": "detail_label",
                               "max_length": 12,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 0,
                                 "y": 0
@@ -1060,7 +1060,7 @@
                               "name": "detail_value",
                               "max_length": 55,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 100.72,
                                 "y": -1.14
@@ -1239,7 +1239,7 @@
                               "name": "detail_value",
                               "max_length": 55,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 102.18,
                                 "y": 0
@@ -1296,7 +1296,7 @@
                               "name": "detail_label",
                               "max_length": 12,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 0,
                                 "y": 0
@@ -1336,7 +1336,7 @@
                               "name": "detail_value",
                               "max_length": 55,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 101.64,
                                 "y": 1.15
@@ -10453,31 +10453,31 @@
                 "type": "timeline",
                 "items": [
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Land Acquisition",
                     "description": "Secure the development site and complete the necessary acquisition and ownership documentation.",
                     "focus": "01"
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Concept Design & Feasibility",
                     "description": "Develop the initial architectural concept, assess project feasibility, and establish the development strategy.",
                     "focus": "02"
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Planning Approvals",
                     "description": "Obtain required planning, zoning, environmental, and development approvals from relevant authorities.",
                     "focus": "03"
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Construction Mobilization",
                     "description": "Prepare the site, appoint contractors, organize resources, and begin initial construction activities.",
                     "focus": "04"
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Handover",
                     "description": "Complete final approvals and hand over finished residences to owners and residents.",
                     "focus": "05"
@@ -14576,7 +14576,7 @@
                             "x": 0,
                             "y": 44.46
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         }
                       ],
                       "name": "text_card_copy",
@@ -14721,7 +14721,7 @@
                             "x": 0,
                             "y": 44.46
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         }
                       ],
                       "name": "text_card_copy",
@@ -14855,7 +14855,7 @@
                             "x": 0,
                             "y": 44.45
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         }
                       ],
                       "name": "text_card_copy",
@@ -15018,7 +15018,7 @@
                             "x": 0,
                             "y": 44.45
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         }
                       ],
                       "name": "text_card_copy",
@@ -21266,7 +21266,7 @@
                               "name": "detail_label",
                               "max_length": 12,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 0,
                                 "y": 0
@@ -21306,7 +21306,7 @@
                               "name": "detail_value",
                               "max_length": 55,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 100.72,
                                 "y": -1.14
@@ -21485,7 +21485,7 @@
                               "name": "detail_value",
                               "max_length": 55,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 102.18,
                                 "y": 0
@@ -21542,7 +21542,7 @@
                               "name": "detail_label",
                               "max_length": 12,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 0,
                                 "y": 0
@@ -21582,7 +21582,7 @@
                               "name": "detail_value",
                               "max_length": 55,
                               "min_length": 4,
-                              "__presenton_manual_position": true,
+                              "__t0_manual_position": true,
                               "position": {
                                 "x": 101.64,
                                 "y": 1.15
@@ -23720,7 +23720,7 @@
                             "x": 0,
                             "y": 44.46
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         }
                       ],
                       "name": "text_card_copy",
@@ -23865,7 +23865,7 @@
                             "x": 0,
                             "y": 44.46
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         }
                       ],
                       "name": "text_card_copy",
@@ -23999,7 +23999,7 @@
                             "x": 0,
                             "y": 44.45
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         }
                       ],
                       "name": "text_card_copy",
@@ -24162,7 +24162,7 @@
                             "x": 0,
                             "y": 44.45
                           },
-                          "__presenton_manual_position": true
+                          "__t0_manual_position": true
                         }
                       ],
                       "name": "text_card_copy",
@@ -40264,31 +40264,31 @@
                 "type": "timeline",
                 "items": [
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Land Acquisition",
                     "description": "Secure the development site and complete the necessary acquisition and ownership documentation.",
                     "focus": "01"
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Concept Design & Feasibility",
                     "description": "Develop the initial architectural concept, assess project feasibility, and establish the development strategy.",
                     "focus": "02"
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Planning Approvals",
                     "description": "Obtain required planning, zoning, environmental, and development approvals from relevant authorities.",
                     "focus": "03"
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Construction Mobilization",
                     "description": "Prepare the site, appoint contractors, organize resources, and begin initial construction activities.",
                     "focus": "04"
                   },
                   {
-                    "icon": "https://presenton-public-eu.s3.eu-central-1.amazonaws.com/users/1d5ec2f2-3119-4132-b483-df5c3c6b05c4/pptx-to-json/4edd6e52-ecc8-463d-9238-757828e8247c/images/Freeform_41-ff4836cea453.svg",
+                    "icon": "/static/icons/regular/lightbulb.svg",
                     "heading": "Handover",
                     "description": "Complete final approvals and hand over finished residences to owners and residents.",
                     "focus": "05"

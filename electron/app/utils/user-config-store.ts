@@ -127,7 +127,7 @@ function acquireLock(configPath: string): () => void {
         } catch (error) {
           const code = (error as NodeJS.ErrnoException | undefined)?.code;
           if (code !== "ENOENT") {
-            console.warn("[T0办公] Failed to release user config lock", error);
+            console.warn("[T0 Office] Failed to release user config lock", error);
           }
         }
       };
@@ -176,7 +176,7 @@ function copyBackupIfPossible(configPath: string, primaryValid: boolean): void {
       });
     }
   } catch (error) {
-    console.warn("[T0办公] Failed to update user config backup", error);
+    console.warn("[T0 Office] Failed to update user config backup", error);
   }
 }
 

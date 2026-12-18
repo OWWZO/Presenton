@@ -478,7 +478,7 @@ def test_handle_llm_client_exceptions(monkeypatch):
     )
     assert codex_auth.status_code == 401
     assert "CHATGPT_AUTH_REQUIRED:" in codex_auth.detail
-    assert codex_auth.headers == {"X-T0办公-Auth-Action": "codex-reauth"}
+    assert codex_auth.headers == {"X-T0-Office-Auth-Action": "codex-reauth"}
 
     generic = handle_llm_client_exceptions(ValueError("oops"))
     assert generic.error_code == "provider_error"

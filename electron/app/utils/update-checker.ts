@@ -9,10 +9,10 @@ import { safeStderrWrite } from "./safe-console";
  */
 const VERSION_JSON_URL =
   process.env.UPDATE_SERVER_URL ||
-  "https://raw.githubusercontent.com/T0办公/T0办公/refs/heads/main/electron/version.json";
+  "https://raw.githubusercontent.com/T0 Office/T0 Office/refs/heads/main/electron/version.json";
 
 const CURRENT_VERSION = app.getVersion();
-const WEBSITE_DOWNLOAD_URL = "https://T0办公.ai/download";
+const WEBSITE_DOWNLOAD_URL = "https://github.com/OWWZO/T0-Office/download";
 
 /** Maximum number of fetch attempts (polls). */
 const MAX_ATTEMPTS = 3;
@@ -70,7 +70,7 @@ async function fetchVersionInfo(): Promise<VersionResponse | null> {
     log(`Fetching ${VERSION_JSON_URL}...`);
     const response = await net.fetch(VERSION_JSON_URL, {
       method: "GET",
-      headers: { "User-Agent": `T0办公/${CURRENT_VERSION}` },
+      headers: { "User-Agent": `T0 Office/${CURRENT_VERSION}` },
     });
     if (!response.ok) {
       log(`Fetch failed: HTTP ${response.status}`);
@@ -238,7 +238,7 @@ function injectUpdateBanner(
         <span style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;">
           <span style="font-size:18px;">✨</span>
           <span>
-            T0办公&nbsp;<strong style="color:#5141e5">${latest}</strong>&nbsp;is available
+            T0 Office&nbsp;<strong style="color:#5141e5">${latest}</strong>&nbsp;is available
             &mdash;&nbsp;you have&nbsp;<strong>${CURRENT_VERSION}</strong>
           </span>
         </span>

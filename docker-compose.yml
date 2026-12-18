@@ -1,7 +1,7 @@
 services:
   production:
     platform: ${T0_OFFICE_DOCKER_PLATFORM:-linux/amd64}
-    # image: ghcr.io/T0办公/T0办公:latest
+    # image: ghcr.io/owwzo/t0-office:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -130,7 +130,7 @@ services:
 
   production-gpu:
     platform: ${T0_OFFICE_DOCKER_PLATFORM:-linux/amd64}
-    # image: ghcr.io/T0办公/T0办公:latest
+    # image: ghcr.io/owwzo/t0-office:latest
     build:
       context: .
       dockerfile: Dockerfile

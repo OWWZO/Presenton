@@ -1,6 +1,6 @@
 # Multi-Arch Docker Release
 
-This document describes how to publish `T0办公` as a multi-architecture image to GitHub Container Registry (`ghcr.io`).
+This document describes how to publish `T0 Office` as a multi-architecture image to GitHub Container Registry (`ghcr.io`).
 
 The flow is:
 
@@ -14,7 +14,7 @@ The flow is:
 After a successful local production build, the image should exist as:
 
 ```text
-T0办公-3-production:latest
+T0 Office-3-production:latest
 ```
 
 ## Release Tags
@@ -22,10 +22,10 @@ T0办公-3-production:latest
 This example uses version `v0.9.3-beta`:
 
 ```text
-ghcr.io/T0办公/T0办公:v0.9.3-beta-arm64
-ghcr.io/T0办公/T0办公:v0.9.3-beta-amd64
-ghcr.io/T0办公/T0办公:v0.9.3-beta
-ghcr.io/T0办公/T0办公:latest
+ghcr.io/owwzo/t0-office:v0.9.3-beta-arm64
+ghcr.io/owwzo/t0-office:v0.9.3-beta-amd64
+ghcr.io/owwzo/t0-office:v0.9.3-beta
+ghcr.io/owwzo/t0-office:latest
 ```
 
 ## 1. Push the ARM64 Image From macOS
@@ -33,10 +33,10 @@ ghcr.io/T0办公/T0办公:latest
 Run this on the Mac machine that built the ARM64 image:
 
 ```bash
-docker tag T0办公-3-production:latest \
-  ghcr.io/T0办公/T0办公:v0.9.3-beta-arm64
+docker tag T0 Office-3-production:latest \
+  ghcr.io/owwzo/t0-office:v0.9.3-beta-arm64
 
-docker push ghcr.io/T0办公/T0办公:v0.9.3-beta-arm64
+docker push ghcr.io/owwzo/t0-office:v0.9.3-beta-arm64
 ```
 
 ## 2. Push the AMD64 Image From Linux
@@ -44,10 +44,10 @@ docker push ghcr.io/T0办公/T0办公:v0.9.3-beta-arm64
 Run this on the Linux machine that built the AMD64 image:
 
 ```bash
-docker tag T0办公-3-production:latest \
-  ghcr.io/T0办公/T0办公:v0.9.3-beta-amd64
+docker tag T0 Office-3-production:latest \
+  ghcr.io/owwzo/t0-office:v0.9.3-beta-amd64
 
-docker push ghcr.io/T0办公/T0办公:v0.9.3-beta-amd64
+docker push ghcr.io/owwzo/t0-office:v0.9.3-beta-amd64
 ```
 
 ## 3. Create the Multi-Arch Manifest
@@ -56,25 +56,25 @@ After both architecture-specific images are pushed, run this on either machine:
 
 ```bash
 docker buildx imagetools create \
-  -t ghcr.io/T0办公/T0办公:v0.9.3-beta \
-  ghcr.io/T0办公/T0办公:v0.9.3-beta-amd64 \
-  ghcr.io/T0办公/T0办公:v0.9.3-beta-arm64
+  -t ghcr.io/owwzo/t0-office:v0.9.3-beta \
+  ghcr.io/owwzo/t0-office:v0.9.3-beta-amd64 \
+  ghcr.io/owwzo/t0-office:v0.9.3-beta-arm64
 ```
 
 ## 4. Promote the Release to `latest`
 
 ```bash
 docker buildx imagetools create \
-  -t ghcr.io/T0办公/T0办公:latest \
-  ghcr.io/T0办公/T0办公:v0.9.3-beta
+  -t ghcr.io/owwzo/t0-office:latest \
+  ghcr.io/owwzo/t0-office:v0.9.3-beta
 ```
 
 ## 5. Verify the Published Manifests
 
 ```bash
-docker buildx imagetools inspect ghcr.io/T0办公/T0办公:v0.9.3-beta
+docker buildx imagetools inspect ghcr.io/owwzo/t0-office:v0.9.3-beta
 
-docker buildx imagetools inspect ghcr.io/T0办公/T0办公:latest
+docker buildx imagetools inspect ghcr.io/owwzo/t0-office:latest
 ```
 
 Both manifests should include:

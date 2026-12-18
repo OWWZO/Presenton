@@ -22,7 +22,7 @@ exports.registerGlobSecurityTests = ({ modernMatcherPath, modernGlobPath, legacy
 
   test("glob cancellation stops directory traversal and preserves ordinary discovery", async () => {
     const { glob } = require(modernGlobPath);
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), "T0办公-glob-security-"));
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "T0 Office-glob-security-"));
     try {
       for (let i = 0; i < 5; i++) {
         for (let j = 0; j < 5; j++) {
