@@ -19,6 +19,7 @@ nltk
 chroma
 container.db
 .next-build
+.playwright-cli/
 .cursor
 .vscode
 .agents
