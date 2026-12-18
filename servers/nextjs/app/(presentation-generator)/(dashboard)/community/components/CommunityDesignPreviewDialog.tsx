@@ -153,9 +153,9 @@ export default function CommunityDesignPreviewDialog({
   const referencePresentationIds = getCommunityReferenceIds(presentation);
   const setupProviders = Array.from(
     new Set([
-      textProvider ?? "presenton",
-      imageProvider ?? "presenton",
-      webSearchProvider ?? "presenton",
+      textProvider ?? "t0-office",
+      imageProvider ?? "t0-office",
+      webSearchProvider ?? "t0-office",
     ])
   );
 
@@ -270,7 +270,7 @@ export default function CommunityDesignPreviewDialog({
                     <dl className="mt-2.5 space-y-2.5">
                       <SetupRow label="Text">
                         <SetupChip>
-                          {textProvider ? getProviderVisual(textProvider).label : "Presenton managed"}
+                          {textProvider ? getProviderVisual(textProvider).label : "T0 Office managed"}
                         </SetupChip>
                         {setup?.text_model?.trim() && (
                           <SetupChip>{setup.text_model}</SetupChip>
@@ -278,12 +278,12 @@ export default function CommunityDesignPreviewDialog({
                       </SetupRow>
                       <SetupRow label="Images">
                         <SetupChip>
-                          {imageProvider ? getProviderVisual(imageProvider).label : "Presenton managed"}
+                          {imageProvider ? getProviderVisual(imageProvider).label : "T0 Office managed"}
                         </SetupChip>
                       </SetupRow>
                       <SetupRow label="Web Search">
                         <SetupChip>
-                          {webSearchProvider ? getProviderVisual(webSearchProvider).label : "Presenton managed"}
+                          {webSearchProvider ? getProviderVisual(webSearchProvider).label : "T0 Office managed"}
                         </SetupChip>
                       </SetupRow>
                       {referencePresentationIds.length > 0 && (
@@ -490,7 +490,7 @@ function getProviderVisual(provider: string) {
       .filter(Boolean)
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(" ") ??
-    "Presenton";
+    "t0-office";
   const initials =
     label
       .split(/\s+/)

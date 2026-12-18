@@ -91,7 +91,7 @@ async def test_image_provider(config: ImageProviderTestConfig):
 
     try:
         # Test images are temporary and never enter the user's asset library.
-        with TemporaryDirectory(prefix="presenton-image-test-") as directory:
+        with TemporaryDirectory(prefix="t0-image-test-") as directory:
             service = ImageGenerationService(directory, config=settings)
 
             async def generate_sample():
@@ -99,7 +99,7 @@ async def test_image_provider(config: ImageProviderTestConfig):
                     # Common searches may return cached public results even for
                     # invalid keys. Force an uncached authentication check first.
                     await service.get_image_from_pexels(
-                        f"__presenton_auth_check_{uuid.uuid4().hex}", limit=1
+                        f"__t0_auth_check_{uuid.uuid4().hex}", limit=1
                     )
                 return await service.generate_image(
                     ImagePrompt(prompt="A mountain lake on a sunny day")
@@ -224,7 +224,7 @@ async def search_stock_images(
         # Pexels can return cached public responses for common queries.
         # Use a nonce query in strict mode to force a real auth check.
         if strict_api_key:
-            validation_query = f"__presenton_auth_check_{uuid.uuid4().hex}"
+            validation_query = f"__t0_auth_check_{uuid.uuid4().hex}"
             await image_generation_service.get_image_from_pexels(
                 validation_query,
                 api_key=api_key,

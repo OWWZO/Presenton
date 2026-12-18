@@ -6,11 +6,11 @@
 }
 
 .motion-enter {
-  animation: presenton-content-enter 220ms var(--motion-ease-out) backwards;
+  animation: t0-content-enter 220ms var(--motion-ease-out) backwards;
 }
 
 .motion-fade {
-  animation: presenton-fade-in 180ms var(--motion-ease-out) backwards;
+  animation: t0-fade-in 180ms var(--motion-ease-out) backwards;
 }
 
 .motion-enter[data-motion-complete], .motion-fade[data-motion-complete] {
@@ -48,17 +48,17 @@
   z-index: 1;
 }
 
-@keyframes presenton-content-enter {
+@keyframes t0-content-enter {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes presenton-fade-in {
+@keyframes t0-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes presenton-fade-out {
+@keyframes t0-fade-out {
   from { opacity: 1; }
   to { opacity: 0; }
 }
@@ -93,27 +93,27 @@
 /* Radix presence keeps exit animations mounted, so dismissal remains smooth.
    Preserve Tailwind's position variables, including bottom-aligned dialogs. */
 .motion-overlay[data-state="open"] {
-  animation: presenton-fade-in 180ms var(--motion-ease-out);
+  animation: t0-fade-in 180ms var(--motion-ease-out);
 }
 
 .motion-overlay[data-state="closed"] {
-  animation: presenton-fade-out 120ms var(--motion-ease-in);
+  animation: t0-fade-out 120ms var(--motion-ease-in);
 }
 
 .motion-dialog[data-state="open"] {
-  animation: presenton-dialog-enter 220ms var(--motion-ease-out);
+  animation: t0-dialog-enter 220ms var(--motion-ease-out);
 }
 
 .motion-dialog[data-state="closed"] {
-  animation: presenton-dialog-exit 120ms var(--motion-ease-in);
+  animation: t0-dialog-exit 120ms var(--motion-ease-in);
 }
 
-@keyframes presenton-dialog-enter {
+@keyframes t0-dialog-enter {
   from { opacity: 0; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) translateY(8px) scale(0.985); }
   to { opacity: 1; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) scale(1); }
 }
 
-@keyframes presenton-dialog-exit {
+@keyframes t0-dialog-exit {
   from { opacity: 1; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) scale(1); }
   to { opacity: 0; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) translateY(2px) scale(0.995); }
 }
@@ -125,19 +125,19 @@
 }
 
 .motion-popover[data-state="open"] {
-  animation: presenton-popover-enter 160ms var(--motion-ease-out);
+  animation: t0-popover-enter 160ms var(--motion-ease-out);
 }
 
 .motion-popover[data-state="closed"] {
-  animation: presenton-popover-exit 100ms var(--motion-ease-in);
+  animation: t0-popover-exit 100ms var(--motion-ease-in);
 }
 
-@keyframes presenton-popover-enter {
+@keyframes t0-popover-enter {
   from { opacity: 0; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) scale(0.98); filter: blur(2px); }
   to { opacity: 1; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) scale(1); filter: blur(0); }
 }
 
-@keyframes presenton-popover-exit {
+@keyframes t0-popover-exit {
   from { opacity: 1; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) scale(1); }
   to { opacity: 0; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) scale(0.995); }
 }
@@ -148,11 +148,11 @@
 }
 
 .motion-tooltip[data-state="delayed-open"] {
-  animation: presenton-popover-enter 120ms var(--motion-ease-out);
+  animation: t0-popover-enter 120ms var(--motion-ease-out);
 }
 
 .motion-tooltip[data-state="closed"] {
-  animation: presenton-fade-out 80ms var(--motion-ease-in);
+  animation: t0-fade-out 80ms var(--motion-ease-in);
 }
 
 /* Keep the existing directional sheet animation, with a shorter exit. */

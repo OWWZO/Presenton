@@ -85,7 +85,7 @@ def test_explicit_regeneration_creates_new_slides_while_reconnects_resume(monkey
 
 
 @pytest.mark.parametrize("mode,content,provider", [
-    ("smart", "Solar power", "presenton"),
+    ("smart", "Solar power", "t0"),
     ("smart", "", "codex"),
     ("standard", "Solar power", "codex"),
 ])

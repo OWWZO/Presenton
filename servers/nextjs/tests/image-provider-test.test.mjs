@@ -11,7 +11,7 @@ let temporaryDirectory;
 const originalFetch = globalThis.fetch;
 
 test.before(async () => {
-  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "presenton-image-test-"));
+  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "t0-image-test-"));
   const outfile = path.join(temporaryDirectory, "images.mjs");
   await build({
     entryPoints: [path.resolve("app/(presentation-generator)/services/api/images.ts")],

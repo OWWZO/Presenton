@@ -7,14 +7,14 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from models.sql.presentation import PresentationModel
 from models.sql.slide import SlideModel
 from models.sql.user import User
-from services import presenton_cloud_persistence
+from services import t0_cloud_persistence
 
 
 def test_cloud_generation_is_mirrored_into_the_local_database(monkeypatch, tmp_path):
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'mirror.db'}")
     session_maker = async_sessionmaker(engine, expire_on_commit=False)
     monkeypatch.setattr(
-        presenton_cloud_persistence,
+        t0_cloud_persistence,
         "async_session_maker",
         session_maker,
     )
@@ -41,7 +41,7 @@ def test_cloud_generation_is_mirrored_into_the_local_database(monkeypatch, tmp_p
             )
             await session.commit()
 
-        await presenton_cloud_persistence.persist_cloud_presentation_created(
+        await t0_cloud_persistence.persist_cloud_presentation_created(
             owner_id,
             {
                 "content": "Build a launch plan",
@@ -66,7 +66,7 @@ def test_cloud_generation_is_mirrored_into_the_local_database(monkeypatch, tmp_p
             session.add(created)
             await session.commit()
 
-        await presenton_cloud_persistence.persist_cloud_presentation_complete(
+        await t0_cloud_persistence.persist_cloud_presentation_complete(
             owner_id,
             {
                 "id": str(presentation_id),
@@ -114,7 +114,7 @@ def test_cloud_generation_is_mirrored_into_the_local_database(monkeypatch, tmp_p
             session.add(completed)
             await session.commit()
 
-        await presenton_cloud_persistence.persist_cloud_presentation_created(
+        await t0_cloud_persistence.persist_cloud_presentation_created(
             owner_id,
             {
                 "content": "Build a launch plan",

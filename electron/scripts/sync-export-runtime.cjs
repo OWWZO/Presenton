@@ -19,7 +19,7 @@ function installedVersion(root) {
   const packagePath = path.join(
     root,
     "node_modules",
-    "@presenton",
+    "@T0办公",
     "export-core",
     "package.json",
   );

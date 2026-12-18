@@ -10,7 +10,7 @@ let api;
 let temporaryDirectory;
 
 test.before(async () => {
-  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "presenton-blank-"));
+  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "t0-blank-"));
   const outputFile = path.join(temporaryDirectory, "bundle.mjs");
   await build({
     entryPoints: [path.resolve("app/(presentation-generator)/services/api/presentation-generation.ts")],

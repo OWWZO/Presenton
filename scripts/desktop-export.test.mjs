@@ -8,13 +8,13 @@ import { fileURLToPath } from "node:url";
 import { runNodeScript } from "./run-node-script.mjs";
 
 test("startup Node helpers preserve literal paths, arguments, environment and exit errors", async () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "presenton node & scripts "));
+  const directory = mkdtempSync(path.join(tmpdir(), "T0办公 node & scripts "));
   try {
     const script = path.join(directory, "sync & helper; script.cjs");
     const output = path.join(directory, "output.json");
-    writeFileSync(script, 'require("node:fs").writeFileSync(process.argv[2], JSON.stringify({args: process.argv.slice(3), cwd: process.cwd(), control: process.env.PRESENTON_NODE_HELPER_CONTROL}));');
+    writeFileSync(script, 'require("node:fs").writeFileSync(process.argv[2], JSON.stringify({args: process.argv.slice(3), cwd: process.cwd(), control: process.env.T0_OFFICE_NODE_HELPER_CONTROL}));');
     const args = ["spaces in an argument", "$(echo unsafe)", "one;two", "a&b"];
-    await runNodeScript(script, [output, ...args], { cwd: directory, stdio: "ignore", env: { ...process.env, PRESENTON_NODE_HELPER_CONTROL: "control" } });
+    await runNodeScript(script, [output, ...args], { cwd: directory, stdio: "ignore", env: { ...process.env, T0_OFFICE_NODE_HELPER_CONTROL: "control" } });
     const result = JSON.parse(readFileSync(output, "utf8"));
     assert.deepEqual(result.args, args);
     assert.equal(result.control, "control");
@@ -28,9 +28,9 @@ test("startup Node helpers preserve literal paths, arguments, environment and ex
 });
 
 test("export credentials are scoped to the two desktop origins without installing a hostname cookie", () => {
-  const directory = mkdtempSync(path.join(tmpdir(), "presenton-desktop-export-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "T0办公-desktop-export-"));
   try {
-    const packageDirectory = path.join(directory, "node_modules", "@presenton", "export-core");
+    const packageDirectory = path.join(directory, "node_modules", "@T0办公", "export-core");
     mkdirSync(packageDirectory, { recursive: true });
     writeFileSync(path.join(packageDirectory, "package.json"), JSON.stringify({ type: "module", exports: "./index.mjs" }));
     writeFileSync(path.join(packageDirectory, "index.mjs"), "export async function runTask(task, options) { return JSON.stringify({ task, options }); }");
@@ -40,16 +40,16 @@ test("export credentials are scoped to the two desktop origins without installin
     const origins = ["http://127.0.0.1:40001", "http://127.0.0.1:40000"];
     const token = "a".repeat(64);
     const taskFile = path.join(directory, "task.json");
-    writeFileSync(taskFile, JSON.stringify({ type: "export", url: "https://external.example/presentation", cookieHeader: `presenton_desktop_session=${token}` }));
+    writeFileSync(taskFile, JSON.stringify({ type: "export", url: "https://external.example/presentation", cookieHeader: `T0_OFFICE_desktop_session=${token}` }));
     execFileSync(process.execPath, [runner, taskFile], { env: {
-      ...process.env, PRESENTON_ELECTRON: "true", PRESENTON_DESKTOP_TOKEN: token,
-      PRESENTON_DESKTOP_ORIGINS: origins.join(","),
+      ...process.env, T0_OFFICE_ELECTRON: "true", T0_OFFICE_DESKTOP_TOKEN: token,
+      T0_OFFICE_DESKTOP_ORIGINS: origins.join(","),
     } });
     const response = JSON.parse(readFileSync(path.join(directory, "task.response.json"), "utf8"));
     const { task, options } = JSON.parse(response.data);
     assert.equal("cookieHeader" in task, false);
     assert.deepEqual(options.urlConfigs, origins.map((url) => ({
-      url, match: "origin", headers: { "x-presenton-desktop-token": token },
+      url, match: "origin", headers: { "x-t0-office-desktop-token": token },
     })));
     assert.equal(options.urlConfigs.some((config) => "cookies" in config), false);
   } finally {

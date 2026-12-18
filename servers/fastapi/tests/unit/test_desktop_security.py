@@ -16,7 +16,7 @@ from api.v1.auth.router import API_V1_AUTH_ROUTER
 from api.v1.auth.users import read_user_from_cookie
 from api.v1.ppt.endpoints import images
 from models.sql.api_key import ApiKey
-from models.sql.presenton_cloud_provider import PresentonCloudProvider
+from models.sql.t0_cloud_provider import T0办公CloudProvider
 from models.sql.provider_settings import ProviderSettings
 from models.sql.user import User
 from services.database import get_async_session
@@ -28,8 +28,8 @@ TOKEN = "a" * 64
 @pytest.fixture
 def desktop_client(monkeypatch, tmp_path):
     for key, value in {
-        "PRESENTON_ELECTRON": "true", "PRESENTON_DESKTOP_TOKEN": TOKEN,
-        "PRESENTON_DESKTOP_ORIGINS": "http://127.0.0.1:40001,http://127.0.0.1:40000",
+        "T0_OFFICE_ELECTRON": "true", "T0_OFFICE_DESKTOP_TOKEN": TOKEN,
+        "T0_OFFICE_DESKTOP_ORIGINS": "http://127.0.0.1:40001,http://127.0.0.1:40000",
         "DISABLE_AUTH": "true", "CAN_CHANGE_KEYS": "true",
         "NEXT_PUBLIC_URL": "http://127.0.0.1:40001",
         "NEXT_PUBLIC_FAST_API": "http://127.0.0.1:40000",
@@ -42,7 +42,7 @@ def desktop_client(monkeypatch, tmp_path):
 
     async def initialize():
         async with engine.begin() as connection:
-            for table in (User, ApiKey, ProviderSettings, PresentonCloudProvider):
+            for table in (User, ApiKey, ProviderSettings, T0办公CloudProvider):
                 await connection.run_sync(table.__table__.create)
         async with sessions() as session:
             session.add(ProviderSettings(id=1, config={"LLM": "openai", "OPENAI_API_KEY": "saved-provider-key"}))
@@ -58,7 +58,7 @@ def desktop_client(monkeypatch, tmp_path):
         return None
 
     monkeypatch.setattr(middlewares, "async_session_maker", sessions)
-    monkeypatch.setattr(middlewares, "maybe_proxy_presenton_cloud_request", no_cloud)
+    monkeypatch.setattr(middlewares, "maybe_proxy_t0_cloud_request", no_cloud)
     app = FastAPI()
     app.include_router(API_V1_ADMIN_ROUTER)
     app.include_router(API_V1_AUTH_ROUTER)
@@ -92,7 +92,7 @@ def test_valid_credential_cannot_bypass_origin_or_host(desktop_client, headers):
 def test_stale_or_missing_startup_credential_fails_closed(desktop_client, monkeypatch):
     client, _ = desktop_client
     assert client.get("/api/v1/auth/status", headers={DESKTOP_TOKEN_HEADER: "b" * 64}).status_code == 401
-    monkeypatch.delenv("PRESENTON_DESKTOP_TOKEN")
+    monkeypatch.delenv("T0_OFFICE_DESKTOP_TOKEN")
     assert client.get("/api/v1/auth/status", headers={DESKTOP_TOKEN_HEADER: TOKEN}).status_code == 503
 
 

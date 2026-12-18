@@ -5,7 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 
-class OfficeDocumentError(Exception):
+class t0DocumentError(Exception):
     pass
 
 
@@ -32,7 +32,7 @@ def _read_xml(archive: zipfile.ZipFile, member: str) -> ElementTree.Element:
     try:
         return ElementTree.fromstring(archive.read(member))
     except (KeyError, ElementTree.ParseError) as exc:
-        raise OfficeDocumentError(f"Could not read {member}") from exc
+        raise t0DocumentError(f"Could not read {member}") from exc
 
 
 def _text_nodes(root: ElementTree.Element) -> list[str]:
@@ -148,7 +148,7 @@ def extract_office_document_text(file_path: str) -> str:
             return file.read()
 
     if extension in _UNSUPPORTED_LEGACY_EXTENSIONS:
-        raise OfficeDocumentError(
+        raise t0DocumentError(
             f"{extension} files require an external office conversion engine; "
             "save the document in a modern OOXML or OpenDocument format first"
         )
@@ -164,8 +164,8 @@ def extract_office_document_text(file_path: str) -> str:
             if extension in _ODF_EXTENSIONS:
                 return _extract_odf(archive)
     except (OSError, zipfile.BadZipFile) as exc:
-        raise OfficeDocumentError(
+        raise t0DocumentError(
             f"Could not parse {os.path.basename(file_path)}"
         ) from exc
 
-    raise OfficeDocumentError(f"Unsupported office document format: {extension}")
+    raise t0DocumentError(f"Unsupported office document format: {extension}")

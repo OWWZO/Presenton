@@ -8,7 +8,7 @@ from utils.provider_errors import ProviderHTTPException, normalize_provider_erro
 
 
 LOGGER = logging.getLogger(__name__)
-CHATGPT_AUTH_REQUIRED_HEADER = {"X-Presenton-Auth-Action": "codex-reauth"}
+CHATGPT_AUTH_REQUIRED_HEADER = {"X-T0办公-Auth-Action": "codex-reauth"}
 CHATGPT_AUTH_REQUIRED_PREFIX = "CHATGPT_AUTH_REQUIRED:"
 
 

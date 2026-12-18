@@ -102,7 +102,7 @@ const SettingsPage = () => {
   }, [selectedProvider, llmConfig.DISABLE_IMAGE_GENERATION, llmConfig.WEB_GROUNDING]);
 
   const ensureSelectedStockProviderReady = async (): Promise<boolean> => {
-    if (llmConfig.LLM === "presenton" || llmConfig.DISABLE_IMAGE_GENERATION) {
+    if (llmConfig.LLM === "t0-office" || llmConfig.DISABLE_IMAGE_GENERATION) {
       return true;
     }
 
@@ -148,10 +148,10 @@ const SettingsPage = () => {
       return false;
     }
   };
-  const checkPresentonAuthStatus = async () => {
+  const checkt0AuthStatus = async () => {
     try {
       const response = await fetch(
-        getApiUrl("/api/v1/auth/presenton/status"),
+        getApiUrl("/api/v1/auth/t0/status"),
         {
           credentials: "include",
           cache: "no-store",
@@ -176,12 +176,12 @@ const SettingsPage = () => {
         return;
       }
     }
-    if (llmConfig.LLM === "presenton") {
-      const isConnected = await checkPresentonAuthStatus();
+    if (llmConfig.LLM === "t0-office") {
+      const isConnected = await checkt0AuthStatus();
       if (!isConnected) {
         notify.warning(
-          "Connect Presenton first",
-          "Sign in to Presenton Cloud before selecting it as the text provider."
+          "Connect T0 Office first",
+          "Sign in to T0 Office Cloud before selecting it as the text provider."
         );
         setSelectedProvider("text-provider");
         return;
@@ -268,7 +268,7 @@ const SettingsPage = () => {
   const textProviderLabel =
     LLM_PROVIDERS[textProviderKey]?.label || textProviderKey || "No text provider";
   const selectedTextModel =
-    textProviderKey === "presenton"
+    textProviderKey === "t0-office"
       ? ""
       : textProviderKey === "openai"
       ? llmConfig.OPENAI_MODEL
@@ -307,7 +307,7 @@ const SettingsPage = () => {
     ? `${textProviderLabel} (${selectedTextModel})`
     : textProviderLabel;
 
-  const imageSummary = textProviderKey === "presenton"
+  const imageSummary = textProviderKey === "t0-office"
     ? "Cloud images"
     : llmConfig.DISABLE_IMAGE_GENERATION
       ? "Image generation disabled"
@@ -316,7 +316,7 @@ const SettingsPage = () => {
         llmConfig.IMAGE_PROVIDER
         : "No image provider";
   const webSearchProviderKey = (llmConfig.WEB_SEARCH_PROVIDER || "").toLowerCase();
-  const webSearchSummary = textProviderKey === "presenton"
+  const webSearchSummary = textProviderKey === "t0-office"
     ? "Cloud web search"
     : llmConfig.WEB_GROUNDING
       ? `Web: ${WEB_SEARCH_PROVIDERS[webSearchProviderKey]?.label || "No provider"}`
@@ -324,7 +324,7 @@ const SettingsPage = () => {
 
   useEffect(() => {
     if (
-      llmConfig.LLM === "presenton" &&
+      llmConfig.LLM === "t0-office" &&
       (selectedProvider === "image-provider" || selectedProvider === "web-search-provider")
     ) {
       setSelectedProvider("text-provider");
@@ -422,7 +422,7 @@ const SettingsPage = () => {
           className={selectedProvider === "admin" ? "max-md:hidden" : ""}
           selectedProvider={selectedProvider}
           setSelectedProvider={selectSettingsSection}
-          presentonSelected={llmConfig.LLM === "presenton"}
+          t0Selected={llmConfig.LLM === "t0-office"}
         />
         <div className={`custom_scrollbar min-h-0 min-w-0 w-full flex-1 overflow-y-auto pb-36 pr-5 ${selectedProvider === "admin" ? "max-md:pl-4 max-md:pr-4" : ""}`}>
           {selectedProvider !== "admin" && <div className="sticky right-0 top-0 z-40 mb-4 bg-white/90 py-[28px] backdrop-blur">
@@ -443,7 +443,7 @@ const SettingsPage = () => {
             >
               <p className="text-sm font-semibold">Choose a text provider to continue</p>
               <p className="mt-1 text-xs leading-5">
-                Presenton Cloud is disconnected. Select any text provider below and save the configuration before opening another page.
+                T0 Office Cloud is disconnected. Select any text provider below and save the configuration before opening another page.
               </p>
             </div>
           )}
@@ -456,12 +456,12 @@ const SettingsPage = () => {
               />
             </div>
           )}
-          {selectedProvider === 'image-provider' && llmConfig.LLM !== "presenton" && (
+          {selectedProvider === 'image-provider' && llmConfig.LLM !== "t0-office" && (
             <div className="motion-fade">
               <ImageProvider llmConfig={llmConfig} setLlmConfig={setLlmConfig} />
             </div>
           )}
-          {selectedProvider === 'web-search-provider' && llmConfig.LLM !== "presenton" && (
+          {selectedProvider === 'web-search-provider' && llmConfig.LLM !== "t0-office" && (
             <div className="motion-fade">
               <WebSearchProvider llmConfig={llmConfig} setLlmConfig={setLlmConfig} />
             </div>

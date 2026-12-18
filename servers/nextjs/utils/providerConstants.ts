@@ -97,7 +97,7 @@ export const IMAGE_PROVIDERS: Record<string, ImageProviderOption> = {
     requiresApiKey: true,
     apiKeyField: "PEXELS_API_KEY",
     apiKeyFieldLabel: "Pexels API Key",
-    getApiKeyUrl: "https://docs.presenton.ai/help/get-api-keys/get-pexels-api-key",
+    getApiKeyUrl: "https://docs.t0-office.local/help/get-api-keys/get-pexels-api-key",
   },
   pixabay: {
     value: "pixabay",
@@ -107,7 +107,7 @@ export const IMAGE_PROVIDERS: Record<string, ImageProviderOption> = {
     requiresApiKey: true,
     apiKeyField: "PIXABAY_API_KEY",
     apiKeyFieldLabel: "Pixabay API Key",
-    getApiKeyUrl: "https://docs.presenton.ai/help/get-api-keys/get-pixabay-api-key",
+    getApiKeyUrl: "https://docs.t0-office.local/help/get-api-keys/get-pixabay-api-key",
   },
   "gpt-image-2": {
     value: "gpt-image-2",
@@ -190,11 +190,11 @@ export const IMAGE_PROVIDERS: Record<string, ImageProviderOption> = {
 };
 
 export const LLM_PROVIDERS: Record<string, LLMProviderOption> = {
-  presenton: {
-    value: "presenton",
-    label: "Presenton",
-    description: "Generate with your connected Presenton Cloud account",
-    icon: "/providers/presenton.png",
+  t0: {
+    value: "t0-office",
+    label: "t0-office",
+    description: "Generate with your connected T0 Office Cloud account",
+    icon: "/providers/t0.png",
   },
   codex: {
     value: "codex",

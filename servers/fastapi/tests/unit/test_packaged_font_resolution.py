@@ -13,7 +13,7 @@ def test_preview_embeds_bundled_fonts_in_source_and_frozen_layouts(
 ):
     # Match Electron's resources/{fastapi,nextjs} tree, including spaces and
     # PyInstaller's _internal module location in installed APPX builds.
-    servers = tmp_path / "Presenton Open Source" / "resources"
+    servers = tmp_path / "T0办公 Open Source" / "resources"
     backend = servers / "fastapi"
     module_root = backend / "_internal" if frozen else backend
     monkeypatch.setattr(

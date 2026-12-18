@@ -25,7 +25,7 @@ test("updater redirects remove credentials across origins regardless of header c
 test("generated AppImage library paths exclude the working directory and preserve custom paths", {
   skip: process.platform === "win32" ? "AppImage launch scripts run on Linux" : false,
 }, () => {
-  const script = generateAppRunScript({ ExecutableName: "presenton" });
+  const script = generateAppRunScript({ ExecutableName: "T0办公" });
   const libraryExport = script.split("\n").find((line) => line.startsWith("export LD_LIBRARY_PATH="));
   assert.ok(libraryExport);
   for (const inherited of ["", "/custom/lib"]) {

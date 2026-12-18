@@ -10,9 +10,9 @@ export const TAILWIND_BROWSER_STYLE_CONTENT = `
 }
 `;
 
-const TAILWIND_BROWSER_SCRIPT_ATTRIBUTE = "data-presenton-tailwind-browser";
+const TAILWIND_BROWSER_SCRIPT_ATTRIBUTE = "data-t0-tailwind-browser";
 const TAILWIND_BROWSER_STYLE_ATTRIBUTE =
-  "data-presenton-tailwind-browser-style";
+  "data-t0-tailwind-browser-style";
 
 export function ensureTailwindBrowserStyle() {
   if (typeof document === "undefined") return null;

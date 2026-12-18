@@ -1,22 +1,22 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 
-export const DESKTOP_COOKIE_NAME = "presenton_desktop_session";
-export const DESKTOP_TOKEN_HEADER = "x-presenton-desktop-token";
+export const DESKTOP_COOKIE_NAME = "t0_desktop_session";
+export const DESKTOP_TOKEN_HEADER = "x-t0-office-desktop-token";
 
 export function desktopCookieHeader(): string | undefined {
-  const token = process.env.PRESENTON_DESKTOP_TOKEN;
-  return process.env.PRESENTON_ELECTRON === "true" && token
+  const token = process.env.T0_OFFICE_DESKTOP_TOKEN;
+  return process.env.T0_OFFICE_ELECTRON === "true" && token
     ? `${DESKTOP_COOKIE_NAME}=${token}`
     : undefined;
 }
 
 export function desktopRequestDenied(request: Request): NextResponse | null {
-  if (process.env.PRESENTON_ELECTRON !== "true") return null;
-  const token = process.env.PRESENTON_DESKTOP_TOKEN || "";
+  if (process.env.T0_OFFICE_ELECTRON !== "true") return null;
+  const token = process.env.T0_OFFICE_DESKTOP_TOKEN || "";
   // Server-only environment: NEXT_PUBLIC_* values can be inlined at build
   // time, while Electron allocates its ports afresh at runtime.
-  const origins = (process.env.PRESENTON_DESKTOP_ORIGINS || "").split(",").filter(Boolean);
+  const origins = (process.env.T0_OFFICE_DESKTOP_ORIGINS || "").split(",").filter(Boolean);
   let hosts: string[];
   try {
     hosts = origins.map((origin) => new URL(origin).host);

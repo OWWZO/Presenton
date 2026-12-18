@@ -14,7 +14,7 @@ let temporaryDirectory;
 
 test.before(async () => {
   temporaryDirectory = await mkdtemp(
-    path.join(tmpdir(), "presenton-renderer-fields-"),
+    path.join(tmpdir(), "t0-renderer-fields-"),
   );
   const importerOutput = path.join(temporaryDirectory, "importer.mjs");
   const textLayoutOutput = path.join(temporaryDirectory, "text-layout.mjs");
@@ -310,7 +310,7 @@ test("marks large heading text for auto-fit in HTML", () => {
   });
 
   assert.equal(
-    (html.match(/data-presenton-fit-text="true"/g) ?? []).length,
+    (html.match(/data-t0-fit-text="true"/g) ?? []).length,
     1,
   );
   assert.match(html, /记忆能力分阶段落地路线建议与推进/);
@@ -338,5 +338,5 @@ test("limits HTML heading fit height before the next text box", () => {
     ],
   });
 
-  assert.match(html, /data-presenton-fit-height="96.87"/);
+  assert.match(html, /data-t0-fit-height="96.87"/);
 });

@@ -22,13 +22,13 @@ def model_client(monkeypatch):
     async def principal(*_args): return AuthPrincipal(uuid.uuid4(), "admin", True, "jwt"), object()
     async def no_proxy(*_args, **_kwargs): return None
 
-    for name in ("PRESENTON_PUBLIC_URL", "NEXT_PUBLIC_URL", "NEXT_PUBLIC_FAST_API", "PRESENTON_DESKTOP_ORIGINS"):
+    for name in ("T0_OFFICE_PUBLIC_URL", "NEXT_PUBLIC_URL", "NEXT_PUBLIC_FAST_API", "T0_OFFICE_DESKTOP_ORIGINS"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(middlewares, "is_disable_auth_enabled", lambda: False)
     monkeypatch.setattr(ollama, "is_disable_auth_enabled", lambda: False)
     monkeypatch.setattr(middlewares, "async_session_maker", Context)
     monkeypatch.setattr(middlewares, "resolve_request_principal", principal)
-    monkeypatch.setattr(middlewares, "maybe_proxy_presenton_cloud_request", no_proxy)
+    monkeypatch.setattr(middlewares, "maybe_proxy_t0_cloud_request", no_proxy)
     models = AsyncMock(return_value=[])
     monkeypatch.setattr(ollama, "list_available_ollama_models", models)
     app = FastAPI()
@@ -91,10 +91,10 @@ def test_auth_disabled_api_preserves_headerless_custom_providers(monkeypatch, mo
     monkeypatch.setattr(ollama, "is_disable_auth_enabled", lambda: True)
     headers = {}
     if desktop:
-        monkeypatch.setenv("PRESENTON_ELECTRON", "true")
-        monkeypatch.setenv("PRESENTON_DESKTOP_TOKEN", "a" * 64)
-        monkeypatch.setenv("PRESENTON_DESKTOP_ORIGINS", "http://testserver")
-        headers["x-presenton-desktop-token"] = "a" * 64
+        monkeypatch.setenv("T0_OFFICE_ELECTRON", "true")
+        monkeypatch.setenv("T0_OFFICE_DESKTOP_TOKEN", "a" * 64)
+        monkeypatch.setenv("T0_OFFICE_DESKTOP_ORIGINS", "http://testserver")
+        headers["x-t0-desktop-token"] = "a" * 64
         assert client.get("/api/v1/ppt/ollama/models/available", params={"ollama_url": "http://127.0.0.1:11434"}).status_code == 401
     response = client.get("/api/v1/ppt/ollama/models/available", params={"ollama_url": "http://127.0.0.1:11434"}, headers=headers)
     assert response.status_code == 200

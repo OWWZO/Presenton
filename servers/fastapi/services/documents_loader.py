@@ -22,7 +22,7 @@ from services.document_conversion_service import (
 )
 from services.liteparse_service import LiteParseError, LiteParseService
 from services.office_document_service import (
-    OfficeDocumentError,
+    t0DocumentError,
     extract_office_document_text,
 )
 from services.temp_file_service import TEMP_FILE_SERVICE
@@ -289,7 +289,7 @@ class DocumentsLoader:
     def load_office_document(file_path: str) -> str:
         try:
             return extract_office_document_text(file_path)
-        except OfficeDocumentError as exc:
+        except t0DocumentError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     def load_image(self, file_path: str, temp_dir: Optional[str] = None) -> str:
@@ -318,7 +318,7 @@ class DocumentsLoader:
                 ocr_language=self._ocr_language,
                 dpi=dpi,
             )
-        except (LiteParseError, DocumentConversionError, OfficeDocumentError) as exc:
+        except (LiteParseError, DocumentConversionError, t0DocumentError) as exc:
             LOGGER.warning(
                 "[DocumentsLoader] Primary parse failed file=%s error=%s",
                 file_path,

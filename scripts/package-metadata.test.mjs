@@ -84,14 +84,14 @@ test("Docker and Electron use the same pinned presentation export", async () => 
   assert.equal(
     (
       dockerCompose.match(
-        /presenton_presentation_export:\/app\/presentation-export/g,
+        /T0_OFFICE_presentation_export:\/app\/presentation-export/g,
       ) || []
     ).length,
     2,
   );
   assert.match(
     dockerCompose.replace(/\r\n/g, "\n"),
-    /\nvolumes:\n(?:  .+\n)*  presenton_presentation_export:\n/,
+    /\nvolumes:\n(?:  .+\n)*  T0_OFFICE_presentation_export:\n/,
   );
 });
 

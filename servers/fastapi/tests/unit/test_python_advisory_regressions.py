@@ -6,7 +6,7 @@ def test_authlib_rejects_unsigned_json_jws_and_preserves_signed_messages():
     from authlib.jose.errors import JoseError
 
     jws = JsonWebSignature(algorithms=["HS256"])
-    key = b"presenton-regression-control-key-32-bytes"
+    key = b"t0-regression-control-key-32-bytes"
     payload = b'{"sub":"security-control"}'
     signed = jws.serialize_compact({"alg": "HS256"}, payload, key)
     assert jws.deserialize_compact(signed, key)["payload"] == payload

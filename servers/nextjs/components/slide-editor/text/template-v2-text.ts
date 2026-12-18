@@ -8,7 +8,7 @@ import {
 } from "@/components/slide-editor/text/text-runs";
 import type { TemplateV2TextEditStyle } from "@/components/slide-editor/text/template-v2-text-editing";
 import { measureMathLatex, normalizeMathLatex } from "@/lib/math";
-import { largestFittingScale } from "@/lib/presenton-text-fit";
+import { largestFittingScale } from "@/lib/t0-text-fit";
 
 type UnknownRecord = Record<string, any>;
 

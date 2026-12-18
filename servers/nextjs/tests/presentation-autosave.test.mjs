@@ -10,7 +10,7 @@ let autosave;
 let temporaryDirectory;
 
 test.before(async () => {
-  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "presenton-autosave-"));
+  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "t0-autosave-"));
   const outputFile = path.join(temporaryDirectory, "bundle.mjs");
   await build({
     entryPoints: [path.resolve("app/(presentation-generator)/presentation/utils/autoSaveDiff.ts")],

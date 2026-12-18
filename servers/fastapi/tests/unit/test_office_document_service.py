@@ -3,7 +3,7 @@ import zipfile
 import pytest
 
 from services.office_document_service import (
-    OfficeDocumentError,
+    t0DocumentError,
     extract_office_document_text,
 )
 
@@ -49,5 +49,5 @@ def test_rejects_legacy_binary_office_formats(tmp_path):
     path = tmp_path / "legacy.ppt"
     path.write_bytes(b"legacy")
 
-    with pytest.raises(OfficeDocumentError, match="external office conversion engine"):
+    with pytest.raises(t0DocumentError, match="external office conversion engine"):
         extract_office_document_text(str(path))

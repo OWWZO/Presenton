@@ -26,7 +26,7 @@ import OpenAICompatibleImageFields from '@/components/OpenAICompatibleImageField
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import Image from 'next/image';
 import OllamaConfig from '../OllamaConfig';
-import OnboardingPresentonAccount from './OnboardingPresentonAccount';
+import OnboardingT0Account from './OnboardingT0Account';
 import CreatableModelInput from '@/components/CreatableModelInput';
 import AdvancedTextProviderSettings from '@/components/AdvancedTextProviderSettings';
 
@@ -35,7 +35,7 @@ const LOCAL_PROVIDERS = ["ollama", "lmstudio"];
 const OTHER_PROVIDERS = Object.values(LLM_PROVIDERS).filter(
     (provider) =>
         provider.value !== "codex" &&
-        provider.value !== "presenton" &&
+        provider.value !== "T0Office" &&
         !LOCAL_PROVIDERS.includes(provider.value)
 );
 const OTHER_PROVIDER_VALUES = new Set(OTHER_PROVIDERS.map((provider) => provider.value));
@@ -55,7 +55,7 @@ const WEB_SEARCH_PROVIDER_OPTIONS = [
     WEB_SEARCH_PROVIDERS.brave,
 ];
 
-const PresentonMode = ({
+const T0Mode = ({
     providerStep,
     setStep,
     setProviderStep,
@@ -835,8 +835,8 @@ const PresentonMode = ({
 
     const handleContinue = async () => {
         if (providerStep === 1) {
-            if (llmConfig.LLM === "presenton") {
-                await handlePresentonContinue();
+            if (llmConfig.LLM === "T0Office") {
+                await handleT0Continue();
                 return;
             }
             if (await validateTextProvider()) {
@@ -887,11 +887,11 @@ const PresentonMode = ({
         }
     };
 
-    const handlePresentonContinue = async () => {
+    const handleT0Continue = async () => {
         try {
             setSavingConfig(true);
             const statusResponse = await fetch(
-                getApiUrl("/api/v1/auth/presenton/status"),
+                getApiUrl("/api/v1/auth/T0Office/status"),
                 {
                     credentials: "include",
                     cache: "no-store",
@@ -902,26 +902,26 @@ const PresentonMode = ({
                 : null;
             if (!statusPayload?.linked) {
                 notify.warning(
-                    "Connect Presenton first",
-                    "Sign in to Presenton Cloud before continuing."
+                    "Connect T0 Office first",
+                    "Sign in to T0 Office 云端服务 before continuing."
                 );
                 return;
             }
-            const presentonConfig = { ...llmConfig, LLM: "presenton" };
-            await handleSaveLLMConfig(presentonConfig);
-            setLlmConfig(presentonConfig);
+            const t0Config = { ...llmConfig, LLM: "T0Office" };
+            await handleSaveLLMConfig(t0Config);
+            setLlmConfig(t0Config);
             trackEvent(MixpanelEvent.Onboarding_Step_Continued, {
                 from_step: "text_provider",
                 to_step: "generation",
-                provider: "presenton",
+                provider: "T0Office",
             });
             trackEvent(MixpanelEvent.Onboarding_Completed, {
-                provider: "presenton",
+                provider: "T0Office",
             });
             router.push('/upload');
         } catch (error) {
             notify.error(
-                "Could not select Presenton",
+                "Could not select T0 Office",
                 error instanceof Error ? error.message : "Please try again."
             );
         } finally {
@@ -948,7 +948,7 @@ const PresentonMode = ({
                 <div className="space-y-4">
                     {selectedWebProvider.value === "auto" && (
                         <div className="rounded-lg border border-[#D9D6FE] bg-[#F4F3FF] p-3 text-xs leading-5 text-[#5146E5]">
-                            Presenton will use model-native web grounding when available. If the selected text model does not support it, web search stays off until you choose an external provider.
+                            T0 Office will use model-native web grounding when available. If the selected text model does not support it, web search stays off until you choose an external provider.
                         </div>
                     )}
 
@@ -1091,7 +1091,7 @@ const PresentonMode = ({
 
     return (
         <div className='w-full max-w-[660px] font-syne pb-10'>
-            <p className='px-2.5 py-0.5 w-fit text-[#7A5AF8] rounded-[50px]  border border-[#EDEEEF] text-[10px] font-medium mb-5 font-syne'>PRESENTON</p>
+            <p className='px-2.5 py-0.5 w-fit text-[#7A5AF8] rounded-[50px]  border border-[#EDEEEF] text-[10px] font-medium mb-5 font-syne'>T0Office</p>
             <div className=''>
 
                 <h2 className='mb-4 text-black text-[26px] font-normal font-syne '>
@@ -1099,16 +1099,16 @@ const PresentonMode = ({
                 </h2>
                 <p className='text-[#000000CC] text-xl font-normal font-syne'>
                     {providerStep === 1
-                        ? "Use your Presenton account, or configure your own AI providers."
+                        ? "Use your T0Office account, or configure your own AI providers."
                         : providerStep === 2
-                            ? "Choose how Presenton creates visuals, or continue without image generation."
+                            ? "Choose how T0Office creates visuals, or continue without image generation."
                             : "Add current web context to presentations, or continue with web search disabled."}
                 </p>
             </div>
 
             {providerStep === 1 ? (
                 <div className="mt-10">
-                    <OnboardingPresentonAccount onContinue={handlePresentonContinue} />
+                    <OnboardingT0Account onContinue={handleT0Continue} />
                     <div className="my-8 flex items-center gap-4" aria-hidden="true">
                         <div className="h-px flex-1 bg-[#E8E6EC]" />
                         <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#938D9B]">
@@ -1569,7 +1569,7 @@ const PresentonMode = ({
                         </div>
                     )}
                 </div>
-                {llmConfig.LLM !== "presenton" && (
+                {llmConfig.LLM !== "T0Office" && (
                     <div className="mt-5 w-full">
                         <AdvancedTextProviderSettings
                             config={llmConfig}
@@ -1764,8 +1764,8 @@ const PresentonMode = ({
                     onClick={handleContinue}
                     className='border font-syne border-[#EDEEEF] bg-[#7C51F8]  rounded-[58px] px-5 py-2.5 text-white text-xs  font-semibold'>
                     {providerStep === 1
-                        ? llmConfig.LLM === "presenton"
-                            ? "Continue with Presenton"
+                        ? llmConfig.LLM === "T0Office"
+                            ? "Continue with T0Office"
                             : "Continue to image provider"
                         : providerStep === 2
                             ? llmConfig.DISABLE_IMAGE_GENERATION ? "Disable image generation & Continue" : "Continue to web search"
@@ -1776,4 +1776,4 @@ const PresentonMode = ({
     )
 }
 
-export default PresentonMode
+export default T0Mode

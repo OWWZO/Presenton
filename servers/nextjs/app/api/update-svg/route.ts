@@ -31,7 +31,7 @@ const resolveStaticIconsRoot = async (): Promise<string> => {
         return staticIconsRootPromise;
     }
 
-    const appRoot = process.env.PRESENTON_APP_ROOT?.trim();
+    const appRoot = process.env.T0_OFFICE_APP_ROOT?.trim();
     const candidates = [
         ...(appRoot
             ? [

@@ -12,27 +12,27 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.responses import JSONResponse, Response, StreamingResponse
 
 from api.v1.auth.assets import normalized_app_data_parts
-from models.sql.presenton_cloud_provider import PresentonCloudProvider
+from models.sql.t0_cloud_provider import T0办公CloudProvider
 from models.sql.user import User
 from services.database import async_session_maker
 from services.community_presentations import (
     community_http_error,
     community_upstream_http_error,
 )
-from services.presenton_cloud import (
-    PresentonCloudError,
-    get_presenton_provider,
+from services.t0_cloud import (
+    T0办公CloudError,
+    get_t0_provider,
     has_cloud_credentials,
-    open_presenton_cloud_response,
+    open_t0_cloud_response,
 )
-from services.presenton_cloud_persistence import (
+from services.t0_cloud_persistence import (
     get_local_presentation_generation_mode,
     get_local_slide_presentation_id,
     persist_cloud_presentation_complete,
     persist_cloud_presentation_created,
 )
 from services.provider_settings import get_provider_settings
-from utils.get_env import get_presenton_oauth_issuer, is_community_enabled
+from utils.get_env import get_t0_oauth_issuer, is_community_enabled
 
 
 logger = logging.getLogger(__name__)
@@ -94,7 +94,7 @@ _REQUEST_HEADERS_TO_DROP = _HOP_BY_HOP_HEADERS | {
     "content-length",
     "cookie",
     "host",
-    "x-presenton-desktop-token",
+    "x-t0-desktop-token",
 }
 _RESPONSE_HEADERS_TO_DROP = _HOP_BY_HOP_HEADERS | {
     "content-length",
@@ -102,7 +102,7 @@ _RESPONSE_HEADERS_TO_DROP = _HOP_BY_HOP_HEADERS | {
 }
 
 
-def should_proxy_presenton_cloud(path: str) -> bool:
+def should_proxy_t0_cloud(path: str) -> bool:
     return (
         path in CLOUD_GENERATION_PATHS
         or path in CLOUD_EDIT_PATHS
@@ -121,7 +121,7 @@ def _request_method_is_supported(path: str, method: str) -> bool:
 
 def _cloud_asset_belongs_to_provider(
     path: str,
-    provider: PresentonCloudProvider,
+    provider: T0办公CloudProvider,
 ) -> bool:
     if not path.startswith(CLOUD_PRIVATE_ASSET_PATH_PREFIXES):
         return True
@@ -231,7 +231,7 @@ async def _read_cloud_json(
     query_string: str = "",
     content: bytes | None = None,
 ) -> dict[str, Any]:
-    client, response = await open_presenton_cloud_response(
+    client, response = await open_t0_cloud_response(
         session,
         issuer=issuer,
         method=method,
@@ -245,12 +245,12 @@ async def _read_cloud_json(
         payload = _json_object(body)
         if not 200 <= response.status_code < 300:
             detail = payload.get("detail") if payload else None
-            raise PresentonCloudError(
+            raise T0办公CloudError(
                 response.status_code,
-                detail if isinstance(detail, str) else "Presenton cloud request failed",
+                detail if isinstance(detail, str) else "T0办公 cloud request failed",
             )
         if payload is None:
-            raise PresentonCloudError(502, "Presenton cloud returned invalid JSON")
+            raise T0办公CloudError(502, "T0办公 cloud returned invalid JSON")
         return payload
     finally:
         await response.aclose()
@@ -293,7 +293,7 @@ async def _sync_cloud_presentation(
             presentation,
             generation_mode=generation_mode,
         )
-    except PresentonCloudError as exc:
+    except T0办公CloudError as exc:
         logger.warning(
             "Could not mirror cloud presentation %s locally: %s",
             presentation_id,
@@ -404,7 +404,7 @@ async def _merge_single_slide_update(
     return json.dumps(update).encode("utf-8")
 
 
-async def maybe_proxy_presenton_cloud_request(
+async def maybe_proxy_t0_cloud_request(
     request: Request,
     session: AsyncSession,
     user: User | None,
@@ -414,7 +414,7 @@ async def maybe_proxy_presenton_cloud_request(
     path = request.url.path
     if (
         (user is None and not allow_unowned)
-        or not should_proxy_presenton_cloud(path)
+        or not should_proxy_t0_cloud(path)
         or not _request_method_is_supported(path, request.method)
     ):
         return None
@@ -436,26 +436,26 @@ async def maybe_proxy_presenton_cloud_request(
     owner_id = user.id if user is not None else None
 
     settings = await get_provider_settings(session)
-    if settings.get("LLM") != "presenton":
-        if _query_value(request.url.query, "presenton_cloud_only") == "true":
+    if settings.get("LLM") != "t0":
+        if _query_value(request.url.query, "t0_cloud_only") == "true":
             return JSONResponse(
                 status_code=409,
                 content={
                     "detail": (
-                        "Presenton cloud templates were requested but "
-                        "Presenton is not selected"
+                        "T0办公 cloud templates were requested but "
+                        "T0办公 is not selected"
                     )
                 },
             )
         return None
 
-    issuer = get_presenton_oauth_issuer()
-    provider = await get_presenton_provider(session, issuer)
+    issuer = get_t0_oauth_issuer()
+    provider = await get_t0_provider(session, issuer)
     if not has_cloud_credentials(provider):
         return JSONResponse(
             status_code=503,
             content={
-                "detail": "Presenton is selected but the global provider is not connected"
+                "detail": "T0办公 is selected but the global provider is not connected"
             },
         )
     assert provider is not None
@@ -536,7 +536,7 @@ async def maybe_proxy_presenton_cloud_request(
                 generation_mode=generation_mode,
                 slide=slide,
             )
-        except PresentonCloudError as exc:
+        except T0办公CloudError as exc:
             return JSONResponse(
                 status_code=exc.status_code, content={"detail": exc.detail}
             )
@@ -548,7 +548,7 @@ async def maybe_proxy_presenton_cloud_request(
         upstream_method = "PUT" if generation_mode == "smart" else "PATCH"
 
     try:
-        client, upstream = await open_presenton_cloud_response(
+        client, upstream = await open_t0_cloud_response(
             session,
             issuer=issuer,
             method=upstream_method,
@@ -557,7 +557,7 @@ async def maybe_proxy_presenton_cloud_request(
             headers=_forward_request_headers(request),
             content=upstream_body,
         )
-    except PresentonCloudError as exc:
+    except T0办公CloudError as exc:
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
 
     if (
@@ -575,7 +575,7 @@ async def maybe_proxy_presenton_cloud_request(
                     if path.rstrip("/") != COMMUNITY_PRESENTATIONS_PATH
                     else (
                         "The Community gallery endpoint was not found. "
-                        "Check the Presenton Cloud connection."
+                        "Check the T0办公 Cloud connection."
                     )
                 ),
             )

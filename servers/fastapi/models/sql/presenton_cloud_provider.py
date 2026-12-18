@@ -7,10 +7,10 @@ from models.sql.user import UserBase
 from utils.datetime_utils import get_current_utc_datetime
 
 
-class PresentonCloudProvider(UserBase):
-    """Singleton, administrator-managed Presenton Cloud provider credentials."""
+class T0办公CloudProvider(UserBase):
+    """Singleton, administrator-managed T0办公 Cloud provider credentials."""
 
-    __tablename__ = "presenton_cloud_provider"
+    __tablename__ = "t0_cloud_provider"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, default=1)
     issuer: Mapped[str] = mapped_column(String(512), nullable=False)

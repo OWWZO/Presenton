@@ -14,7 +14,7 @@ const originalFetch = globalThis.fetch;
 const savedEnv = { ...process.env };
 
 test.before(async () => {
-  directory = await mkdtemp(path.join(tmpdir(), "presenton-desktop-security-"));
+  directory = await mkdtemp(path.join(tmpdir(), "t0-desktop-security-"));
   const entry = path.join(directory, "entry.ts");
   const output = path.join(directory, "bundle.cjs");
   const source = (relative) => JSON.stringify(path.resolve(relative));
@@ -39,7 +39,7 @@ test.before(async () => {
   }] });
   process.env.CAN_CHANGE_KEYS = "false"; // Legacy deployments must no longer lock admins out.
   security = require(output);
-  Object.assign(process.env, { PRESENTON_ELECTRON: "true", PRESENTON_DESKTOP_TOKEN: TOKEN, PRESENTON_DESKTOP_ORIGINS: "http://127.0.0.1:40001,http://127.0.0.1:40000", DISABLE_AUTH: "true", NEXT_PUBLIC_URL: "http://127.0.0.1:40001", NEXT_PUBLIC_FAST_API: "http://127.0.0.1:40000", FAST_API_INTERNAL_URL: "http://127.0.0.1:40000", APP_DATA_DIRECTORY: path.join(directory, "data"), TEMP_DIRECTORY: path.join(directory, "temp") });
+  Object.assign(process.env, { T0_OFFICE_ELECTRON: "true", T0_OFFICE_DESKTOP_TOKEN: TOKEN, T0_OFFICE_DESKTOP_ORIGINS: "http://127.0.0.1:40001,http://127.0.0.1:40000", DISABLE_AUTH: "true", NEXT_PUBLIC_URL: "http://127.0.0.1:40001", NEXT_PUBLIC_FAST_API: "http://127.0.0.1:40000", FAST_API_INTERNAL_URL: "http://127.0.0.1:40000", APP_DATA_DIRECTORY: path.join(directory, "data"), TEMP_DIRECTORY: path.join(directory, "temp") });
   await mkdir(process.env.APP_DATA_DIRECTORY);
   await mkdir(process.env.TEMP_DIRECTORY);
 });
@@ -54,7 +54,7 @@ test.after(async () => {
 function request(pathname = "/api/user-config", options = {}) {
   return new NextRequest(`http://127.0.0.1:40001${pathname}`, { ...options, headers: { host: "127.0.0.1:40001", ...options.headers } });
 }
-const authorized = { "x-presenton-desktop-token": TOKEN };
+const authorized = { "x-t0-office-desktop-token": TOKEN };
 
 test("desktop transport rejects anonymous callers across API, assets, pages and export exceptions", async () => {
   for (const url of ["/api/user-config", "/api/read-file", "/api/runtime-config", "/api/v1/auth/status", "/api/export-presentation-data/id", "/app_data/fastapi.db", "/static/icon.svg", "/pdf-maker?exportSession=arbitrary", "/dashboard", "/_next/image?url=private"]) {
@@ -66,12 +66,12 @@ test("host and origin checks still reject requests with a valid credential", () 
   for (const headers of [{ origin: "https://attacker.example" }, { origin: "null" }, { host: "attacker.example:40001" }, { host: "127.0.0.1:40002" }, { host: "evil", "x-forwarded-host": "127.0.0.1:40001" }]) {
     assert.equal(security.desktopRequestDenied(request(undefined, { headers: { ...authorized, ...headers } })).status, 403);
   }
-  assert.equal(security.desktopRequestDenied(request(undefined, { headers: { "x-presenton-desktop-token": "b".repeat(64) } })).status, 401);
-  assert.equal(security.desktopRequestDenied(request(undefined, { headers: { cookie: `presenton_desktop_session=${TOKEN}` } })), null);
-  const old = process.env.PRESENTON_DESKTOP_TOKEN;
-  delete process.env.PRESENTON_DESKTOP_TOKEN;
+  assert.equal(security.desktopRequestDenied(request(undefined, { headers: { "x-t0-office-desktop-token": "b".repeat(64) } })).status, 401);
+  assert.equal(security.desktopRequestDenied(request(undefined, { headers: { cookie: `t0_desktop_session=${TOKEN}` } })), null);
+  const old = process.env.T0_OFFICE_DESKTOP_TOKEN;
+  delete process.env.T0_OFFICE_DESKTOP_TOKEN;
   assert.equal(security.desktopRequestDenied(request(undefined, { headers: authorized })).status, 503);
-  process.env.PRESENTON_DESKTOP_TOKEN = old;
+  process.env.T0_OFFICE_DESKTOP_TOKEN = old;
 });
 
 test("settings reject the original text/plain attack and accept authorized JSON updates", async () => {
@@ -94,7 +94,7 @@ test("settings reject the original text/plain attack and accept authorized JSON 
   const response = await security.configRoute.POST(request(undefined, { method: "POST", headers: { ...authorized, "content-type": "application/json; charset=utf-8" }, body }));
   assert.equal(response.status, 200);
   assert.equal(config.LLM, "custom");
-  assert.equal(calls.at(-1).options.headers["x-presenton-desktop-token"], TOKEN);
+  assert.equal(calls.at(-1).options.headers["x-t0-office-desktop-token"], TOKEN);
   assert.equal((await (await security.configRoute.GET(request(undefined, { headers: authorized }))).json()).OPENAI_API_KEY, "saved-key");
 });
 
@@ -104,7 +104,7 @@ test("frontend provider saves pass the settings route JSON check", async () => {
     if (url === "/api/user-config") {
       const browserRequest = new NextRequest("http://127.0.0.1:40001/api/user-config", options);
       browserRequest.headers.set("host", "127.0.0.1:40001");
-      browserRequest.headers.set("x-presenton-desktop-token", TOKEN);
+      browserRequest.headers.set("x-t0-office-desktop-token", TOKEN);
       return security.configRoute.POST(browserRequest);
     }
     if (url.endsWith("/auth/status")) {
@@ -130,8 +130,8 @@ test("frontend provider saves pass the settings route JSON check", async () => {
 });
 
 test("regular users receive redacted settings and cannot change provider keys", async () => {
-  const desktop = process.env.PRESENTON_ELECTRON;
-  delete process.env.PRESENTON_ELECTRON;
+  const desktop = process.env.T0_OFFICE_ELECTRON;
+  delete process.env.T0_OFFICE_ELECTRON;
   process.env.USER_CONFIG_PATH = path.join(directory, "userConfig.json");
   await writeFile(process.env.USER_CONFIG_PATH, JSON.stringify({
     LLM: "openai", OPENAI_MODEL: "test-model", OPENAI_API_KEY: "admin-only-key",
@@ -159,7 +159,7 @@ test("regular users receive redacted settings and cannot change provider keys", 
     assert.equal(update.status, 403);
     assert.equal(writes, 0);
   } finally {
-    process.env.PRESENTON_ELECTRON = desktop;
+    process.env.T0_OFFICE_ELECTRON = desktop;
     delete process.env.USER_CONFIG_PATH;
   }
 });
@@ -175,7 +175,7 @@ test("document readers preserve previews but deny credentials, tasks, traversal 
   await writeFile(path.join(data, "private.txt"), "secret");
   await writeFile(path.join(data, "userConfig.json"), '{"AUTH_SECRET_KEY":"secret"}');
   const task = path.join(temp, "export_task.json");
-  await writeFile(task, `{"cookieHeader":"presenton_desktop_session=${TOKEN}"}`);
+  await writeFile(task, `{"cookieHeader":"t0_desktop_session=${TOKEN}"}`);
   const alias = path.join(temp, "alias.txt");
   await symlink(task, alias);
   const escape = path.join(data, "uploads", "alias.txt");
@@ -188,9 +188,9 @@ test("document readers preserve previews but deny credentials, tasks, traversal 
 });
 
 test("account-mode pages keep their existing layout login flow", async () => {
-  delete process.env.PRESENTON_ELECTRON;
+  delete process.env.T0_OFFICE_ELECTRON;
   try { assert.equal((await security.proxy(request("/dashboard"))).status, 200); }
-  finally { process.env.PRESENTON_ELECTRON = "true"; }
+  finally { process.env.T0_OFFICE_ELECTRON = "true"; }
 });
 
 test("Electron bootstraps a fresh private credential and injects it only on exact app origins", async () => {
@@ -205,15 +205,15 @@ test("Electron bootstraps a fresh private credential and injects it only on exac
   for (const origin of origins) {
     let result;
     callback({ url: `${origin}/api/test`, requestHeaders: {} }, (value) => { result = value; });
-    assert.equal(result.requestHeaders["x-presenton-desktop-token"], first);
+    assert.equal(result.requestHeaders["x-t0-office-desktop-token"], first);
   }
   for (const url of ["https://external.example", "http://127.0.0.1:40002", "http://127.0.0.1:40001.attacker.example", "http://localhost:40001"]) {
     let result;
-    callback({ url, requestHeaders: { "X-Presenton-Desktop-Token": first, Cookie: `presenton_desktop_session=${first}; harmless=value` } }, (value) => { result = value; });
-    assert.equal(result.requestHeaders["X-Presenton-Desktop-Token"], undefined);
+    callback({ url, requestHeaders: { "X-T0-Office-Desktop-Token": first, Cookie: `t0_desktop_session=${first}; harmless=value` } }, (value) => { result = value; });
+    assert.equal(result.requestHeaders["X-T0-Office-Desktop-Token"], undefined);
     assert.equal(result.requestHeaders.Cookie.trim(), "harmless=value");
   }
   await security.electronAuth.initializeDesktopSession(fakeSession, origins);
   assert.notEqual(cookie.value, first);
-  process.env.PRESENTON_DESKTOP_TOKEN = TOKEN;
+  process.env.T0_OFFICE_DESKTOP_TOKEN = TOKEN;
 });

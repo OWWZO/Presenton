@@ -10,12 +10,12 @@ const {
   validateExportRuntime,
 } = require("../scripts/sync-presentation-export.cjs")
 
-const APP_ID = "com.presenton.presenton"
+const APP_ID = "com.T0办公.T0办公"
 const TEAM_ID = "S6W5C54KL6"
-const macTarget = process.env.PRESENTON_MAC_TARGET
+const macTarget = process.env.T0_OFFICE_MAC_TARGET
 const isMasBuild = macTarget === "mas" || macTarget === "mas-dev"
 const isDirectMacBuild = !isMasBuild && (process.platform === "darwin" || !!macTarget)
-const requireDirectMacSigning = process.env.PRESENTON_REQUIRE_MAC_SIGNING === "1"
+const requireDirectMacSigning = process.env.T0_OFFICE_REQUIRE_MAC_SIGNING === "1"
 const masDevProvisioningProfile = resolveProvisioningProfileForTarget({
   target: "mas-dev",
   label: "MAS development",
@@ -34,7 +34,7 @@ const masProvisioningProfile = resolveProvisioningProfileForTarget({
   ],
 })
 const masDevIdentity =
-  process.env.PRESENTON_MAS_DEV_IDENTITY || process.env.CSC_NAME || ""
+  process.env.T0_OFFICE_MAS_DEV_IDENTITY || process.env.CSC_NAME || ""
 const masSigningIdentities = resolveMasSigningIdentitiesForTarget()
 const masIdentityQualifier = masSigningIdentities.qualifier
 const masAppSigningIdentity = masSigningIdentities.appIdentity
@@ -46,16 +46,16 @@ const appStoreBundleVersion =
     ? getAppStoreBundleVersion(appStoreBundleShortVersion)
     : undefined
 const macDistributionIdentity =
-  process.env.PRESENTON_MAC_SIGN_IDENTITY ||
+  process.env.T0_OFFICE_MAC_SIGN_IDENTITY ||
   process.env.CSC_NAME ||
   undefined
 const shouldNotarizeDirectMacBuild =
-  isDirectMacBuild && process.env.PRESENTON_SKIP_NOTARIZATION !== "1"
+  isDirectMacBuild && process.env.T0_OFFICE_SKIP_NOTARIZATION !== "1"
 const shouldSignDirectMacDmg = isDirectMacBuild && requireDirectMacSigning
 const masSigningExtraArgs =
-  process.env.PRESENTON_CODESIGN_TIMESTAMP === "1" ? [] : ["--timestamp=none"]
+  process.env.T0_OFFICE_CODESIGN_TIMESTAMP === "1" ? [] : ["--timestamp=none"]
 const codesignTimestampRetries = Number.parseInt(
-  process.env.PRESENTON_CODESIGN_TIMESTAMP_RETRIES || "4",
+  process.env.T0_OFFICE_CODESIGN_TIMESTAMP_RETRIES || "4",
   10
 )
 const untimestampedNestedResourceExtensions = new Set([
@@ -94,25 +94,25 @@ const untimestampedNestedResourceExtensions = new Set([
   ".zip",
 ])
 function getAppStoreBundleShortVersion() {
-  const configuredVersion = process.env.PRESENTON_APP_STORE_VERSION
+  const configuredVersion = process.env.T0_OFFICE_APP_STORE_VERSION
   if (configuredVersion) {
-    validateAppStoreVersion(configuredVersion, "PRESENTON_APP_STORE_VERSION")
+    validateAppStoreVersion(configuredVersion, "T0_OFFICE_APP_STORE_VERSION")
     return configuredVersion
   }
 
   const match = /^(\d+)\.(\d+)\.(\d+)/.exec(packageMetadata.version)
   if (!match) {
     throw new Error(
-      `Cannot derive an App Store version from package version "${packageMetadata.version}". Set PRESENTON_APP_STORE_VERSION to three period-separated integers, for example 1.0.0.`
+      `Cannot derive an App Store version from package version "${packageMetadata.version}". Set T0_OFFICE_APP_STORE_VERSION to three period-separated integers, for example 1.0.0.`
     )
   }
   return `${match[1]}.${match[2]}.${match[3]}`
 }
 
 function getAppStoreBundleVersion(bundleShortVersion) {
-  const configuredBuild = process.env.PRESENTON_APP_STORE_BUILD
+  const configuredBuild = process.env.T0_OFFICE_APP_STORE_BUILD
   if (configuredBuild) {
-    validateAppStoreBuild(configuredBuild, "PRESENTON_APP_STORE_BUILD")
+    validateAppStoreBuild(configuredBuild, "T0_OFFICE_APP_STORE_BUILD")
     return configuredBuild
   }
   return bundleShortVersion
@@ -239,7 +239,7 @@ async function signDirectMacApp(signOptions) {
 
 function installCodesignTimestampRetry() {
   const osxSignUtil = require("@electron/osx-sign/dist/cjs/util.js")
-  if (osxSignUtil.execFileAsync.__presentonTimestampRetryInstalled) {
+  if (osxSignUtil.execFileAsync.__T0办公TimestampRetryInstalled) {
     return
   }
 
@@ -270,7 +270,7 @@ function installCodesignTimestampRetry() {
     }
   }
 
-  execFileAsyncWithTimestampRetry.__presentonTimestampRetryInstalled = true
+  execFileAsyncWithTimestampRetry.__T0办公TimestampRetryInstalled = true
   osxSignUtil.execFileAsync = execFileAsyncWithTimestampRetry
 }
 
@@ -326,13 +326,13 @@ function resolveMasSigningIdentitiesForTarget() {
 function resolveMasSigningIdentities() {
   const identities = getAppleSigningIdentities()
   const explicitIdentity =
-    process.env.PRESENTON_MAS_DISTRIBUTION_IDENTITY ||
-    process.env.PRESENTON_MAS_IDENTITY
+    process.env.T0_OFFICE_MAS_DISTRIBUTION_IDENTITY ||
+    process.env.T0_OFFICE_MAS_IDENTITY
 
   const qualifier = explicitIdentity
     ? validateMasIdentityQualifier(
       explicitIdentity,
-      "PRESENTON_MAS_DISTRIBUTION_IDENTITY/PRESENTON_MAS_IDENTITY",
+      "T0_OFFICE_MAS_DISTRIBUTION_IDENTITY/T0_OFFICE_MAS_IDENTITY",
       identities
     )
     : process.env.CSC_NAME
@@ -487,10 +487,10 @@ function assertCodesignCanUseIdentity(identity) {
     return
   }
 
-  const tempDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "presenton-codesign-"))
+  const tempDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "T0办公-codesign-"))
   const tempFile = path.join(tempDir, "preflight")
   try {
-    fs.writeFileSync(tempFile, "Presenton MAS signing preflight\n")
+    fs.writeFileSync(tempFile, "T0办公 MAS signing preflight\n")
     execFileSync(
       "codesign",
       ["--force", "--sign", identity, "--timestamp=none", tempFile],
@@ -572,7 +572,7 @@ function resolveDeveloperIdApplicationIdentity() {
     throw new Error(
       [
         "Missing Developer ID Application signing identity.",
-        "Install the certificate in Keychain Access or set PRESENTON_MAC_SIGN_IDENTITY to its exact name.",
+        "Install the certificate in Keychain Access or set T0_OFFICE_MAC_SIGN_IDENTITY to its exact name.",
         "",
         buildAvailableDeveloperIdIdentityList(identities),
       ].join("\n")
@@ -593,7 +593,7 @@ function buildAvailableDeveloperIdIdentityList(identities) {
 function assertDirectMacNotarizationCredentials() {
   if (!shouldNotarizeDirectMacBuild) {
     throw new Error(
-      "PRESENTON_SKIP_NOTARIZATION=1 is not allowed when PRESENTON_REQUIRE_MAC_SIGNING=1."
+      "T0_OFFICE_SKIP_NOTARIZATION=1 is not allowed when T0_OFFICE_REQUIRE_MAC_SIGNING=1."
     )
   }
 
@@ -623,10 +623,10 @@ function assertDirectMacNotarizationCredentials() {
 }
 
 function assertCodesignCanUseDirectIdentity(identity) {
-  const tempDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "presenton-codesign-"))
+  const tempDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "T0办公-codesign-"))
   const tempFile = path.join(tempDir, "preflight")
   try {
-    fs.writeFileSync(tempFile, "Presenton direct macOS signing preflight\n")
+    fs.writeFileSync(tempFile, "T0办公 direct macOS signing preflight\n")
     execFileSync(
       "codesign",
       ["--force", "--sign", identity, "--options", "runtime", tempFile],
@@ -687,7 +687,7 @@ function collectMissingBundleResources(resourcesRoot) {
     resourcesRoot,
     "export",
     "node_modules",
-    "@presenton",
+    "@T0办公",
     "export-core",
     "dist",
     "index.js"
@@ -873,14 +873,14 @@ function findDirectoriesNamed(root, name) {
 
 const config = {
   appId: APP_ID,
-  productName: "Presenton",
+  productName: "T0办公",
   asar: true,
   asarUnpack: [
     "resources/**",
     // LiteParse runs from FastAPI via Electron-as-Node and needs real package dirs.
     "node_modules/**",
   ],
-  copyright: "Copyright © 2026 Presenton",
+  copyright: "Copyright © 2026 T0办公",
   directories: {
     output: "dist",
     buildResources: "build",
@@ -898,7 +898,7 @@ const config = {
   ],
   afterPack,
   mac: {
-    artifactName: "Presenton-${version}.${ext}",
+    artifactName: "T0办公-${version}.${ext}",
     target: [macTarget || "dmg"],
     category: "public.app-category.productivity",
     hardenedRuntime: !isMasBuild,
@@ -937,7 +937,7 @@ const config = {
     additionalArguments: masSigningExtraArgs,
   },
   linux: {
-    artifactName: "Presenton-${version}.${ext}",
+    artifactName: "T0办公-${version}.${ext}",
     target: ["AppImage", "deb"],
     icon: "build/icons",
     category: "Office",
@@ -948,8 +948,8 @@ const config = {
   win: {
     target: ["nsis", "appx"],
     icon: "build/icon.ico",
-    artifactName: "Presenton-${version}.${ext}",
-    executableName: "Presenton",
+    artifactName: "T0办公-${version}.${ext}",
+    executableName: "T0办公",
   },
   nsis: {
     oneClick: false,
@@ -961,19 +961,19 @@ const config = {
     installerHeaderIcon: "build/icon.ico",
     createDesktopShortcut: true,
     createStartMenuShortcut: true,
-    shortcutName: "Presenton",
-    uninstallDisplayName: "Presenton",
+    shortcutName: "T0办公",
+    uninstallDisplayName: "T0办公",
   },
   dmg: {
     sign: shouldSignDirectMacDmg,
     size: "2300m",
   },
   appx: {
-    identityName: "PresentonAI.Presenton",
+    identityName: "T0办公AI.T0办公",
     publisher: "CN=8A2C57B5-F1C6-473A-93EE-2E9B72134341",
-    displayName: "Presenton",
-    publisherDisplayName: "Presenton Inc.",
-    applicationId: "PresentonAI.Presenton",
+    displayName: "T0办公",
+    publisherDisplayName: "T0办公 Inc.",
+    applicationId: "T0办公AI.T0办公",
     
   },
 }
@@ -986,7 +986,7 @@ const targets =
 
 assertSourceBundleResourcesReady()
 
-if (macTarget === "mas" && process.env.PRESENTON_SKIP_CODESIGN_PREFLIGHT !== "1") {
+if (macTarget === "mas" && process.env.T0_OFFICE_SKIP_CODESIGN_PREFLIGHT !== "1") {
   assertCodesignCanUseIdentity(masAppSigningIdentity)
 }
 

@@ -36,7 +36,7 @@ Direct macOS distribution is configured in `electron/build.js`:
 - `mac.hardenedRuntime` is enabled for non-MAS macOS builds.
 - `mac.entitlements` uses `electron/build/entitlements.mac.plist`.
 - `mac.entitlementsInherit` uses `electron/build/entitlements.mac.inherit.plist`.
-- `mac.notarize` is enabled unless `T0办公_SKIP_NOTARIZATION=1`.
+- `mac.notarize` is enabled unless `T0_OFFICE_SKIP_NOTARIZATION=1`.
 - `dmg.sign` is disabled because the app bundle is signed and notarized; signing the DMG itself is not required.
 
 Use the full release build in `electron/package.json`:
@@ -47,7 +47,7 @@ npm run build:all:mac:signed
 
 `build:electron:mac:signed` and `dist:mac:signed` are packaging-only reruns. Use them only after `resources/fastapi`, `resources/nextjs`, and `app_dist/` are already current. The packager checks for those generated resources before signing so it cannot produce a notarized app with missing bundled servers.
 
-The `:mac:signed` scripts set `T0办公_REQUIRE_MAC_SIGNING=1`, so they fail before packaging if a Developer ID certificate or notarization credentials are missing.
+The `:mac:signed` scripts set `T0_OFFICE_REQUIRE_MAC_SIGNING=1`, so they fail before packaging if a Developer ID certificate or notarization credentials are missing.
 
 ## Exact Setup For A Release Mac
 
@@ -89,7 +89,7 @@ Developer ID Application: Your Company Name (TEAMID)
 Most release Macs only have one Developer ID Application certificate, so you usually do not need to export a signing identity. If multiple Developer ID certificates are installed, set the exact identity before building:
 
 ```bash
-export T0办公_MAC_SIGN_IDENTITY="Developer ID Application: Your Company Name (TEAMID)"
+export T0_OFFICE_MAC_SIGN_IDENTITY="Developer ID Application: Your Company Name (TEAMID)"
 ```
 
 ### 3. Store Notarization Credentials Once
@@ -163,9 +163,9 @@ For public direct distribution, you do not need:
 
 - A registered test device.
 - A `.provisionprofile` file.
-- `T0办公_MAS_DEV_IDENTITY`.
-- `T0办公_MAS_DISTRIBUTION_IDENTITY`.
-- `T0办公_APP_STORE_VERSION`.
+- `T0_OFFICE_MAS_DEV_IDENTITY`.
+- `T0_OFFICE_MAS_DISTRIBUTION_IDENTITY`.
+- `T0_OFFICE_APP_STORE_VERSION`.
 - App Store Connect upload.
 - App Review approval.
 
@@ -247,7 +247,7 @@ Download the DMG on a Mac that did not build it, mount it, drag T0办公 to `/Ap
 Install a Developer ID Application certificate in Keychain Access, or set:
 
 ```bash
-export T0办公_MAC_SIGN_IDENTITY="Developer ID Application: Your Company Name (TEAMID)"
+export T0_OFFICE_MAC_SIGN_IDENTITY="Developer ID Application: Your Company Name (TEAMID)"
 ```
 
 **The build says notarization credentials are missing**

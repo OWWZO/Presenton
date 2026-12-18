@@ -804,7 +804,7 @@ def _repeated_child_for_index(
     if not isinstance(source, dict):
         return source
 
-    source.pop("__presenton_manual_position", None)
+    source.pop("__t0_manual_position", None)
     if index >= len(children):
         _normalize_repeated_names(source, index)
     return source
@@ -1620,8 +1620,8 @@ async def regenerate_smart_presentation(
     if not presentation:
         raise HTTPException(404, "Presentation not found")
     settings = await get_provider_settings(sql_session)
-    if settings.get("LLM") == "presenton":
-        raise HTTPException(400, "Presenton Cloud does not support regeneration")
+    if settings.get("LLM") == "t0":
+        raise HTTPException(400, "T0办公 Cloud does not support regeneration")
     if (
         presentation.generation_mode != "smart"
         or not _presentation_response_data(presentation)["can_regenerate"]

@@ -46,7 +46,7 @@ import {
 import {
   availableTextFitHeight,
   isAutoFitHeading,
-} from "@/lib/presenton-text-fit";
+} from "@/lib/t0-text-fit";
 import {
   HTML_TEXT_HEIGHT_ATTR,
   HTML_TEXT_WIDTH_ATTR,
@@ -544,10 +544,10 @@ function setStageCursor(
   if (container) container.style.cursor = cursor;
 }
 
-const INFOGRAPHIC_TARGET_ATTR = "presentonInfographicTarget";
-const INFOGRAPHIC_CHILD_BASE_ATTR = "presentonInfographicChildBase";
+const INFOGRAPHIC_TARGET_ATTR = "t0InfographicTarget";
+const INFOGRAPHIC_CHILD_BASE_ATTR = "t0InfographicChildBase";
 const INFOGRAPHIC_CHILD_APPLIED_OFFSET_ATTR =
-  "presentonInfographicChildAppliedOffset";
+  "t0InfographicChildAppliedOffset";
 const INFOGRAPHIC_CHILD_SHAPE_NAMES = new Set([
   "Arc",
   "Circle",
@@ -556,7 +556,7 @@ const INFOGRAPHIC_CHILD_SHAPE_NAMES = new Set([
   "Path",
   "Rect",
 ]);
-const INFOGRAPHIC_INSERT_CONTROL_ATTR = "presentonInfographicInsertControl";
+const INFOGRAPHIC_INSERT_CONTROL_ATTR = "t0InfographicInsertControl";
 const InfographicMainUngroupedContext = createContext(false);
 const InfographicItemInsertContext = createContext<{
   data: unknown;
@@ -1461,7 +1461,7 @@ function RawElementNode({
       onElementChange(selection, (current) => ({
         ...translateVectorElement(current, delta),
         ...(layoutManaged || isManualPositioned(current)
-          ? { __presenton_manual_position: true }
+          ? { __t0_manual_position: true }
           : {}),
       }));
     },
@@ -1565,7 +1565,7 @@ function RawElementNode({
       onElementChange(selection, (current) => ({
         ...updateVectorVertexPoint(current, index, point),
         ...(layoutManaged || isManualPositioned(current)
-          ? { __presenton_manual_position: true }
+          ? { __t0_manual_position: true }
           : {}),
       }));
     },
@@ -1577,7 +1577,7 @@ function RawElementNode({
       onElementChange(selection, (current) => ({
         ...insertVectorPointInElement(current, afterIndex, point),
         ...(layoutManaged || isManualPositioned(current)
-          ? { __presenton_manual_position: true }
+          ? { __t0_manual_position: true }
           : {}),
       }));
     },
@@ -1589,7 +1589,7 @@ function RawElementNode({
       onElementChange(selection, (current) => ({
         ...removeVectorPointFromElement(current, index),
         ...(layoutManaged || isManualPositioned(current)
-          ? { __presenton_manual_position: true }
+          ? { __t0_manual_position: true }
           : {}),
       }));
     },
@@ -1692,7 +1692,7 @@ function RawElementNode({
           ...geometry,
           rotation: node.rotation(),
           ...(layoutManaged || isManualPositioned(current)
-            ? { __presenton_manual_position: true }
+            ? { __t0_manual_position: true }
             : {}),
         };
       });

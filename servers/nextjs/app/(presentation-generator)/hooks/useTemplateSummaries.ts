@@ -72,10 +72,10 @@ function hasPendingTemplateTasks(tasks: TemplateCreateTaskResponse[]) {
 
 export function useTemplateSummaries({
   includeProcessingTemplateTasks = false,
-  presentonCloudOnly = false,
+  t0CloudOnly = false,
 }: {
   includeProcessingTemplateTasks?: boolean;
-  presentonCloudOnly?: boolean;
+  t0CloudOnly?: boolean;
 } = {}) {
   const [templates, setTemplates] = useState<TemplateListItem[]>([]);
   const [processingTemplateTasks, setProcessingTemplateTasks] = useState<
@@ -105,14 +105,14 @@ export function useTemplateSummaries({
 
     const loadTemplateSummaries = async () => {
       const [defaultResponse, customResponse] = await Promise.all([
-        TemplateService.getTemplateSummaries(true, { presentonCloudOnly }),
-        TemplateService.getTemplateSummaries(false, { presentonCloudOnly }),
+        TemplateService.getTemplateSummaries(true, { t0CloudOnly }),
+        TemplateService.getTemplateSummaries(false, { t0CloudOnly }),
       ]);
       const loadedTemplates = [
         ...filterTemplatesWithLayouts(defaultResponse.items ?? []),
         ...filterTemplatesWithLayouts(customResponse.items ?? []),
       ];
-      return presentonCloudOnly
+      return t0CloudOnly
         ? deduplicateCloudTemplates(loadedTemplates)
         : loadedTemplates;
     };
@@ -183,7 +183,7 @@ export function useTemplateSummaries({
         clearInterval(intervalId);
       }
     };
-  }, [includeProcessingTemplateTasks, presentonCloudOnly]);
+  }, [includeProcessingTemplateTasks, t0CloudOnly]);
 
   const { defaultTemplates, customTemplates } = useMemo(
     () => splitTemplatesByDefault(templates),

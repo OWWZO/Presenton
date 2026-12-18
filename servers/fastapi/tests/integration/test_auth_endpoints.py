@@ -14,12 +14,12 @@ from api.v1.auth.config import SESSION_COOKIE_NAME
 from api.v1.auth.router import API_V1_AUTH_ROUTER
 from api.v1.auth.users import PASSWORD_HELPER
 from models.sql.api_key import ApiKey
-from models.sql.presenton_cloud_provider import PresentonCloudProvider
+from models.sql.t0_cloud_provider import T0办公CloudProvider
 from models.sql.provider_settings import ProviderSettings
 from models.sql.user import User
 from services.database import get_async_session
-from services.presenton_cloud import store_presenton_credentials
-from utils.get_env import get_presenton_oauth_issuer
+from services.t0_cloud import store_t0_credentials
+from utils.get_env import get_t0_oauth_issuer
 
 
 @pytest.fixture(autouse=True)
@@ -39,7 +39,7 @@ def _build_client(tmp_path, lifespan=None) -> tuple[TestClient, object]:
             await connection.run_sync(User.__table__.create)
             await connection.run_sync(ApiKey.__table__.create)
             await connection.run_sync(ProviderSettings.__table__.create)
-            await connection.run_sync(PresentonCloudProvider.__table__.create)
+            await connection.run_sync(T0办公CloudProvider.__table__.create)
 
     asyncio.run(create_user_table())
 
@@ -194,8 +194,8 @@ def test_admin_can_assign_normal_user_key_for_rest_api(monkeypatch, tmp_path):
 
     assert user_response.status_code == 201
     assert token_response.status_code == 201
-    assert token.startswith("sk-presenton-")
-    assert not token.startswith("sk-presenton-mcp-")
+    assert token.startswith("sk-t0-")
+    assert not token.startswith("sk-t0-mcp-")
     assert response.status_code == 200
     assert response.json()["method"] == "api_key"
     assert response.json()["role"] == "user"
@@ -203,7 +203,7 @@ def test_admin_can_assign_normal_user_key_for_rest_api(monkeypatch, tmp_path):
 
     legacy_response = client.get(
         "/api/v1/auth/verify",
-        headers={"Authorization": "Bearer sk-presenton-legacy-plaintext"},
+        headers={"Authorization": "Bearer sk-t0-legacy-plaintext"},
     )
     assert legacy_response.status_code == 401
 
@@ -290,7 +290,7 @@ def test_database_rejects_a_second_primary_administrator(monkeypatch, tmp_path):
     asyncio.run(engine.dispose())
 
 
-def test_admin_provider_settings_include_safe_global_presenton_status(
+def test_admin_provider_settings_include_safe_global_t0_status(
     monkeypatch, tmp_path
 ):
     monkeypatch.setenv("USER_CONFIG_PATH", str(tmp_path / "userConfig.json"))
@@ -307,9 +307,9 @@ def test_admin_provider_settings_include_safe_global_presenton_status(
     async def seed_provider():
         session_maker = async_sessionmaker(engine, expire_on_commit=False)
         async with session_maker() as session:
-            await store_presenton_credentials(
+            await store_t0_credentials(
                 session,
-                issuer=get_presenton_oauth_issuer(),
+                issuer=get_t0_oauth_issuer(),
                 subject="cloud-admin",
                 email="cloud-admin@example.com",
                 access_token="user.jwt.signature",
@@ -320,9 +320,9 @@ def test_admin_provider_settings_include_safe_global_presenton_status(
     response = client.get("/api/v1/admin/provider-settings")
 
     assert response.status_code == 200
-    assert response.json()["PRESENTON_CONNECTED"] is True
-    assert response.json()["PRESENTON_EMAIL"] == "cloud-admin@example.com"
-    assert "PRESENTON_SCOPES" not in response.json()
-    assert "PRESENTON_ACCESS_TOKEN" not in response.json()
-    assert "PRESENTON_REFRESH_TOKEN" not in response.json()
+    assert response.json()["T0_OFFICE_CONNECTED"] is True
+    assert response.json()["T0_OFFICE_EMAIL"] == "cloud-admin@example.com"
+    assert "T0_OFFICE_SCOPES" not in response.json()
+    assert "T0_OFFICE_ACCESS_TOKEN" not in response.json()
+    assert "T0_OFFICE_REFRESH_TOKEN" not in response.json()
     asyncio.run(engine.dispose())

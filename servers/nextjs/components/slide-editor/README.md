@@ -449,7 +449,7 @@ line dash support is already handled in `renderLine()` through
 | Ungroup | Component/element rendering | Selection toolbar | `template-v2-ungroup.ts` | Converts grouped content to independent components/elements. |
 | Insert elements | Rendered by normal renderer | Custom insert event listener | `insert/insert-elements.ts`, `model/inserted-content.ts` | Usually triggered from `PresentationActions`. |
 | Text rendering | `RawRichTextElement()` | `TextToolbar`, inline editor | `template-v2-text.ts` | Uses text runs and custom layout. |
-| Heading auto-fit | `RawRichTextElement()` | N/A | `fitRenderTextRunsToBox()`, `lib/presenton-text-fit.ts` | Shrinks large title-like text to the element box; HTML preview applies the same marker-based fit. |
+| Heading auto-fit | `RawRichTextElement()` | N/A | `fitRenderTextRunsToBox()`, `lib/t0-text-fit.ts` | Shrinks large title-like text to the element box; HTML preview applies the same marker-based fit. |
 | Rich text editing | `TiptapInlineTextEditor` overlay | `TemplateV2InlineEditor` | `text-runs.ts` | Live runs are buffered to avoid typing lag. |
 | Bullet/list editing | `RawRichTextElement()` with list runs | `BulletsToolbar` | `template-v2-text.ts`, `markdown-text.ts` | List markers only apply to `text-list`. |
 | Images | `RawImageElement()` | `ImageToolbar`, upload flow | `loadKonvaImage()`, image helpers | Supports fit, crop focus, flip, opacity, radius. |
@@ -575,8 +575,8 @@ Primary files:
 
 `useClipboard.ts` handles browser integration:
 
-- Uses custom MIME: `application/x-presenton-template-v2`.
-- Also writes plain text with prefix `PRESENTON_TEMPLATE_V2:`.
+- Uses custom MIME: `application/x-t0-template-v2`.
+- Also writes plain text with prefix `t0_TEMPLATE_V2:`.
 - Stores fallback in `localStorage`.
 - Handles browser paste events and keyboard shortcut fallback.
 
@@ -639,7 +639,7 @@ Rendering:
   height. This keeps an enlarged title frame from drawing over the paragraph
   below it. Body copy and small card titles keep their template size.
   The HTML preview/export path applies the same rule through
-  `data-presenton-fit-text` and `data-presenton-fit-height` markers, measuring
+  `data-t0-fit-text` and `data-t0-fit-height` markers, measuring
   unscaled layout height so preview scaling cannot hide an overflow.
 
 Important text helpers:

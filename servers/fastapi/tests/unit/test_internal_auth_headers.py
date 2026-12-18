@@ -66,8 +66,8 @@ def test_internal_headers_are_empty_without_request_owner(monkeypatch):
 
 def test_desktop_internal_calls_receive_desktop_cookie(monkeypatch):
     monkeypatch.setenv("DISABLE_AUTH", "true")
-    monkeypatch.setenv("PRESENTON_ELECTRON", "true")
-    monkeypatch.setenv("PRESENTON_DESKTOP_TOKEN", "a" * 64)
+    monkeypatch.setenv("T0_OFFICE_ELECTRON", "true")
+    monkeypatch.setenv("T0_OFFICE_DESKTOP_TOKEN", "a" * 64)
     assert asyncio.run(internal.authenticated_internal_request_headers()) == {
-        "Cookie": "presenton_desktop_session=" + "a" * 64
+        "Cookie": "t0_desktop_session=" + "a" * 64
     }

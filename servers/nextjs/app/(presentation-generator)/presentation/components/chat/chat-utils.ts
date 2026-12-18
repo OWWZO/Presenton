@@ -142,7 +142,7 @@ export const conversationStorageKey = (
   scope: string,
   resourceId: string,
   presentationType: "standard" | "smart",
-) => `presenton:chat:${scope}:${presentationType}:conversationId:${resourceId}`;
+) => `t0:chat:${scope}:${presentationType}:conversationId:${resourceId}`;
 
 export const readStoredConversationId = (key: string) => {
   if (typeof window === "undefined") return null;

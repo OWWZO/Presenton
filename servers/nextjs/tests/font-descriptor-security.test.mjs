@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url);
 let directory, bundle, fonts;
 
 test.before(async () => {
-  directory = await mkdtemp(path.join(tmpdir(), "presenton-font-descriptors-"));
+  directory = await mkdtemp(path.join(tmpdir(), "t0-font-descriptors-"));
   bundle = path.join(directory, "fonts.cjs");
   await build({ entryPoints: [path.resolve("components/slide-editor/text/local-fonts.ts")], outfile: bundle, bundle: true, platform: "node", format: "cjs", logLevel: "silent" });
   fonts = require(bundle);

@@ -11,7 +11,7 @@ let directory;
 const originalFetch = globalThis.fetch;
 
 test.before(async () => {
-  directory = await mkdtemp(path.join(tmpdir(), "presenton-provider-errors-"));
+  directory = await mkdtemp(path.join(tmpdir(), "t0-provider-errors-"));
   const entry = path.join(directory, "entry.ts");
   const output = path.join(directory, "bundle.mjs");
   await writeFile(entry, [

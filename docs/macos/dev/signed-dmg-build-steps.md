@@ -39,7 +39,7 @@ Developer ID Application: T0办公 Inc. (S6W5C54KL6)
 If more than one Developer ID Application certificate is installed, pin the intended one:
 
 ```bash
-export T0办公_MAC_SIGN_IDENTITY="Developer ID Application: T0办公 Inc. (S6W5C54KL6)"
+export T0_OFFICE_MAC_SIGN_IDENTITY="Developer ID Application: T0办公 Inc. (S6W5C54KL6)"
 ```
 
 ## 3. Confirm The Notarytool Profile
@@ -87,7 +87,7 @@ APPLE_KEYCHAIN_PROFILE=T0办公-notary npm run dist:mac:signed
 The script expands to:
 
 ```bash
-cross-env T0办公_MAC_TARGET=dmg T0办公_REQUIRE_MAC_SIGNING=1 node build.js
+cross-env T0_OFFICE_MAC_TARGET=dmg T0_OFFICE_REQUIRE_MAC_SIGNING=1 node build.js
 ```
 
 This performs the required release preflight:
@@ -95,7 +95,7 @@ This performs the required release preflight:
 - Confirms the build is running on macOS.
 - Confirms a Developer ID Application signing identity is available.
 - Confirms notarization credentials are available.
-- Prevents `T0办公_SKIP_NOTARIZATION=1` when signing is required.
+- Prevents `T0_OFFICE_SKIP_NOTARIZATION=1` when signing is required.
 
 ## 6. Let Electron Builder Package The App
 

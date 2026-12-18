@@ -142,7 +142,7 @@ def test_redacted_key_uses_configured_secret(client, monkeypatch):
     monkeypatch.setattr(ImageGenerationService, "get_image_from_pexels", search)
     response = client.post("/images/test", json={"IMAGE_PROVIDER": "pexels", "PEXELS_API_KEY": "__configured__"})
     assert response.status_code == 200
-    assert observed[0].startswith("__presenton_auth_check_")
+    assert observed[0].startswith("__t0_auth_check_")
     assert len(observed) == 2
 
 

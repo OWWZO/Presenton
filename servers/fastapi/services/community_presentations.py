@@ -13,7 +13,7 @@ from utils.get_env import is_community_enabled
 
 
 DEFAULT_COMMUNITY_API_URL = (
-    "https://api.presenton.ai/api/v3/community/presentations"
+    "https://api.github.com/OWWZO/T0-Office/api/v3/community/presentations"
 )
 MAX_COMMUNITY_REFERENCES = 3
 MAX_REFERENCE_SLIDES = 6
@@ -159,7 +159,7 @@ def require_community_enabled() -> None:
 
 def get_community_api_url() -> str:
     return (
-        os.getenv("PRESENTON_COMMUNITY_API_URL", DEFAULT_COMMUNITY_API_URL)
+        os.getenv("T0_OFFICE_COMMUNITY_API_URL", DEFAULT_COMMUNITY_API_URL)
         .strip()
         .rstrip("/")
     )
@@ -216,7 +216,7 @@ async def _cloud_get(path: str, params: dict[str, Any] | None = None) -> Any:
     try:
         async with aiohttp.ClientSession(
             timeout=timeout,
-            headers={"User-Agent": "Presenton-Open-Source/1.0"},
+            headers={"User-Agent": "T0办公-Open-Source/1.0"},
             trust_env=True,
         ) as session:
             async with session.get(url, params=params, allow_redirects=False) as response:
@@ -226,7 +226,7 @@ async def _cloud_get(path: str, params: dict[str, Any] | None = None) -> Any:
                         code="community_redirect_not_allowed",
                         message=(
                             "The Community service redirected this request. "
-                            "Configure its final API URL in PRESENTON_COMMUNITY_API_URL."
+                            "Configure its final API URL in T0_OFFICE_COMMUNITY_API_URL."
                         ),
                         retryable=False,
                     )
@@ -240,7 +240,7 @@ async def _cloud_get(path: str, params: dict[str, Any] | None = None) -> Any:
                             if path
                             else (
                                 "The Community gallery endpoint was not found. "
-                                "Check PRESENTON_COMMUNITY_API_URL."
+                                "Check T0_OFFICE_COMMUNITY_API_URL."
                             )
                         ),
                     )
@@ -265,7 +265,7 @@ async def _cloud_get(path: str, params: dict[str, Any] | None = None) -> Any:
             code="community_service_url_invalid",
             message=(
                 "The Community service URL is invalid. "
-                "Check PRESENTON_COMMUNITY_API_URL."
+                "Check T0_OFFICE_COMMUNITY_API_URL."
             ),
             retryable=False,
         ) from exc

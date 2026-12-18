@@ -72,7 +72,7 @@ if (sourceMaps.length === 0) {
 }
 
 const release =
-  process.env.SENTRY_RELEASE || `presenton-electron@${packageJson.version}`;
+  process.env.SENTRY_RELEASE || `T0办公-electron@${packageJson.version}`;
 const urlPrefix = process.env.SENTRY_URL_PREFIX || "app:///app_dist";
 const sentryCli = resolveSentryCli();
 

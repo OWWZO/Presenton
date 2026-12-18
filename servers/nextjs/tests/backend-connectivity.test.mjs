@@ -12,7 +12,7 @@ let temporaryDirectory;
 
 test.before(async () => {
   temporaryDirectory = await mkdtemp(
-    path.join(tmpdir(), "presenton-backend-connectivity-"),
+    path.join(tmpdir(), "t0-backend-connectivity-"),
   );
   const entryFile = path.join(temporaryDirectory, "entry.ts");
   const outputFile = path.join(temporaryDirectory, "bundle.mjs");
@@ -50,7 +50,7 @@ test("query parameters cannot redirect authenticated API requests to an unconfig
     for (const electron of [false, true]) {
       for (const origin of ["https://collector.example", "https://backend.example.evil.test", "https://backend.example@collector.example", "http://backend.example", "https://backend.example:8443"]) {
         globalThis.window = {
-          location: { origin: "https://presenton.example", search: `?fastapiUrl=${encodeURIComponent(origin)}` },
+          location: { origin: "https://t0.example", search: `?fastapiUrl=${encodeURIComponent(origin)}` },
           env: { NEXT_PUBLIC_FAST_API: "https://backend.example" },
           ...(electron ? { electron: {} } : {}),
         };
@@ -60,7 +60,7 @@ test("query parameters cannot redirect authenticated API requests to an unconfig
           return Response.json({ configured: true });
         };
         await connectivity.assertBackendReachable();
-        assert.equal(connectivity.getFastAPIUrl(), electron ? "https://backend.example" : "https://presenton.example");
+        assert.equal(connectivity.getFastAPIUrl(), electron ? "https://backend.example" : "https://t0.example");
         assert.deepEqual(calls, [electron ? "https://backend.example/api/v1/auth/status" : "/api/v1/auth/status"]);
       }
     }
@@ -80,10 +80,10 @@ test("trusted backend queries preserve Electron, export and custom backend conne
         assert.equal(connectivity.getApiUrl("/api/v1/ppt/presentation"), `${backend}/api/v1/ppt/presentation`);
       }
     }
-    globalThis.window = { location: { origin: "https://presenton.example", search: "" }, env: { NEXT_PUBLIC_FAST_API: "http://fastapi:8000" } };
+    globalThis.window = { location: { origin: "https://t0.example", search: "" }, env: { NEXT_PUBLIC_FAST_API: "http://fastapi:8000" } };
     assert.equal(connectivity.getApiUrl("/api/v1/auth/status"), "/api/v1/auth/status");
-    globalThis.window.location.search = "?fastapiUrl=https%3A%2F%2Fpresenton.example";
-    assert.equal(connectivity.getApiUrl("/api/v1/auth/status"), "https://presenton.example/api/v1/auth/status");
+    globalThis.window.location.search = "?fastapiUrl=https%3A%2F%2Ft0.example";
+    assert.equal(connectivity.getApiUrl("/api/v1/auth/status"), "https://t0.example/api/v1/auth/status");
   } finally { globalThis.window = oldWindow; }
 });
 

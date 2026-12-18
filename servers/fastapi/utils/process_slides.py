@@ -50,7 +50,7 @@ def image_target_sizes_from_template(
     for index, (path, _asset, _prompt) in enumerate(
         _asset_dicts_with_prompt(tagged_content, IMAGE_PROMPT_KEYS)
     ):
-        marker = f"https://presenton.invalid/image-slot/{nonce}/{index}"
+        marker = f"https://t0.invalid/image-slot/{nonce}/{index}"
         tagged_asset = get_dict_at_path(tagged_content, path)
         tagged_asset["image_url"] = marker
         if "data" in tagged_asset:

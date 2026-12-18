@@ -1685,7 +1685,7 @@ def _nested_repeated_group_ui():
                                 "type": "group",
                                 "name": f"timeline_item_{index}",
                                 "position": {"x": index * 100, "y": 200},
-                                "__presenton_manual_position": True,
+                                "__t0_manual_position": True,
                                 "children": [
                                     {
                                         "type": "text",
@@ -1726,7 +1726,7 @@ def _assert_nested_repeated_group_is_centered(ui):
         "Second",
         "Third",
     ]
-    assert all("__presenton_manual_position" not in child for child in children)
+    assert all("__t0_manual_position" not in child for child in children)
 
 
 def test_nested_repeated_group_centers_reduced_content():

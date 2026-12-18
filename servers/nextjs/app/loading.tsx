@@ -1,5 +1,5 @@
-import { PresentonSplashLoader } from "@/components/ui/presenton-splash-loader";
+import { T0SplashLoader } from "@/components/ui/t0-splash-loader";
 
 export default function Loading() {
-  return <PresentonSplashLoader message="Preparing your workspace..." />;
+  return <T0SplashLoader message="Preparing your workspace..." />;
 }

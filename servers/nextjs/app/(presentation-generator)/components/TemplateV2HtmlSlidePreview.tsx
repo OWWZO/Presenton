@@ -12,9 +12,9 @@ import {
   TEMPLATE_V2_HTML_WIDTH,
   templateV2UiToHtmlFragment,
 } from "@/lib/template-v2-json-to-html";
-import { largestFittingScale } from "@/lib/presenton-text-fit";
+import { largestFittingScale } from "@/lib/t0-text-fit";
 
-type PresentonChartGlobalState = {
+type t0ChartGlobalState = {
   status: "pending" | "ready" | "error";
   pending: number;
   rendered: number;
@@ -23,25 +23,25 @@ type PresentonChartGlobalState = {
 
 declare global {
   interface Window {
-    __PRESENTON_JSON_CHARTS__?: PresentonChartGlobalState;
+    __t0_JSON_CHARTS__?: t0ChartGlobalState;
   }
 }
 
 const useChartLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-function chartGlobalState(): PresentonChartGlobalState | null {
+function chartGlobalState(): t0ChartGlobalState | null {
   if (typeof window === "undefined") return null;
 
-  const existing = window.__PRESENTON_JSON_CHARTS__;
+  const existing = window.__t0_JSON_CHARTS__;
   if (existing) return existing;
 
-  const state: PresentonChartGlobalState = {
+  const state: t0ChartGlobalState = {
     status: "ready",
     pending: 0,
     rendered: 0,
   };
-  window.__PRESENTON_JSON_CHARTS__ = state;
+  window.__t0_JSON_CHARTS__ = state;
   return state;
 }
 
@@ -122,16 +122,16 @@ function hydrateScales(scales: unknown): void {
   Object.values(scaleRecords).forEach((scaleValue) => {
     const scale = readRecord(scaleValue);
     const ticks = readRecord(scale.ticks);
-    if (ticks.presentonFormat) {
+    if (ticks.t0Format) {
       ticks.callback = formatAxisTick;
-      delete ticks.presentonFormat;
+      delete ticks.t0Format;
     }
 
     const radial = readRecord(scale.r);
     const radialTicks = readRecord(radial.ticks);
-    if (radialTicks.presentonFormat) {
+    if (radialTicks.t0Format) {
       radialTicks.callback = formatAxisTick;
-      delete radialTicks.presentonFormat;
+      delete radialTicks.t0Format;
     }
   });
 }
@@ -178,16 +178,16 @@ function hydrateBarBorderRadii(config: ChartConfiguration): void {
   datasets.forEach((dataset) => {
     const record = dataset as {
       borderRadius?: unknown;
-      presentonBarRadius?: unknown;
+      t0BarRadius?: unknown;
     };
-    const options = readRecord(record.presentonBarRadius);
+    const options = readRecord(record.t0BarRadius);
     if (!Object.keys(options).length) return;
 
     const horizontal = Boolean(options.horizontal);
     const radius = readNumber(options.radius) ?? 7;
     record.borderRadius = (context: { raw?: unknown }) =>
       barBorderRadius(context?.raw, horizontal, radius);
-    delete record.presentonBarRadius;
+    delete record.t0BarRadius;
   });
 }
 
@@ -199,8 +199,8 @@ function hydrateDataLabels(config: ChartConfiguration): void {
   if (!Object.keys(options).length) return;
 
   options.formatter = (value: unknown) => formatChartValue(chartValue(value));
-  delete options.presentonOutsideColor;
-  delete options.presentonPosition;
+  delete options.t0OutsideColor;
+  delete options.t0Position;
 }
 
 export function shouldRenderTemplateV2HtmlPreview(
@@ -278,7 +278,7 @@ export function TemplateV2HtmlSlidePreview({
     const fitHeadings = () => {
       if (cancelled) return;
       const headings = root.querySelectorAll<HTMLElement>(
-        '[data-presenton-fit-text="true"]',
+        '[data-t0-fit-text="true"]',
       );
       headings.forEach((heading) => {
         if (heading.clientHeight <= 0) return;
@@ -287,16 +287,16 @@ export function TemplateV2HtmlSlidePreview({
 
         heading.style.overflow = "";
         const storedBaseHeight = Number(
-          heading.dataset.presentonFitBaseHeight,
+          heading.dataset.t0FitBaseHeight,
         );
         const baseHeight =
           Number.isFinite(storedBaseHeight) && storedBaseHeight > 0
             ? storedBaseHeight
             : heading.clientHeight;
         if (baseHeight <= 0) return;
-        heading.dataset.presentonFitBaseHeight = String(baseHeight);
+        heading.dataset.t0FitBaseHeight = String(baseHeight);
         const requestedHeight = Number(
-          heading.dataset.presentonFitHeight,
+          heading.dataset.t0FitHeight,
         );
         const availableHeight =
           Number.isFinite(requestedHeight) && requestedHeight > 0
@@ -308,7 +308,7 @@ export function TemplateV2HtmlSlidePreview({
           ...Array.from(heading.querySelectorAll<HTMLElement>("span")),
         ];
         const baseSizes = nodes.map((node) => {
-          const stored = Number(node.dataset.presentonFitBaseFontSize);
+          const stored = Number(node.dataset.t0FitBaseFontSize);
           if (Number.isFinite(stored) && stored > 0) return stored;
           const measured = Number.parseFloat(
             window.getComputedStyle(node).fontSize,
@@ -316,7 +316,7 @@ export function TemplateV2HtmlSlidePreview({
           const base =
             Number.isFinite(measured) && measured > 0 ? measured : 0;
           if (base > 0) {
-            node.dataset.presentonFitBaseFontSize = String(base);
+            node.dataset.t0FitBaseFontSize = String(base);
           }
           return base;
         });
@@ -361,29 +361,29 @@ export function TemplateV2HtmlSlidePreview({
     const finishReady = () => {
       if (completed) return;
       completed = true;
-      element.dataset.presentonCharts = "ready";
+      element.dataset.t0Charts = "ready";
       markChartsReady(registeredPendingCount);
     };
 
     const finishError = (message: string) => {
       if (completed) return;
       completed = true;
-      element.dataset.presentonCharts = "error";
+      element.dataset.t0Charts = "error";
       markChartsError(message);
     };
 
     const renderCharts = async () => {
       const canvases = Array.from(
-        element.querySelectorAll<HTMLCanvasElement>("canvas[data-presenton-chart]")
+        element.querySelectorAll<HTMLCanvasElement>("canvas[data-t0-chart]")
       ).filter((canvas) => canvas.getAttribute("data-chart-config"));
 
       if (!canvases.length) {
-        element.dataset.presentonCharts = "ready";
+        element.dataset.t0Charts = "ready";
         return;
       }
 
       registeredPendingCount = canvases.length;
-      element.dataset.presentonCharts = "pending";
+      element.dataset.t0Charts = "pending";
       markChartsPending(registeredPendingCount);
 
       try {
@@ -412,7 +412,7 @@ export function TemplateV2HtmlSlidePreview({
 
           const chart = new Chart(canvas, config);
           chart.update("none");
-          canvas.dataset.presentonChartRendered = "true";
+          canvas.dataset.t0ChartRendered = "true";
           charts.push(chart);
         });
 

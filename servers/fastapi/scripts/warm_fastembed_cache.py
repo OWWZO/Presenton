@@ -1,6 +1,6 @@
 """Pre-download FastEmbed / Hugging Face weights at Docker image build time.
 
-Icon search uses AllMiniLML6V2 in ``PRESENTON_FASTEMBED_ICON_CACHE_DIR``.
+Icon search uses AllMiniLML6V2 in ``T0_OFFICE_FASTEMBED_ICON_CACHE_DIR``.
 Mem0 OSS uses ``BAAI/bge-small-en-v1.5`` and ``Qdrant/bm25`` in
 ``FASTEMBED_CACHE_PATH`` (default ``/tmp/fastembed_cache``, independent of ``HF_HOME``).
 """

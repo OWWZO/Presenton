@@ -14,15 +14,15 @@ let directory, icons, route, previousAppRoot;
 const request = (source = "/static/icons/demo.svg", color = "#FF0000") => new Request(`http://localhost:3000/api/update-svg?${new URLSearchParams({ url: source, color })}`);
 
 test.before(async () => {
-  directory = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "presenton-svg-route-")));
+  directory = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "t0-svg-route-")));
   icons = path.join(directory, "servers", "fastapi", "static", "icons");
   await fs.mkdir(icons, { recursive: true });
   const output = path.join(directory, "route.cjs");
   await build({ entryPoints: [path.resolve("app/api/update-svg/route.ts")], outfile: output, bundle: true, platform: "node", format: "cjs", tsconfig: path.resolve("tsconfig.json"), logLevel: "silent", plugins: [{
     name: "next-runtime", setup(builder) { builder.onResolve({ filter: /^next\/server$/ }, () => ({ path: require.resolve("next/server"), external: true })); },
   }] });
-  previousAppRoot = process.env.PRESENTON_APP_ROOT;
-  process.env.PRESENTON_APP_ROOT = directory;
+  previousAppRoot = process.env.T0_OFFICE_APP_ROOT;
+  process.env.T0_OFFICE_APP_ROOT = directory;
   route = require(output);
   await fs.writeFile(path.join(directory, "outside.svg"), outside);
 });
@@ -35,8 +35,8 @@ test.beforeEach(async () => {
 test.afterEach(() => Object.assign(fs, original));
 test.after(async () => {
   Object.assign(fs, original);
-  if (previousAppRoot === undefined) delete process.env.PRESENTON_APP_ROOT;
-  else process.env.PRESENTON_APP_ROOT = previousAppRoot;
+  if (previousAppRoot === undefined) delete process.env.T0_OFFICE_APP_ROOT;
+  else process.env.T0_OFFICE_APP_ROOT = previousAppRoot;
   await fs.rm(directory, { recursive: true, force: true });
 });
 

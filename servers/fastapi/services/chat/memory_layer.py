@@ -3602,7 +3602,7 @@ class PresentationChatMemoryLayer:
                     )
                     source_child = copy.deepcopy(children[source_index])
                     if isinstance(source_child, dict):
-                        source_child.pop("__presenton_manual_position", None)
+                        source_child.pop("__t0_manual_position", None)
                         cls._apply_template_element_content(
                             source_child,
                             item,

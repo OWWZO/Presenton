@@ -11,7 +11,7 @@ def test_export_url_log_escapes_controls_without_changing_task(monkeypatch, capl
     service = object.__new__(export_task_service.ExportTaskService)
     run = AsyncMock(side_effect=RuntimeError("task control"))
     monkeypatch.setattr(service, "_run_task", run)
-    url = "https://presenton.example/pdf-maker?name=deck\nFORGED\r\x1b[2J"
+    url = "https://t0.example/pdf-maker?name=deck\nFORGED\r\x1b[2J"
     with caplog.at_level(logging.INFO, logger=export_task_service.LOGGER.name):
         with pytest.raises(RuntimeError, match="task control"):
             asyncio.run(service.export_from_url(url, "Control", "pdf"))

@@ -7,11 +7,11 @@ import { normalizePresentationGenerationMode } from "@/utils/presentationGenerat
 import { isCommunityEnabled } from "@/utils/community";
 
 export const metadata: Metadata = {
-  title: "Presenton | Open Source AI presentation generator",
+  title: "T0 Office | Open Source AI presentation generator",
   description:
     "Open-source AI presentation generator with custom layouts, multi-model support (OpenAI, Gemini, Ollama), and PDF/PPTX export. A free Gamma alternative.",
   alternates: {
-    canonical: "https://presenton.ai/create",
+    canonical: "https://t0-office.local/create",
   },
   keywords: [
     "presentation generator",
@@ -26,20 +26,20 @@ export const metadata: Metadata = {
     "business presentations",
   ],
   openGraph: {
-    title: "Create Data Presentation | PresentOn",
+    title: "Create Data Presentation | T0 Office",
     description:
       "Open-source AI presentation generator with custom layouts, multi-model support (OpenAI, Gemini, Ollama), and PDF/PPTX export. A free Gamma alternative.",
     type: "website",
-    url: "https://presenton.ai/create",
-    siteName: "PresentOn",
+    url: "https://t0-office.local/create",
+    siteName: "t0-office",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Create Data Presentation | PresentOn",
+    title: "Create Data Presentation | T0 Office",
     description:
       "Open-source AI presentation generator with custom layouts, multi-model support (OpenAI, Gemini, Ollama), and PDF/PPTX export. A free Gamma alternative.",
-    site: "@presenton_ai",
-    creator: "@presenton_ai",
+    site: "@t0_ai",
+    creator: "@t0_ai",
   },
 };
 
@@ -60,7 +60,7 @@ const page = () => {
         </div>
 
         <UploadPage
-          communityEnabled={isCommunityEnabled(process.env.PRESENTON_COMMUNITY_ENABLED)}
+          communityEnabled={isCommunityEnabled(process.env.t0_COMMUNITY_ENABLED)}
           presentationGenerationMode={presentationGenerationMode}
         />
       </main>

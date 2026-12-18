@@ -25,9 +25,9 @@
 
 T0办公由陈文主导设计与开发，围绕演示文稿创作中的真实痛点，设计了本地优先、模型自选、模板资产化和可视化编辑的一体化工作流。
 
-[▶ 查看产品演示](./readme_assets/t0-office-demo.mp4)
+[▶ 查看演示](./readme_assets/t0-office-demo.mp4)
 
-## ✨ 产品特色
+## ✨ 核心特色
 
 - **本地优先、隐私默认**：演示文稿、模板、图片、字体与 API 密钥默认保存在本机 `app_data` 目录，支持本地模型和离线环境。
 - **模型自选、拒绝锁定**：可连接 Ollama、LM Studio 等本地模型，也可接入 OpenAI、DeepSeek、Anthropic、Google、Azure OpenAI、Amazon Bedrock 等模型服务。
@@ -87,7 +87,7 @@ T0办公围绕“准备 → 生成 → 编辑 → 交付 → 沉淀”组织功�
 | Dynamic | 创意提案、视觉故事、高影响力演示 |
 | Executive | 管理汇报、战略规划、决策报告 |
 | General | 商务、教育和日常主题的通用版式 |
-| Modern | 产品、创业与作品集演示 |
+| Modern | 项目、创业与作品集演示 |
 | Standard | 专业报告、提案和公司介绍 |
 
 更多模板可在应用内的模板库查看，也可把自己常用的 PPT 转成 AI 可生成模板。
@@ -121,10 +121,10 @@ npm run dist
 docker compose up production
 ```
 
-浏览器打开 <http://localhost:5001>。如需更换端口，可设置 `T0办公_HTTP_HOST_PORT`，例如：
+浏览器打开 <http://localhost:5001>。如需更换端口，可设置 `T0_OFFICE_HTTP_HOST_PORT`，例如：
 
 ```bash
-T0办公_HTTP_HOST_PORT=8080 docker compose up production
+T0_OFFICE_HTTP_HOST_PORT=8080 docker compose up production
 ```
 
 也可以直接使用已发布的 T0办公镜像：
@@ -163,16 +163,16 @@ python server.py
 
 | 配置项 | 默认值 | 用途 |
 | --- | --- | --- |
-| `T0办公_PUBLIC_URL` | 空 | 面向浏览器的访问地址，用于生成下载、编辑和预览链接 |
+| `T0_OFFICE_PUBLIC_URL` | 空 | 面向浏览器的访问地址，用于生成下载、编辑和预览链接 |
 | `PRESENTATION_GENERATION_MODE` | `both` | 生成模式：`both`、`standard` 或 `smart` |
 | `LLM` | 空 | 文本模型提供商，如 `openai`、`deepseek`、`ollama`、`anthropic` 等 |
 | `IMAGE_PROVIDER` | 空 | 图像服务，如 `pexels`、`pixabay`、`gemini_flash`、`gpt-image-2`、`ollama` 兼容服务等 |
-| `T0办公_COMMUNITY_ENABLED` | `true` | 是否启用社区画廊；离线环境设为 `false` |
-| `T0办公_COMMUNITY_API_URL` | 官方社区 API | 社区画廊的数据来源 |
+| `T0_OFFICE_COMMUNITY_ENABLED` | `true` | 是否启用社区画廊；离线环境设为 `false` |
+| `T0_OFFICE_COMMUNITY_API_URL` | 官方社区 API | 社区画廊的数据来源 |
 | `DATABASE_URL` | 空 | 数据库地址；为空时使用 `app_data` 下的 SQLite |
 | `AUTH_USERNAME` / `AUTH_PASSWORD` | 空 | 首次启动时创建主管理员 |
 | `DISABLE_ANONYMOUS_TRACKING` | `false` | 设为 `true` 可关闭匿名统计 |
-| `T0办公_HTTP_HOST_PORT` | `5001` | Docker 宿主机端口 |
+| `T0_OFFICE_HTTP_HOST_PORT` | `5001` | Docker 宿主机端口 |
 
 完整配置项可在 `docker-compose.yml` 中查看。
 
@@ -197,7 +197,7 @@ docker run -it --name t0-office -p 5001:80 \
 - 首个注册账号成为主管理员，可在 **Admin → Users** 中创建、重置或移除其他账号。
 - 每个账号拥有私有工作区，演示文稿、模板、任务和上传文件彼此隔离。
 - 管理员可在 **Admin → API keys** 中创建用户级 API Key。
-- 离线或受控网络环境建议设置 `T0办公_COMMUNITY_ENABLED=false`。
+- 离线或受控网络环境建议设置 `T0_OFFICE_COMMUNITY_ENABLED=false`。
 
 ## 🔌 API 与 MCP
 
@@ -210,7 +210,7 @@ T0办公提供 REST API 与 MCP（Streamable HTTP）端点。启用认证后，R
       "url": "http://localhost:5001/mcp",
       "type": "http",
       "headers": {
-        "Authorization": "Bearer sk-T0办公-YOUR_KEY"
+        "Authorization": "Bearer sk-t0-YOUR_KEY"
       }
     }
   }
@@ -222,7 +222,7 @@ T0办公提供 REST API 与 MCP（Streamable HTTP）端点。启用认证后，R
 ```bash
 curl \
   -X POST http://localhost:5001/api/v1/ppt/presentation/generate \
-  -H "Authorization: Bearer sk-T0办公-YOUR_KEY" \
+  -H "Authorization: Bearer sk-t0-YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "content": "人工智能课程期末汇报",

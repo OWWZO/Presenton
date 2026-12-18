@@ -21,7 +21,7 @@ from api.v1.auth.context import get_current_owner_id, get_current_owner_is_admin
 
 
 def _owned_directory(root_name: str) -> str:
-    app_data_directory = get_app_data_directory_env() or "/tmp/presenton"
+    app_data_directory = get_app_data_directory_env() or "/tmp/t0"
     directory = os.path.join(app_data_directory, root_name)
     owner_id = get_current_owner_id()
     if owner_id is not None:
@@ -207,7 +207,7 @@ def _resolve_allowed_absolute_file(path: str) -> Optional[str]:
             app_url = "/app_data/" + relative.replace(os.sep, "/")
             return candidate if _app_data_url_allowed(app_url) else None
 
-    temp_root = get_temp_directory_env() or "/tmp/presenton"
+    temp_root = get_temp_directory_env() or "/tmp/t0"
     owner_id = get_current_owner_id()
     allowed_temp_root = (
         os.path.join(temp_root, str(owner_id)) if owner_id is not None else temp_root

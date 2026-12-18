@@ -4,11 +4,11 @@ import httpx
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from models.sql.presenton_cloud_provider import PresentonCloudProvider
-from services import presenton_cloud
+from models.sql.t0_cloud_provider import T0办公CloudProvider
+from services import t0_cloud
 
 
-def test_presenton_jwt_is_encrypted_and_used_server_side(monkeypatch, tmp_path):
+def test_t0_jwt_is_encrypted_and_used_server_side(monkeypatch, tmp_path):
     monkeypatch.setenv("USER_CONFIG_PATH", str(tmp_path / "userConfig.json"))
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'cloud.db'}")
     session_maker = async_sessionmaker(engine, expire_on_commit=False)
@@ -43,30 +43,30 @@ def test_presenton_jwt_is_encrypted_and_used_server_side(monkeypatch, tmp_path):
         async def aclose(self):
             self.closed = True
 
-    monkeypatch.setattr(presenton_cloud.httpx, "AsyncClient", FakeAsyncClient)
+    monkeypatch.setattr(t0_cloud.httpx, "AsyncClient", FakeAsyncClient)
 
     async def run():
         async with engine.begin() as connection:
-            await connection.run_sync(PresentonCloudProvider.__table__.create)
+            await connection.run_sync(T0办公CloudProvider.__table__.create)
 
         async with session_maker() as session:
-            await presenton_cloud.store_presenton_credentials(
+            await t0_cloud.store_t0_credentials(
                 session,
-                issuer="https://accounts.presenton.test",
+                issuer="https://accounts.t0.test",
                 subject="cloud-user",
                 email="cloud@example.com",
                 access_token="user.jwt.signature",
                 expires_in=3600,
             )
 
-            stored = await session.scalar(select(PresentonCloudProvider))
+            stored = await session.scalar(select(T0办公CloudProvider))
             assert stored.subject == "cloud-user"
             assert stored.email == "cloud@example.com"
             assert stored.access_token_encrypted != "user.jwt.signature"
 
-            client, response = await presenton_cloud.open_presenton_cloud_response(
+            client, response = await t0_cloud.open_t0_cloud_response(
                 session,
-                issuer="https://accounts.presenton.test",
+                issuer="https://accounts.t0.test",
                 method="POST",
                 path="/api/v1/ppt/presentation/create",
                 query_string="mode=smart",
@@ -82,7 +82,7 @@ def test_presenton_jwt_is_encrypted_and_used_server_side(monkeypatch, tmp_path):
 
     asyncio.run(run())
     assert [request[1] for request in requests] == [
-        "https://accounts.presenton.test/api/v1/ppt/presentation/create?mode=smart",
+        "https://accounts.t0.test/api/v1/ppt/presentation/create?mode=smart",
     ]
     assert requests[0][2]["content"] == b'{"content":"Test cloud generation"}'
     assert requests[0][2]["stream"] is True

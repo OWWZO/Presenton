@@ -13,7 +13,7 @@ let temporaryDirectory;
 
 test.before(async () => {
   temporaryDirectory = await mkdtemp(
-    path.join(tmpdir(), "presenton-flow-layout-"),
+    path.join(tmpdir(), "t0-flow-layout-"),
   );
   const outputFile = path.join(temporaryDirectory, "flow-layout.mjs");
   const modelOutputFile = path.join(temporaryDirectory, "model.mjs");

@@ -17,7 +17,7 @@ const {
 
 for (const variant of ["linux", "windows-npm-cli", "windows-cmd"]) {
   test(`export install keeps cache paths out of shell arguments (${variant})`, () => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), "presenton-cache & %TEMP% !name! (test)-"));
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "T0办公-cache & %TEMP% !name! (test)-"));
     try {
       const scripts = path.join(root, "scripts");
       fs.mkdirSync(scripts);
@@ -52,7 +52,7 @@ for (const variant of ["linux", "windows-npm-cli", "windows-cmd"]) {
 }
 
 test("npm reads metacharacter cache paths literally from its environment", { skip: !process.env.npm_execpath }, () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "presenton-npm-env-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "T0办公-npm-env-"));
   try {
     for (const name of ["cache with spaces & symbols", "%TEMP% !name! (cache)"]) {
       const cache = path.join(root, name);
@@ -84,7 +84,7 @@ function writePackage(root, packageName, packageJson) {
 }
 
 function makeSharpRuntime() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "presenton-sharp-runtime-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "T0办公-sharp-runtime-"));
   writePackage(root, "sharp", {
     version: "0.35.5",
     optionalDependencies: {
@@ -149,7 +149,7 @@ test("validateSharpRuntime accepts matching native and libvips packages", () => 
 });
 
 test("reusing a pinned export package refreshes its application runner", () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "presenton-export-runner-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "T0办公-export-runner-"));
   try {
     const runtime = path.join(root, "presentation-export");
     const scripts = path.join(root, "scripts");
@@ -159,14 +159,14 @@ test("reusing a pinned export package refreshes its application runner", () => {
     fs.copyFileSync(fileURLToPath(new URL("./export-permissions.cjs", import.meta.url)), path.join(scripts, "export-permissions.cjs"));
     const runner = fs.readFileSync(fileURLToPath(new URL("./run-presentation-export.mjs", import.meta.url)), "utf8");
     fs.writeFileSync(path.join(scripts, "run-presentation-export.mjs"), runner);
-    writePackage(runtime, "@presenton/export-core", { version: "1.0.34" });
+    writePackage(runtime, "@T0办公/export-core", { version: "1.0.34" });
     writePackage(runtime, "katex", { version: "0.18.10" });
     const platform = getRuntimePlatformArch();
     const native = `@img/sharp-${platform}`;
     writePackage(runtime, "sharp", { version: "0.35.5", optionalDependencies: { [native]: "0.35.5" } });
     writePackage(runtime, native, { version: "0.35.5" });
     fs.writeFileSync(path.join(runtime, "runner.mjs"), "// stale runner");
-    fs.writeFileSync(path.join(runtime, "presenton-export-version.json"), JSON.stringify({ version: "v1.0.34", package: "presenton-export-core-opensource-1.0.34.tgz" }));
+    fs.writeFileSync(path.join(runtime, "T0办公-export-version.json"), JSON.stringify({ version: "v1.0.34", package: "T0办公-export-core-opensource-1.0.34.tgz" }));
     const output = execFileSync(process.execPath, [path.join(scripts, "sync-presentation-export.cjs")], { encoding: "utf8", env: { ...process.env, EXPORT_RUNTIME_VERSION: "" } });
     assert.match(output, /Using export-core 1\.0\.34/);
     assert.equal(fs.readFileSync(path.join(runtime, "runner.mjs"), "utf8"), runner);
@@ -179,12 +179,12 @@ test("export validation rejects coherent vulnerable versions and nested engine c
   try {
     writePackage(root, "@img/sharp-darwin-arm64", { version: "0.35.5" });
     writePackage(root, "@img/sharp-libvips-darwin-arm64", { version: "1.3.4" });
-    writePackage(root, "@presenton/export-core", { version: "1.0.51" });
+    writePackage(root, "@T0办公/export-core", { version: "1.0.51" });
     writePackage(root, "katex", { version: "0.16.47" });
     assert.match(validateExportRuntime(root, "darwin-arm64").reason, /KaTeX.*security update/);
     writePackage(root, "katex", { version: "0.18.10" });
     assert.equal(validateExportRuntime(root, "darwin-arm64").ok, true);
-    const engine = path.join(root, "node_modules/@presenton/export-core");
+    const engine = path.join(root, "node_modules/@T0办公/export-core");
     writePackage(engine, "katex", { version: "0.16.47" });
     assert.match(validateExportRuntime(root, "darwin-arm64").reason, /KaTeX.*security update/);
     fs.rmSync(path.join(engine, "node_modules"), { recursive: true });

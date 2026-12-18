@@ -9,8 +9,8 @@ from services import community_presentations as community
 
 @pytest.fixture
 def transport(monkeypatch):
-    monkeypatch.setenv("PRESENTON_COMMUNITY_ENABLED", "true")
-    monkeypatch.delenv("PRESENTON_COMMUNITY_API_URL", raising=False)
+    monkeypatch.setenv("T0_OFFICE_COMMUNITY_ENABLED", "true")
+    monkeypatch.delenv("T0_OFFICE_COMMUNITY_API_URL", raising=False)
     calls, sessions = [], []
 
     class Response:
@@ -66,7 +66,7 @@ def test_shared_transport_rejects_non_catalog_paths_before_network(transport, pa
     "https://community.example/proxy/presentations",
 ])
 def test_configured_catalog_and_positive_id_preserve_query_parameters(monkeypatch, transport, root):
-    monkeypatch.setenv("PRESENTON_COMMUNITY_API_URL", root)
+    monkeypatch.setenv("T0_OFFICE_COMMUNITY_API_URL", root)
     calls, sessions, response = transport
     filters = {"page": 2, "created_at_gt": "2026-01-01?next=http://127.0.0.1/#x"}
     assert asyncio.run(community._cloud_get("", filters)) == response.payload
@@ -105,7 +105,7 @@ def test_existing_upstream_error_mapping_is_preserved(transport, status, expecte
 
 def test_disabled_community_opens_no_transport(monkeypatch, transport):
     calls, sessions, _ = transport
-    monkeypatch.setenv("PRESENTON_COMMUNITY_ENABLED", "false")
+    monkeypatch.setenv("T0_OFFICE_COMMUNITY_ENABLED", "false")
     with pytest.raises(HTTPException) as error:
         asyncio.run(community._cloud_get("/7"))
     assert error.value.status_code == 404

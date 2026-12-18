@@ -1,11 +1,11 @@
 import { randomBytes } from "crypto";
 import type { Session } from "electron";
 
-export const DESKTOP_COOKIE_NAME = "presenton_desktop_session";
-export const DESKTOP_TOKEN_HEADER = "x-presenton-desktop-token";
+export const DESKTOP_COOKIE_NAME = "T0_OFFICE_desktop_session";
+export const DESKTOP_TOKEN_HEADER = "x-t0-office-desktop-token";
 
 export function desktopCookieHeader(): string | undefined {
-  const token = process.env.PRESENTON_DESKTOP_TOKEN;
+  const token = process.env.T0_OFFICE_DESKTOP_TOKEN;
   return token ? `${DESKTOP_COOKIE_NAME}=${token}` : undefined;
 }
 
@@ -15,8 +15,8 @@ export async function initializeDesktopSession(
 ): Promise<void> {
   const token = randomBytes(32).toString("hex");
   // Never persist this credential in userConfig or expose it through preload.
-  process.env.PRESENTON_DESKTOP_TOKEN = token;
-  process.env.PRESENTON_DESKTOP_ORIGINS = origins.join(",");
+  process.env.T0_OFFICE_DESKTOP_TOKEN = token;
+  process.env.T0_OFFICE_DESKTOP_ORIGINS = origins.join(",");
   await session.cookies.set({
     url: origins[0],
     name: DESKTOP_COOKIE_NAME,

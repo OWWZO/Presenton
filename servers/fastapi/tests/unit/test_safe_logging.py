@@ -5,7 +5,7 @@ import pytest
 
 from utils.safe_logging import safe_log, safe_log_exception
 
-LOGGER = logging.getLogger("presenton.safe-logging.test")
+LOGGER = logging.getLogger("t0.safe-logging.test")
 
 
 @pytest.mark.parametrize(("message", "args", "expected"), [

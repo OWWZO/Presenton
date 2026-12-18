@@ -10,7 +10,7 @@ let navigation;
 let temporaryDirectory;
 
 test.before(async () => {
-  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "presenton-wheel-"));
+  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "t0-wheel-"));
   const outfile = path.join(temporaryDirectory, "navigation.mjs");
   await build({
     entryPoints: [

@@ -1,4 +1,4 @@
-# 产品愿景
+# 项目愿景
 
 T0办公 exists to make local AI visual asset generation simple, powerful, and private.
 

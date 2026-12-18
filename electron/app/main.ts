@@ -196,7 +196,7 @@ const chromiumCacheRecovery = prepareChromiumCacheRecovery(
   electronAppPaths.cacheDir,
   electronAppPaths.userDataDir,
 );
-safeLog("[Presenton] Electron paths initialized:", electronAppPaths);
+safeLog("[T0办公] Electron paths initialized:", electronAppPaths);
 
 initMainSentry();
 updateSentryRuntimeContext(chromiumCacheRecovery);
@@ -206,7 +206,7 @@ app.on("child-process-gone", (_event, details) => {
 });
 
 addMainBreadcrumb("memory", "electron.main.startup", memorySnapshotMb());
-safeLog("[Presenton] Startup memory:", {
+safeLog("[T0办公] Startup memory:", {
   memory: memorySnapshotMb(),
 });
 
@@ -221,7 +221,7 @@ function isAllowedMainWindowUrl(url: string, appOrigin: string): boolean {
 
 function openUrlOutsideApp(mainWindow: BrowserWindow, url: string): void {
   if (!isSupportedExternalUrl(url)) {
-    safeWarn("[Presenton] Blocked unsupported external URL.");
+    safeWarn("[T0办公] Blocked unsupported external URL.");
     return;
   }
 
@@ -231,16 +231,16 @@ function openUrlOutsideApp(mainWindow: BrowserWindow, url: string): void {
         return;
       }
 
-      safeWarn(`[Presenton] Failed to open external URL: ${result.message || "Unknown error"}`);
+      safeWarn(`[T0办公] Failed to open external URL: ${result.message || "Unknown error"}`);
       await showOpenTargetErrorDialog({
         parent: mainWindow,
         title: "Could Not Open Link",
-        message: "Presenton could not open this link in your browser.",
+        message: "T0办公 could not open this link in your browser.",
         detail: `${result.message || "No application is registered to open this link."}\n\n${url}`,
       });
     })
     .catch((error) => {
-      safeWarn("[Presenton] Failed to handle external URL open:", error);
+      safeWarn("[T0办公] Failed to handle external URL open:", error);
     });
 }
 
@@ -250,7 +250,7 @@ const createWindow = (appOrigin: string) => {
     height: 720,
     show: false, // Reveal once the app URL is ready to avoid a blank flash.
     backgroundColor: "#f3f5ff",
-    icon: path.join(resourceBaseDir, "resources/ui/assets/images/presenton_short_filled.png"),
+    icon: path.join(resourceBaseDir, "resources/ui/assets/images/T0_OFFICE_short_filled.png"),
     webPreferences: {
         // Ensure a known preload path and explicit isolation settings so
         // the `contextBridge` API is exposed reliably to renderer pages.
@@ -261,10 +261,10 @@ const createWindow = (appOrigin: string) => {
           const p = path.join(__dirname, 'preloads/index.js');
           try {
             if (!fs.existsSync(p)) {
-              safeWarn(`[Presenton] Preload not found at ${p}`);
+              safeWarn(`[T0办公] Preload not found at ${p}`);
             }
           } catch (e) {
-            safeWarn('[Presenton] Failed to stat preload path', e);
+            safeWarn('[T0办公] Failed to stat preload path', e);
           }
           return p;
         })(),
@@ -346,20 +346,20 @@ async function startServers(fastApiPort: number, nextjsPort: number) {
       fs.promises.mkdir(puppeteerTempDir, { recursive: true }),
     ]);
     if (exportChromiumPath) {
-      safeLog("[Presenton] Export Chromium runtime resolved:", exportChromiumPath);
+      safeLog("[T0办公] Export Chromium runtime resolved:", exportChromiumPath);
     } else {
       safeWarn(
-        "[Presenton] Export Chromium runtime was not found; Template Studio slide previews will fail until Chromium is installed."
+        "[T0办公] Export Chromium runtime was not found; Template Studio slide previews will fail until Chromium is installed."
       );
     }
     if (imageMagickRuntime) {
-      safeLog("[Presenton] ImageMagick runtime resolved:", {
+      safeLog("[T0办公] ImageMagick runtime resolved:", {
         source: imageMagickRuntime.source,
         binaryPath: imageMagickRuntime.binaryPath,
         homeDir: imageMagickRuntime.homeDir,
       });
     } else {
-      safeWarn("[Presenton] ImageMagick runtime was not found; LiteParse image conversion will fail until it is bundled or installed.");
+      safeWarn("[T0办公] ImageMagick runtime was not found; LiteParse image conversion will fail until it is bundled or installed.");
     }
     const fastApi = await startFastApiServer(
       fastapiDir,
@@ -373,7 +373,7 @@ async function startServers(fastApiPort: number, nextjsPort: number) {
         USER_CONFIG_PATH: userConfigPath,
         MIGRATE_DATABASE_ON_STARTUP: "True",
         DISABLE_AUTH: disableAuthForElectron,
-        PRESENTON_ELECTRON: "true",
+        T0_OFFICE_ELECTRON: "true",
         ...buildImageMagickEnv(imageMagickRuntime),
         LITEPARSE_RUNNER_PATH: getLiteParseRunnerPath(),
         // Use Electron's embedded runtime for LiteParse so parsing does not
@@ -405,7 +405,7 @@ async function startServers(fastApiPort: number, nextjsPort: number) {
         APP_DATA_DIRECTORY: appDataDir,
         DISABLE_AUTH: disableAuthForElectron,
         EXPORT_PACKAGE_ROOT: exportPackageRoot,
-        PRESENTON_APP_ROOT: resourceBaseDir,
+        T0_OFFICE_APP_ROOT: resourceBaseDir,
         PUPPETEER_CACHE_DIR: puppeteerCacheDir,
         PUPPETEER_TMP_DIR: puppeteerTempDir,
         ...(exportChromiumPath && {
@@ -457,7 +457,7 @@ app.whenReady().then(async () => {
   const disableAuthForElectron = resolveElectronDisableAuth();
   process.env.DISABLE_AUTH = disableAuthForElectron;
   process.env.ELECTRON_DISABLE_AUTH = disableAuthForElectron;
-  process.env.PRESENTON_ELECTRON = "true";
+  process.env.T0_OFFICE_ELECTRON = "true";
 
   // Ensure all required directories exist before starting
   ensureDirectoriesExist();
@@ -487,7 +487,7 @@ app.whenReady().then(async () => {
   try {
     syncUserConfigFromEnv();
   } catch (error) {
-    safeWarn("[Presenton] Failed to persist startup user config", error);
+    safeWarn("[T0办公] Failed to persist startup user config", error);
   }
 
   try {
@@ -495,7 +495,7 @@ app.whenReady().then(async () => {
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     dialog.showErrorBox(
-      "Presenton Could Not Start",
+      "T0办公 Could Not Start",
       `The local application servers failed to start.\n\n${detail}`,
     );
     await forceQuitApp(1);
@@ -518,14 +518,14 @@ app.whenReady().then(async () => {
     if (mainWindow.isDestroyed()) {
       return;
     }
-    safeWarn("[Presenton] Failed to load application URL", error);
+    safeWarn("[T0办公] Failed to load application URL", error);
     return;
   }
 
   // Begin polling the version server for available updates
   const updateWindow = getLiveMainWindow();
   if (updateWindow && !updateWindow.webContents.isDestroyed()) {
-    safeStderrWrite("[Presenton] Starting update checker...\n");
+    safeStderrWrite("[T0办公] Starting update checker...\n");
     startUpdateChecker(updateWindow);
   }
 });

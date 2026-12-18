@@ -86,7 +86,7 @@ function EmptyList({
         {filtered
           ? "Try another search or clear the filters to see all results."
           : noun === "users"
-            ? "Add a user to give them their own private Presenton workspace."
+            ? "Add a user to give them their own private T0 Office workspace."
             : "Generate a key to connect a REST API or MCP client to a user’s workspace."}
       </p>
       {filtered && <button type="button" onClick={onClearFilters}>Clear filters</button>}
@@ -235,7 +235,7 @@ export function APIKeysList({
                       <span className={styles.name} title={apiKey.label}>{apiKey.label}</span>
                       <span className={expired ? styles.expired : styles.active}>{expired ? "Expired" : "Active"}</span>
                     </div>
-                    <code className={styles.token}>{visible && token ? token : `sk-presenton-••••••••${apiKey.id.slice(-4)}`}</code>
+                    <code className={styles.token}>{visible && token ? token : `sk-t0-••••••••${apiKey.id.slice(-4)}`}</code>
                     <span className={styles.mobileMeta}>{owner} · Expires {expires} · {apiKey.last_used_at ? `Last used ${lastUsed}` : lastUsed}</span>
                   </div>
                 </td>

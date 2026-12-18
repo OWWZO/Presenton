@@ -42,11 +42,11 @@ class _FakeAsyncSession:
 
 
 def _request(*, mcp: bool = False) -> Request:
-    headers = [(b"host", b"presenton.example.com")]
+    headers = [(b"host", b"t0.example.com")]
     if mcp:
         headers.extend(
             [
-                (b"x-presenton-mcp-request", b"1"),
+                (b"x-t0-mcp-request", b"1"),
                 (b"x-forwarded-proto", b"https"),
             ]
         )
@@ -131,7 +131,7 @@ def test_check_async_task_status_returns_404_for_missing_task():
 
 
 def test_check_async_task_status_qualifies_mcp_result_links(monkeypatch):
-    monkeypatch.delenv("PRESENTON_PUBLIC_URL", raising=False)
+    monkeypatch.delenv("T0_OFFICE_PUBLIC_URL", raising=False)
     task = AsyncTaskModel(
         type="presentation.generate",
         status="completed",
@@ -150,14 +150,14 @@ def test_check_async_task_status_qualifies_mcp_result_links(monkeypatch):
     )
 
     assert response["data"] == {
-        "path": "https://presenton.example.com/app_data/exports/deck.pptx",
-        "edit_path": "https://presenton.example.com/presentation?id=deck-id",
+        "path": "https://t0.example.com/app_data/exports/deck.pptx",
+        "edit_path": "https://t0.example.com/presentation?id=deck-id",
     }
     assert task.data["path"] == "/app_data/exports/deck.pptx"
 
 
 def test_check_async_task_status_uses_configured_public_url(monkeypatch):
-    monkeypatch.setenv("PRESENTON_PUBLIC_URL", "https://slides.example.com/root/")
+    monkeypatch.setenv("T0_OFFICE_PUBLIC_URL", "https://slides.example.com/root/")
     task = AsyncTaskModel(
         type="presentation.generate",
         status="completed",

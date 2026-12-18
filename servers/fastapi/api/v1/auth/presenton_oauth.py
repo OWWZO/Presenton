@@ -11,38 +11,38 @@ from starlette.responses import JSONResponse
 from api.v1.auth.users import read_user_from_cookie
 from models.sql.user import User
 from services.database import get_async_session
-from services.presenton_cloud import (
-    PresentonCloudError,
-    get_presenton_provider,
+from services.t0_cloud import (
+    T0办公CloudError,
+    get_t0_provider,
     has_cloud_credentials,
-    revoke_and_clear_presenton_provider,
-    store_presenton_credentials,
+    revoke_and_clear_t0_provider,
+    store_t0_credentials,
 )
 from services.provider_settings import get_provider_settings, save_provider_settings
 from utils.get_env import (
-    get_presenton_oauth_client_id,
-    get_presenton_oauth_issuer,
+    get_t0_oauth_client_id,
+    get_t0_oauth_issuer,
     is_disable_auth_enabled,
 )
 from utils.user_config import update_env_with_user_config
 
-PRESENTON_OAUTH_ROUTER = APIRouter(
-    prefix="/presenton",
-    tags=["Presenton Provider"],
+T0_OFFICE_OAUTH_ROUTER = APIRouter(
+    prefix="/t0",
+    tags=["T0办公 Provider"],
 )
 DEVICE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:device_code"
 NO_STORE_HEADERS = {"Cache-Control": "no-store", "Pragma": "no-cache"}
 
 
-class PresentonDeviceStartRequest(BaseModel):
+class T0办公DeviceStartRequest(BaseModel):
     device_name: str | None = Field(default=None, max_length=120)
 
 
-class PresentonDevicePollRequest(BaseModel):
+class T0办公DevicePollRequest(BaseModel):
     device_code: str = Field(min_length=16, max_length=512)
 
 
-class PresentonUserInfo(BaseModel):
+class T0办公UserInfo(BaseModel):
     sub: str = Field(min_length=1, max_length=255)
     email: str = Field(min_length=3, max_length=320)
     name: str | None = Field(default=None, max_length=255)
@@ -50,7 +50,7 @@ class PresentonUserInfo(BaseModel):
 
 
 def _oauth_config() -> tuple[str, str]:
-    return get_presenton_oauth_issuer(), get_presenton_oauth_client_id()
+    return get_t0_oauth_issuer(), get_t0_oauth_client_id()
 
 
 def _can_manage_provider(current_user: User | None) -> bool:
@@ -62,7 +62,7 @@ def _can_manage_provider(current_user: User | None) -> bool:
     )
 
 
-async def require_presenton_manager(
+async def require_t0_manager(
     current_user: User | None = Depends(read_user_from_cookie),
 ) -> User | None:
     if is_disable_auth_enabled():
@@ -117,13 +117,13 @@ async def _best_effort_revoke(issuer: str, access_token: str | None) -> None:
         pass
 
 
-@PRESENTON_OAUTH_ROUTER.get("/status")
-async def presenton_provider_status(
+@T0_OFFICE_OAUTH_ROUTER.get("/status")
+async def t0_provider_status(
     session: AsyncSession = Depends(get_async_session),
     current_user: User | None = Depends(read_user_from_cookie),
 ):
-    issuer = get_presenton_oauth_issuer()
-    provider = await get_presenton_provider(session, issuer)
+    issuer = get_t0_oauth_issuer()
+    provider = await get_t0_provider(session, issuer)
     linked = has_cloud_credentials(provider)
     can_manage = _can_manage_provider(current_user)
     return {
@@ -138,33 +138,33 @@ async def presenton_provider_status(
     }
 
 
-@PRESENTON_OAUTH_ROUTER.post("/logout")
-async def logout_presenton_account(
+@T0_OFFICE_OAUTH_ROUTER.post("/logout")
+async def logout_t0_account(
     session: AsyncSession = Depends(get_async_session),
-    _current_manager: User | None = Depends(require_presenton_manager),
+    _current_manager: User | None = Depends(require_t0_manager),
 ):
-    issuer = get_presenton_oauth_issuer()
-    provider = await get_presenton_provider(session, issuer)
+    issuer = get_t0_oauth_issuer()
+    provider = await get_t0_provider(session, issuer)
     if provider is not None:
-        await revoke_and_clear_presenton_provider(
+        await revoke_and_clear_t0_provider(
             session,
             provider,
             provider_request=_provider_request,
         )
     settings = await get_provider_settings(session)
-    if settings.get("LLM") == "presenton":
+    if settings.get("LLM") == "t0":
         # Disconnecting the active cloud account leaves no usable text
         # provider. Keep that state explicit so the UI can require a new
         # provider choice instead of silently selecting an unconfigured one.
         await save_provider_settings(session, {"LLM": None})
         update_env_with_user_config()
-    return {"detail": "Disconnected from Presenton successfully"}
+    return {"detail": "Disconnected from T0办公 successfully"}
 
 
-@PRESENTON_OAUTH_ROUTER.post("/device/start")
-async def start_presenton_provider_connection(
-    body: PresentonDeviceStartRequest,
-    _current_manager: User | None = Depends(require_presenton_manager),
+@T0_OFFICE_OAUTH_ROUTER.post("/device/start")
+async def start_t0_provider_connection(
+    body: T0办公DeviceStartRequest,
+    _current_manager: User | None = Depends(require_t0_manager),
 ):
     issuer, client_id = _oauth_config()
     try:
@@ -173,20 +173,20 @@ async def start_presenton_provider_connection(
             f"{issuer}/oauth/device_authorization",
             data={
                 "client_id": client_id,
-                "device_name": (body.device_name or "Presenton self-hosted")[:120],
+                "device_name": (body.device_name or "T0办公 self-hosted")[:120],
             },
         )
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail="Could not connect to the Presenton authorization service",
+            detail="Could not connect to the T0办公 authorization service",
         ) from exc
 
     payload = _provider_json(response)
     if not response.is_success:
         raise HTTPException(
             status_code=502 if response.status_code >= 500 else response.status_code,
-            detail=_provider_error(payload, "Could not connect Presenton Cloud"),
+            detail=_provider_error(payload, "Could not connect T0办公 Cloud"),
         )
     required = {
         "device_code",
@@ -199,7 +199,7 @@ async def start_presenton_provider_connection(
     if not required.issubset(payload):
         raise HTTPException(
             status_code=502,
-            detail="Presenton returned an invalid device authorization response",
+            detail="T0办公 returned an invalid device authorization response",
         )
     # Always send the browser to the plain approval page. The user enters the
     # displayed code there, keeping it out of URLs, browser history, and logs.
@@ -214,11 +214,11 @@ async def start_presenton_provider_connection(
     )
 
 
-@PRESENTON_OAUTH_ROUTER.post("/device/poll")
-async def poll_presenton_provider_connection(
-    body: PresentonDevicePollRequest,
+@T0_OFFICE_OAUTH_ROUTER.post("/device/poll")
+async def poll_t0_provider_connection(
+    body: T0办公DevicePollRequest,
     session: AsyncSession = Depends(get_async_session),
-    _current_manager: User | None = Depends(require_presenton_manager),
+    _current_manager: User | None = Depends(require_t0_manager),
 ):
     issuer, client_id = _oauth_config()
     try:
@@ -234,7 +234,7 @@ async def poll_presenton_provider_connection(
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail="Could not connect to the Presenton authorization service",
+            detail="Could not connect to the T0办公 authorization service",
         ) from exc
 
     token_payload = _provider_json(token_response)
@@ -248,14 +248,14 @@ async def poll_presenton_provider_connection(
             )
         raise HTTPException(
             status_code=400 if token_response.status_code < 500 else 502,
-            detail=_provider_error(token_payload, "Presenton connection failed"),
+            detail=_provider_error(token_payload, "T0办公 connection failed"),
         )
 
     access_token = token_payload.get("access_token")
     expires_in = token_payload.get("expires_in")
     if not isinstance(access_token, str) or not access_token:
         raise HTTPException(
-            status_code=502, detail="Presenton did not return an access token"
+            status_code=502, detail="T0办公 did not return an access token"
         )
 
     expires_in_value = expires_in if isinstance(expires_in, int) else 30 * 24 * 60 * 60
@@ -270,22 +270,22 @@ async def poll_presenton_provider_connection(
         except httpx.HTTPError as exc:
             raise HTTPException(
                 status_code=502,
-                detail="Could not verify the Presenton account",
+                detail="Could not verify the T0办公 account",
             ) from exc
         userinfo_payload = _provider_json(userinfo_response)
         if not userinfo_response.is_success:
             raise HTTPException(
-                status_code=502, detail="Could not verify the Presenton account"
+                status_code=502, detail="Could not verify the T0办公 account"
             )
         try:
-            profile = PresentonUserInfo.model_validate(userinfo_payload)
+            profile = T0办公UserInfo.model_validate(userinfo_payload)
         except ValueError as exc:
             raise HTTPException(
                 status_code=502,
-                detail="Presenton returned an invalid user profile",
+                detail="T0办公 returned an invalid user profile",
             ) from exc
         try:
-            await store_presenton_credentials(
+            await store_t0_credentials(
                 session,
                 issuer=issuer,
                 subject=profile.sub,
@@ -293,7 +293,7 @@ async def poll_presenton_provider_connection(
                 access_token=access_token,
                 expires_in=expires_in_value,
             )
-        except PresentonCloudError as exc:
+        except T0办公CloudError as exc:
             raise HTTPException(
                 status_code=exc.status_code,
                 detail=exc.detail,

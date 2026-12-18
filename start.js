@@ -18,7 +18,7 @@ import {
   unlinkSync,
   writeFileSync,
 } from "fs";
-import { printPresentonStartupBanner } from "./scripts/presenton-terminal-banner.mjs";
+import { printT0办公StartupBanner } from "./scripts/T0办公-terminal-banner.mjs";
 import userConfigEnv from "./scripts/user-config-env.cjs";
 import exportPermissions from "./scripts/export-permissions.cjs";
 import { runNodeScript as runNodeHelper } from "./scripts/run-node-script.mjs";
@@ -680,7 +680,7 @@ const startServers = async (nginxReadyPromise) => {
 
   try {
     await Promise.all([fastApiReadyPromise, nextjsReadyPromise, nginxReadyPromise]);
-    printPresentonStartupBanner({
+    printT0办公StartupBanner({
       mode: isDev ? "development" : "production",
       nextPort: nextjsPort,
       fastapiPort,

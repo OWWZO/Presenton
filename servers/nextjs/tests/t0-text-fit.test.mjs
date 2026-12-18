@@ -13,14 +13,14 @@ let temporaryDirectory;
 
 test.before(async () => {
   temporaryDirectory = await mkdtemp(
-    path.join(tmpdir(), "presenton-text-fit-"),
+    path.join(tmpdir(), "t0-text-fit-"),
   );
   const outputFile = path.join(temporaryDirectory, "text-fit.mjs");
   const layoutOutputFile = path.join(temporaryDirectory, "text-layout.mjs");
 
   await Promise.all([
     build({
-      entryPoints: [path.resolve("lib/presenton-text-fit.ts")],
+      entryPoints: [path.resolve("lib/t0-text-fit.ts")],
       outfile: outputFile,
       bundle: true,
       platform: "node",

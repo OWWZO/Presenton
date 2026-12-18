@@ -12,7 +12,7 @@ def test_jws_rejects_oversized_segments_without_copying_them(segment):
     from joserfc.errors import ExceededSizeError
     from joserfc.jwk import OctKey
 
-    key = OctKey.import_key(b"presenton-security-control-key-32-bytes")
+    key = OctKey.import_key(b"t0-security-control-key-32-bytes")
     signed = jws.serialize_compact({"alg": "HS256"}, b"control", key)
     assert jws.deserialize_compact(signed, key).payload == b"control"
     segments = [b"e30", b"Y29udHJvbA", b"AAAA"]

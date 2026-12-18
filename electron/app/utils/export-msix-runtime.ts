@@ -43,9 +43,9 @@ async function sourceFingerprint(exportRoot: string): Promise<string> {
   const hash = createHash("sha256");
   const trackedFiles = [
     "runner.mjs",
-    "presenton-export-version.json",
-    path.join("node_modules", "@presenton", "export-core", "package.json"),
-    path.join("node_modules", "@presenton", "export-core", "dist", "index.js"),
+    "T0办公-export-version.json",
+    path.join("node_modules", "@T0办公", "export-core", "package.json"),
+    path.join("node_modules", "@T0办公", "export-core", "dist", "index.js"),
   ];
   for (const relativePath of trackedFiles) {
     const filePath = path.join(exportRoot, relativePath);

@@ -26,9 +26,9 @@ def _http_origin(value: str) -> tuple[str, str, int] | None:
 
 def _require_provider_request_intent(request: Request) -> None:
     trusted = {_http_origin(str(request.url))}
-    for name in ("PRESENTON_PUBLIC_URL", "NEXT_PUBLIC_URL", "NEXT_PUBLIC_FAST_API"):
+    for name in ("T0_OFFICE_PUBLIC_URL", "NEXT_PUBLIC_URL", "NEXT_PUBLIC_FAST_API"):
         trusted.add(_http_origin(os.getenv(name, "")))
-    for origin in os.getenv("PRESENTON_DESKTOP_ORIGINS", "").split(","):
+    for origin in os.getenv("T0_OFFICE_DESKTOP_ORIGINS", "").split(","):
         trusted.add(_http_origin(origin.strip()))
     trusted.discard(None)
     reported = [request.headers[name] for name in ("origin", "referer") if name in request.headers]

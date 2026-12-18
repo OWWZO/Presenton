@@ -7,27 +7,27 @@ from urllib.parse import urlsplit
 from fastapi import Request
 from starlette.responses import JSONResponse
 
-DESKTOP_COOKIE_NAME = "presenton_desktop_session"
-DESKTOP_TOKEN_HEADER = "x-presenton-desktop-token"
+DESKTOP_COOKIE_NAME = "t0_desktop_session"
+DESKTOP_TOKEN_HEADER = "x-t0-desktop-token"
 
 
 def desktop_token() -> str:
-    return os.getenv("PRESENTON_DESKTOP_TOKEN", "")
+    return os.getenv("T0_OFFICE_DESKTOP_TOKEN", "")
 
 
 def desktop_cookie_header() -> str | None:
     token = desktop_token()
-    if os.getenv("PRESENTON_ELECTRON") == "true" and token:
+    if os.getenv("T0_OFFICE_ELECTRON") == "true" and token:
         return f"{DESKTOP_COOKIE_NAME}={token}"
     return None
 
 
 def desktop_request_denied(request: Request) -> JSONResponse | None:
-    if os.getenv("PRESENTON_ELECTRON") != "true":
+    if os.getenv("T0_OFFICE_ELECTRON") != "true":
         return None
 
     token = desktop_token()
-    origins = set(filter(None, os.getenv("PRESENTON_DESKTOP_ORIGINS", "").split(",")))
+    origins = set(filter(None, os.getenv("T0_OFFICE_DESKTOP_ORIGINS", "").split(",")))
     hosts = {urlsplit(origin).netloc for origin in origins}
     if len(token) < 32 or not hosts:
         return JSONResponse({"detail": "Desktop session unavailable"}, status_code=503)

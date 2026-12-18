@@ -30,9 +30,9 @@ import { cssFontFamilyStack } from "@/components/slide-editor/text/css-text";
 import { normalizeMathLatex } from "@/lib/math";
 
 export const COMMIT_TEMPLATE_V2_INLINE_TEXT_EVENT =
-  "presenton:commit-template-v2-inline-text";
+  "t0:commit-template-v2-inline-text";
 const NON_BREAKING_SPACE = "\u00A0";
-const LATEX_RUN_FOCUS_EVENT = "presenton:latex-run-focus";
+const LATEX_RUN_FOCUS_EVENT = "t0:latex-run-focus";
 
 type RunStyleAttrs = {
   family?: string | null;

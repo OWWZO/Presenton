@@ -18,9 +18,9 @@ const update = {
   version,
   message: process.env.UPDATE_MESSAGE || existing.message || "",
   downloads: {
-    linux: `https://github.com/presenton/presenton/releases/download/electron-v${version}/Presenton-${version}.deb`,
-    mac: `https://github.com/presenton/presenton/releases/download/electron-v${version}/Presenton-${version}.dmg`,
-    windows: `https://github.com/presenton/presenton/releases/download/electron-v${version}/Presenton-${version}.exe`,
+    linux: `https://github.com/T0办公/T0办公/releases/download/electron-v${version}/T0办公-${version}.deb`,
+    mac: `https://github.com/T0办公/T0办公/releases/download/electron-v${version}/T0办公-${version}.dmg`,
+    windows: `https://github.com/T0办公/T0办公/releases/download/electron-v${version}/T0办公-${version}.exe`,
   },
 };
 

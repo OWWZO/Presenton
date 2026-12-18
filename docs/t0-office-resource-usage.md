@@ -62,7 +62,7 @@ The base target was the local T0办公 service at `http://127.0.0.1:5001`. Authe
 
 | Order | Method and endpoint | Purpose | Execution model |
 |---:|---|---|---|
-| Setup | `POST /api/v1/auth/login` | Authenticate each test account and obtain its `T0办公_session` cookie | 4 logins, sequentially before the timed concurrent workflow |
+| Setup | `POST /api/v1/auth/login` | Authenticate each test account and obtain its `T0_OFFICE_session` cookie | 4 logins, sequentially before the timed concurrent workflow |
 | 1 | `POST /api/v1/ppt/presentation/create` | Create a standard presentation and return its presentation ID | Once per VU per wave |
 | 2 | `GET /api/v1/ppt/chat/conversations?presentation_id={id}&presentation_type=standard` | Retrieve the conversation associated with the new presentation | Once per VU per wave |
 | 3 | `GET /api/v1/ppt/outlines/stream/{presentation_id}` | Generate and stream the presentation outline using server-sent events | Once per VU per wave |

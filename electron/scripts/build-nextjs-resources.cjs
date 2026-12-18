@@ -27,8 +27,8 @@ const build = spawnSync(npmCmd, ["run", "build"], {
   cwd: nextjsDir,
   env: {
     ...process.env,
-    PRESENTON_ELECTRON_BUILD: "true",
-    NEXT_PUBLIC_PRESENTON_ELECTRON_PLATFORM: process.platform,
+    T0_OFFICE_ELECTRON_BUILD: "true",
+    NEXT_PUBLIC_T0_OFFICE_ELECTRON_PLATFORM: process.platform,
   },
   stdio: "inherit",
   // Windows: cmd is required to run npm.cmd; without shell, spawnSync can throw EINVAL.

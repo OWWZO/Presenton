@@ -42,7 +42,7 @@ const DashboardSidebar = ({
 
                 <Link href={`/dashboard`} className="flex items-center  pb-6 border-b border-border   gap-2    ">
                     <div className="bg-primary rounded-full cursor-pointer p-1 flex justify-center items-center mx-auto">
-                        <img src="/logo-with-bg.png" alt="Presenton logo" className="h-[40px] object-contain w-full" />
+                        <img src="/logo-with-bg.png" alt="T0 Office logo" className="h-[40px] object-contain w-full" />
                     </div>
                 </Link>
                 <nav className="pt-6 font-manrope" aria-label="Dashboard sections">

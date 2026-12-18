@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 from starlette.requests import Request
 
-from services import presenton_cloud_proxy
+from services import t0_cloud_proxy
 from utils.datetime_utils import get_current_utc_datetime
 
 
@@ -70,69 +70,69 @@ def test_proxy_path_selection_covers_standard_and_smart_generation_flows():
         "/app_data/exports/users/00000000-0000-0000-0000-000000000001/generated.pptx",
     )
     for path in proxied_paths:
-        assert presenton_cloud_proxy.should_proxy_presenton_cloud(path)
+        assert t0_cloud_proxy.should_proxy_t0_cloud(path)
 
-    assert not presenton_cloud_proxy.should_proxy_presenton_cloud(
+    assert not t0_cloud_proxy.should_proxy_t0_cloud(
         "/api/v1/ppt/codex/auth/status"
     )
-    assert not presenton_cloud_proxy.should_proxy_presenton_cloud(
-        "/api/v1/auth/presenton/status"
+    assert not t0_cloud_proxy.should_proxy_t0_cloud(
+        "/api/v1/auth/t0/status"
     )
-    assert not presenton_cloud_proxy.should_proxy_presenton_cloud(
+    assert not t0_cloud_proxy.should_proxy_t0_cloud(
         "/api/v1/ppt/presentation/all"
     )
-    assert not presenton_cloud_proxy.should_proxy_presenton_cloud(
+    assert not t0_cloud_proxy.should_proxy_t0_cloud(
         "/api/v1/ppt/presentation/presentation-id"
     )
-    assert not presenton_cloud_proxy.should_proxy_presenton_cloud(
+    assert not t0_cloud_proxy.should_proxy_t0_cloud(
         "/api/v1/ppt/presentation/create/blank"
     )
-    assert presenton_cloud_proxy.should_proxy_presenton_cloud(
+    assert t0_cloud_proxy.should_proxy_t0_cloud(
         "/api/v1/ppt/outlines/presentation-id"
     )
-    assert not presenton_cloud_proxy.should_proxy_presenton_cloud(
+    assert not t0_cloud_proxy.should_proxy_t0_cloud(
         "/api/v1/ppt/images/generate"
     )
-    assert not presenton_cloud_proxy.should_proxy_presenton_cloud(
+    assert not t0_cloud_proxy.should_proxy_t0_cloud(
         "/app_data/templates/default/template.pptx"
     )
-    assert not presenton_cloud_proxy.should_proxy_presenton_cloud(
+    assert not t0_cloud_proxy.should_proxy_t0_cloud(
         "/static/icons/regular/chart.png"
     )
 
 
 def test_cloud_template_generation_supports_mutations_and_task_tracking():
-    assert presenton_cloud_proxy._request_method_is_supported(
+    assert t0_cloud_proxy._request_method_is_supported(
         "/api/v1/ppt/template/fonts-upload-and-slides-preview", "POST"
     )
-    assert presenton_cloud_proxy._request_method_is_supported(
+    assert t0_cloud_proxy._request_method_is_supported(
         "/api/v1/ppt/template/async", "POST"
     )
-    assert presenton_cloud_proxy._request_method_is_supported(
+    assert t0_cloud_proxy._request_method_is_supported(
         "/api/v1/ppt/template/template-id/layouts", "PATCH"
     )
-    assert presenton_cloud_proxy._request_method_is_supported(
+    assert t0_cloud_proxy._request_method_is_supported(
         "/api/v1/ppt/template/template-id", "DELETE"
     )
-    assert not presenton_cloud_proxy._request_method_is_supported(
+    assert not t0_cloud_proxy._request_method_is_supported(
         "/api/v1/ppt/community/presentations", "POST"
     )
 
 
 def test_disabled_community_never_reaches_cloud_proxy(monkeypatch):
-    monkeypatch.setenv("PRESENTON_COMMUNITY_ENABLED", "false")
+    monkeypatch.setenv("T0_OFFICE_COMMUNITY_ENABLED", "false")
 
     async def unexpected_settings(*_args, **_kwargs):
         raise AssertionError("Provider settings must not be read")
 
     monkeypatch.setattr(
-        presenton_cloud_proxy,
+        t0_cloud_proxy,
         "get_provider_settings",
         unexpected_settings,
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request("/api/v1/ppt/community/presentations", method="GET"),
             SimpleNamespace(),
             SimpleNamespace(id=uuid.uuid4()),
@@ -150,7 +150,7 @@ def test_disabled_community_never_reaches_cloud_proxy(monkeypatch):
 
 
 def test_disabled_community_reference_never_reaches_cloud_generation(monkeypatch):
-    monkeypatch.setenv("PRESENTON_COMMUNITY_ENABLED", "false")
+    monkeypatch.setenv("T0_OFFICE_COMMUNITY_ENABLED", "false")
     provider = SimpleNamespace(
         subject=str(uuid.uuid4()),
         access_token_encrypted="encrypted-access",
@@ -158,7 +158,7 @@ def test_disabled_community_reference_never_reaches_cloud_generation(monkeypatch
     )
 
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def get_provider(_session, _issuer):
         return provider
@@ -166,16 +166,16 @@ def test_disabled_community_reference_never_reaches_cloud_generation(monkeypatch
     async def unexpected_open(*_args, **_kwargs):
         raise AssertionError("Cloud request must not be opened")
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
     monkeypatch.setattr(
-        presenton_cloud_proxy,
-        "open_presenton_cloud_response",
+        t0_cloud_proxy,
+        "open_t0_cloud_response",
         unexpected_open,
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request(
                 "/api/v1/ppt/presentation/create",
                 body=json.dumps(
@@ -225,7 +225,7 @@ def test_community_proxy_normalizes_upstream_error_detail(monkeypatch):
             closed["client"] = True
 
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def get_provider(_session, _issuer):
         return provider
@@ -233,16 +233,16 @@ def test_community_proxy_normalizes_upstream_error_detail(monkeypatch):
     async def open_response(*_args, **_kwargs):
         return FakeClient(), FakeUpstream()
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
     monkeypatch.setattr(
-        presenton_cloud_proxy,
-        "open_presenton_cloud_response",
+        t0_cloud_proxy,
+        "open_t0_cloud_response",
         open_response,
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request("/api/v1/ppt/community/presentations", method="GET"),
             SimpleNamespace(),
             SimpleNamespace(id=uuid.uuid4()),
@@ -283,7 +283,7 @@ def test_cloud_template_task_list_is_forwarded_to_v3(monkeypatch):
             pass
 
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def get_provider(_session, _issuer):
         return provider
@@ -292,16 +292,16 @@ def test_cloud_template_task_list_is_forwarded_to_v3(monkeypatch):
         captured.update(kwargs)
         return FakeClient(), FakeUpstream()
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
     monkeypatch.setattr(
-        presenton_cloud_proxy,
-        "open_presenton_cloud_response",
+        t0_cloud_proxy,
+        "open_t0_cloud_response",
         open_response,
     )
 
     async def exercise():
-        response = await presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        response = await t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request(
                 "/api/v1/async-tasks",
                 method="GET",
@@ -323,12 +323,12 @@ def test_complete_presentation_is_extracted_from_split_sse_frames():
     buffer = bytearray(
         b'event: response\ndata: {"type":"complete","presentation":{"id":"'
     )
-    assert presenton_cloud_proxy._complete_presentations_from_sse(buffer) == []
+    assert t0_cloud_proxy._complete_presentations_from_sse(buffer) == []
 
     buffer.extend(
         b'00000000-0000-0000-0000-000000000001","slides":[]}}\n\n'
     )
-    assert presenton_cloud_proxy._complete_presentations_from_sse(buffer) == [
+    assert t0_cloud_proxy._complete_presentations_from_sse(buffer) == [
         {
             "id": "00000000-0000-0000-0000-000000000001",
             "slides": [],
@@ -341,15 +341,15 @@ def test_cloud_private_assets_require_the_oauth_subject_namespace():
     cloud_user_id = uuid.uuid4()
     provider = SimpleNamespace(subject=str(cloud_user_id))
 
-    assert presenton_cloud_proxy._cloud_asset_belongs_to_provider(
+    assert t0_cloud_proxy._cloud_asset_belongs_to_provider(
         f"/app_data/images/users/{cloud_user_id}/generated.png",
         provider,
     )
-    assert not presenton_cloud_proxy._cloud_asset_belongs_to_provider(
+    assert not t0_cloud_proxy._cloud_asset_belongs_to_provider(
         f"/app_data/images/users/{uuid.uuid4()}/generated.png",
         provider,
     )
-    assert not presenton_cloud_proxy._cloud_asset_belongs_to_provider(
+    assert not t0_cloud_proxy._cloud_asset_belongs_to_provider(
         "/app_data/images/generated.png",
         provider,
     )
@@ -395,23 +395,23 @@ def test_linked_request_is_forwarded_with_body_query_and_stream(monkeypatch):
         return provider
 
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def open_response(_session, **kwargs):
         captured.update(kwargs)
         return client, upstream
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
     monkeypatch.setattr(
-        presenton_cloud_proxy,
-        "open_presenton_cloud_response",
+        t0_cloud_proxy,
+        "open_t0_cloud_response",
         open_response,
     )
     monkeypatch.setattr(
-        presenton_cloud_proxy,
-        "get_presenton_oauth_issuer",
-        lambda: "https://api.presenton.test",
+        t0_cloud_proxy,
+        "get_t0_oauth_issuer",
+        lambda: "https://api.t0.test",
     )
 
     user_id = uuid.uuid4()
@@ -423,7 +423,7 @@ def test_linked_request_is_forwarded_with_body_query_and_stream(monkeypatch):
         return "standard"
 
     monkeypatch.setattr(
-        presenton_cloud_proxy,
+        t0_cloud_proxy,
         "get_local_presentation_generation_mode",
         generation_mode,
     )
@@ -435,16 +435,16 @@ def test_linked_request_is_forwarded_with_body_query_and_stream(monkeypatch):
         headers=[
             (b"authorization", b"Bearer local-session"),
             (b"cookie", b"session=local-secret"),
-            (b"x-presenton-desktop-token", b"private-desktop-token"),
+            (b"x-t0-desktop-token", b"private-desktop-token"),
             (b"host", b"localhost:5001"),
             (b"content-length", b"25"),
             (b"content-type", b"application/json"),
-            (b"x-presenton-client", b"open-source"),
+            (b"x-t0-client", b"open-source"),
         ],
     )
 
     async def exercise():
-        response = await presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        response = await t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             request,
             SimpleNamespace(),
             SimpleNamespace(id=user_id),
@@ -459,16 +459,16 @@ def test_linked_request_is_forwarded_with_body_query_and_stream(monkeypatch):
         b'data: {"status":"running"}\n\n'
         b'data: {"status":"complete"}\n\n'
     )
-    assert captured["provider_issuer"] == "https://api.presenton.test"
+    assert captured["provider_issuer"] == "https://api.t0.test"
     assert "user_id" not in captured
-    assert captured["issuer"] == "https://api.presenton.test"
+    assert captured["issuer"] == "https://api.t0.test"
     assert captured["method"] == "POST"
     assert captured["path"] == f"/api/v1/ppt/presentation/stream/{presentation_id}"
     assert captured["query_string"] == "mode=smart"
     assert captured["content"] == b'{"prompt":"Build a deck"}'
     assert captured["headers"] == {
         "content-type": "application/json",
-        "x-presenton-client": "open-source",
+        "x-t0-client": "open-source",
     }
     assert response.status_code == 200
     assert response.headers["content-type"] == "text/event-stream"
@@ -503,7 +503,7 @@ def test_cloud_create_is_saved_locally_before_response(monkeypatch):
             captured["client_closed"] = True
 
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def get_provider(_session, _issuer):
         return SimpleNamespace(
@@ -518,21 +518,21 @@ def test_cloud_create_is_saved_locally_before_response(monkeypatch):
     async def persist(owner, request_payload, cloud_payload):
         captured["persisted"] = (owner, request_payload, cloud_payload)
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
     monkeypatch.setattr(
-        presenton_cloud_proxy,
-        "open_presenton_cloud_response",
+        t0_cloud_proxy,
+        "open_t0_cloud_response",
         open_response,
     )
     monkeypatch.setattr(
-        presenton_cloud_proxy,
+        t0_cloud_proxy,
         "persist_cloud_presentation_created",
         persist,
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request(
                 "/api/v1/ppt/presentation/create",
                 body=b'{"content":"Build a deck","n_slides":5,"generation_mode":"smart"}',
@@ -571,7 +571,7 @@ def test_auth_disabled_cloud_create_uses_unowned_desktop_rows(monkeypatch):
             pass
 
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def get_provider(_session, _issuer):
         return SimpleNamespace(
@@ -586,17 +586,17 @@ def test_auth_disabled_cloud_create_uses_unowned_desktop_rows(monkeypatch):
     async def persist(owner, request_payload, cloud_payload):
         captured["persisted"] = (owner, request_payload, cloud_payload)
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
     monkeypatch.setattr(
-        presenton_cloud_proxy, "open_presenton_cloud_response", open_response
+        t0_cloud_proxy, "open_t0_cloud_response", open_response
     )
     monkeypatch.setattr(
-        presenton_cloud_proxy, "persist_cloud_presentation_created", persist
+        t0_cloud_proxy, "persist_cloud_presentation_created", persist
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request(
                 "/api/v1/ppt/presentation/create",
                 body=b'{"content":"Build a desktop deck","n_slides":3}',
@@ -636,7 +636,7 @@ def test_smart_create_is_adapted_to_cloud_v2(monkeypatch):
             pass
 
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def get_provider(_session, _issuer):
         return SimpleNamespace(
@@ -652,17 +652,17 @@ def test_smart_create_is_adapted_to_cloud_v2(monkeypatch):
     async def persist(*_args):
         pass
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
     monkeypatch.setattr(
-        presenton_cloud_proxy, "open_presenton_cloud_response", open_response
+        t0_cloud_proxy, "open_t0_cloud_response", open_response
     )
     monkeypatch.setattr(
-        presenton_cloud_proxy, "persist_cloud_presentation_created", persist
+        t0_cloud_proxy, "persist_cloud_presentation_created", persist
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request(
                 "/api/v1/ppt/presentation/create",
                 body=json.dumps(
@@ -705,7 +705,7 @@ def test_native_smart_create_keeps_cloud_v2_response(monkeypatch):
             pass
 
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def get_provider(_session, _issuer):
         return SimpleNamespace(
@@ -721,17 +721,17 @@ def test_native_smart_create_keeps_cloud_v2_response(monkeypatch):
     async def persist(owner, request_payload, response_payload):
         captured["persisted"] = (owner, request_payload, response_payload)
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
     monkeypatch.setattr(
-        presenton_cloud_proxy, "open_presenton_cloud_response", open_response
+        t0_cloud_proxy, "open_t0_cloud_response", open_response
     )
     monkeypatch.setattr(
-        presenton_cloud_proxy, "persist_cloud_presentation_created", persist
+        t0_cloud_proxy, "persist_cloud_presentation_created", persist
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request(
                 "/api/v2/ppt/presentation/generate-html/init",
                 body=json.dumps(
@@ -767,13 +767,13 @@ def test_native_smart_stream_does_not_depend_on_local_mode(monkeypatch):
         raise AssertionError("native v2 stream should already be known as smart")
 
     monkeypatch.setattr(
-        presenton_cloud_proxy,
+        t0_cloud_proxy,
         "get_local_presentation_generation_mode",
         unexpected_local_lookup,
     )
 
     resolved_id, mode = asyncio.run(
-        presenton_cloud_proxy._resolve_presentation_context(
+        t0_cloud_proxy._resolve_presentation_context(
             owner_id=uuid.uuid4(),
             path=f"/api/v2/ppt/presentation/stream/{presentation_id}",
             query_string="",
@@ -805,7 +805,7 @@ def test_cloud_chat_compatibility_path_maps_to_v3(monkeypatch):
             pass
 
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def get_provider(_session, _issuer):
         return SimpleNamespace(
@@ -821,19 +821,19 @@ def test_cloud_chat_compatibility_path_maps_to_v3(monkeypatch):
     async def generation_mode(_owner, _presentation):
         return "smart"
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
     monkeypatch.setattr(
-        presenton_cloud_proxy, "open_presenton_cloud_response", open_response
+        t0_cloud_proxy, "open_t0_cloud_response", open_response
     )
     monkeypatch.setattr(
-        presenton_cloud_proxy,
+        t0_cloud_proxy,
         "get_local_presentation_generation_mode",
         generation_mode,
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request(
                 "/api/v1/ppt/chat/conversations",
                 method="GET",
@@ -854,7 +854,7 @@ def test_cloud_chat_compatibility_path_maps_to_v3(monkeypatch):
 
 def test_selected_but_disconnected_provider_returns_clear_error(monkeypatch):
     async def get_settings(_session):
-        return {"LLM": "presenton"}
+        return {"LLM": "t0"}
 
     async def get_provider(_session, _issuer):
         return None
@@ -862,16 +862,16 @@ def test_selected_but_disconnected_provider_returns_clear_error(monkeypatch):
     async def unexpected_open(*_args, **_kwargs):
         raise AssertionError("Cloud request must not be opened for an unlinked user")
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_presenton_provider", get_provider)
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_t0_provider", get_provider)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
     monkeypatch.setattr(
-        presenton_cloud_proxy,
-        "open_presenton_cloud_response",
+        t0_cloud_proxy,
+        "open_t0_cloud_response",
         unexpected_open,
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request("/api/v1/ppt/presentation/create"),
             SimpleNamespace(),
             SimpleNamespace(id=uuid.uuid4()),
@@ -880,7 +880,7 @@ def test_selected_but_disconnected_provider_returns_clear_error(monkeypatch):
 
     assert response.status_code == 503
     assert response.body == (
-        b'{"detail":"Presenton is selected but the global provider is not connected"}'
+        b'{"detail":"T0 Office is selected but the global provider is not connected"}'
     )
 
 
@@ -891,15 +891,15 @@ def test_connected_provider_stays_local_when_not_selected(monkeypatch):
     async def unexpected_provider(*_args, **_kwargs):
         raise AssertionError("Provider credentials must not be read when unselected")
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
     monkeypatch.setattr(
-        presenton_cloud_proxy,
-        "get_presenton_provider",
+        t0_cloud_proxy,
+        "get_t0_provider",
         unexpected_provider,
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request("/api/v1/ppt/presentation/create"),
             SimpleNamespace(),
             SimpleNamespace(id=uuid.uuid4()),
@@ -916,19 +916,19 @@ def test_cloud_only_template_request_never_falls_back_to_local(monkeypatch):
     async def unexpected_provider(*_args, **_kwargs):
         raise AssertionError("Local templates must not satisfy a cloud-only request")
 
-    monkeypatch.setattr(presenton_cloud_proxy, "get_provider_settings", get_settings)
+    monkeypatch.setattr(t0_cloud_proxy, "get_provider_settings", get_settings)
     monkeypatch.setattr(
-        presenton_cloud_proxy,
-        "get_presenton_provider",
+        t0_cloud_proxy,
+        "get_t0_provider",
         unexpected_provider,
     )
 
     response = asyncio.run(
-        presenton_cloud_proxy.maybe_proxy_presenton_cloud_request(
+        t0_cloud_proxy.maybe_proxy_t0_cloud_request(
             _request(
                 "/api/v1/ppt/template/all",
                 method="GET",
-                query="page_size=100&presenton_cloud_only=true",
+                query="page_size=100&t0_cloud_only=true",
             ),
             SimpleNamespace(),
             SimpleNamespace(id=uuid.uuid4()),
@@ -936,4 +936,4 @@ def test_cloud_only_template_request_never_falls_back_to_local(monkeypatch):
     )
 
     assert response.status_code == 409
-    assert b"Presenton cloud templates" in response.body
+    assert b"T0 Office cloud templates" in response.body

@@ -17,9 +17,9 @@ export function getExportPackageRoot(): string {
   );
 }
 
-export function getPresentonAppRoot(): string {
+export function gett0AppRoot(): string {
   return (
-    process.env.PRESENTON_APP_ROOT?.trim() ||
+    process.env.T0_OFFICE_APP_ROOT?.trim() ||
     path.join(process.cwd(), "..", "..")
   );
 }
@@ -29,7 +29,7 @@ function extractSessionTokenFromCookieHeader(cookieHeader?: string): string | un
     return undefined;
   }
 
-  const match = cookieHeader.match(/(?:^|;\s*)presenton_session=([^;]+)/);
+  const match = cookieHeader.match(/(?:^|;\s*)t0_session=([^;]+)/);
   if (!match?.[1]) {
     return undefined;
   }
@@ -48,7 +48,7 @@ export async function bundledExportPackageAvailable(): Promise<boolean> {
     const root = getExportPackageRoot();
     await resolveExportEntrypoint(root);
     await fs.access(
-      path.join(root, "node_modules", "@presenton", "export-core", "dist", "index.js")
+      path.join(root, "node_modules", "@t0-office", "export-core", "dist", "index.js")
     );
     return true;
   } catch {
@@ -133,7 +133,7 @@ async function ensureExportFileReadable(filePath: string): Promise<void> {
 }
 
 /**
- * Runs the bundled @presenton/export-core task runner in an isolated process.
+ * Runs the bundled @t0-office/export-core task runner in an isolated process.
  */
 export async function runBundledPresentationExport(params: {
   presentationId: string;
@@ -154,7 +154,7 @@ async function runBundledPresentationExportLocked(params: {
   const cookieHeader = params.cookieHeader || desktopCookieHeader();
   const exportRoot = getExportPackageRoot();
   const entrypoint = await resolveExportEntrypoint(exportRoot);
-  const appRoot = getPresentonAppRoot();
+  const appRoot = gett0AppRoot();
 
   const nextjsUrl =
     process.env.NEXT_PUBLIC_URL?.trim() || "http://127.0.0.1";
@@ -173,7 +173,7 @@ async function runBundledPresentationExportLocked(params: {
     : basePptUrl;
 
   const tempBase =
-    process.env.TEMP_DIRECTORY?.trim() || path.join(os.tmpdir(), "presenton");
+    process.env.TEMP_DIRECTORY?.trim() || path.join(os.tmpdir(), "t0-office");
   await fs.mkdir(tempBase, { recursive: true });
   const workDir = await fs.mkdtemp(path.join(tempBase, "export-"));
   const exportTaskPath = path.join(workDir, "export_task.json");

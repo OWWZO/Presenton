@@ -21,7 +21,7 @@ def _request(*, headers: dict[str, str]) -> Request:
 
 def test_internal_session_token_wins_over_mcp_bearer_token():
     request = _request(
-        headers={"Authorization": "Bearer sk-presenton-api-key"}
+        headers={"Authorization": "Bearer sk-t0-api-key"}
     )
     request.state.internal_session_token = "middleware-generated-jwt"
 
@@ -35,7 +35,7 @@ def test_browser_cookie_wins_over_internal_and_bearer_tokens():
     request = _request(
         headers={
             "Cookie": cookie_header,
-            "Authorization": "Bearer sk-presenton-api-key",
+            "Authorization": "Bearer sk-t0-api-key",
         }
     )
     request.state.internal_session_token = "middleware-generated-jwt"
@@ -44,7 +44,7 @@ def test_browser_cookie_wins_over_internal_and_bearer_tokens():
 
 
 def test_desktop_header_authenticated_requests_supply_export_cookie(monkeypatch):
-    monkeypatch.setenv("PRESENTON_ELECTRON", "true")
-    monkeypatch.setenv("PRESENTON_DESKTOP_TOKEN", "a" * 64)
-    request = _request(headers={"x-presenton-desktop-token": "a" * 64})
-    assert build_export_cookie_header(request) == "presenton_desktop_session=" + "a" * 64
+    monkeypatch.setenv("T0_OFFICE_ELECTRON", "true")
+    monkeypatch.setenv("T0_OFFICE_DESKTOP_TOKEN", "a" * 64)
+    request = _request(headers={"x-t0-desktop-token": "a" * 64})
+    assert build_export_cookie_header(request) == "t0_desktop_session=" + "a" * 64

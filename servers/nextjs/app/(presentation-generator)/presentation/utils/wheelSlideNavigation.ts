@@ -1,4 +1,4 @@
-// Match the editor's trackpad gesture handling in presenton-nextjs.
+// Match the editor's trackpad gesture handling in t0-nextjs.
 const GESTURE_GAP_MS = 100;
 const RESTART_DELAY_MS = 60;
 const RESTART_ACCELERATION = 1.5;

@@ -26,8 +26,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv pip install --python /opt/venv/bin/python \
     "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
 ENV HF_HOME=/root/.cache/huggingface \
-    FASTEMBED_CACHE_PATH=/root/.cache/presenton/fastembed \
-    PRESENTON_FASTEMBED_ICON_CACHE_DIR=/root/.cache/presenton/fastembed-icons
+    FASTEMBED_CACHE_PATH=/root/.cache/T0办公/fastembed \
+    T0_OFFICE_FASTEMBED_ICON_CACHE_DIR=/root/.cache/T0办公/fastembed-icons
 # Warm FastEmbed caches into the image (not a BuildKit cache mount, or HF weights would be missing).
 RUN /opt/venv/bin/python scripts/warm_fastembed_cache.py
 RUN --network=none HF_HUB_OFFLINE=1 /opt/venv/bin/python scripts/warm_fastembed_cache.py
@@ -83,12 +83,12 @@ ARG CHROMIUM_SNAPSHOT=20260625T180000Z
 
 # LiteParse uses Node + @llamaindex/liteparse (same runner as Electron); OCR uses Tesseract.
 ENV APP_DATA_DIRECTORY=/app_data \
-    TEMP_DIRECTORY=/tmp/presenton \
+    TEMP_DIRECTORY=/tmp/T0办公 \
     EXPORT_PACKAGE_ROOT=/app/presentation-export \
-    PRESENTON_APP_ROOT=/app \
+    T0_OFFICE_APP_ROOT=/app \
     HF_HOME=/root/.cache/huggingface \
-    FASTEMBED_CACHE_PATH=/root/.cache/presenton/fastembed \
-    PRESENTON_FASTEMBED_ICON_CACHE_DIR=/root/.cache/presenton/fastembed-icons \
+    FASTEMBED_CACHE_PATH=/root/.cache/T0办公/fastembed \
+    T0_OFFICE_FASTEMBED_ICON_CACHE_DIR=/root/.cache/T0办公/fastembed-icons \
     PATH="/opt/venv/bin:${PATH}" \
     NODE_ENV=production \
     START_OLLAMA=false \
@@ -129,8 +129,8 @@ RUN mkdir -p /app_data/exports /app_data/images /app_data/uploads /app_data/font
 COPY --from=fastapi-builder /opt/venv /opt/venv
 COPY --from=fastapi-builder /app/servers/fastapi /app/servers/fastapi
 COPY --from=fastapi-builder /root/.cache/huggingface /root/.cache/huggingface
-COPY --from=fastapi-builder /root/.cache/presenton/fastembed /root/.cache/presenton/fastembed
-COPY --from=fastapi-builder /root/.cache/presenton/fastembed-icons /root/.cache/presenton/fastembed-icons
+COPY --from=fastapi-builder /root/.cache/T0办公/fastembed /root/.cache/T0办公/fastembed
+COPY --from=fastapi-builder /root/.cache/T0办公/fastembed-icons /root/.cache/T0办公/fastembed-icons
 COPY templates /app/templates
 
 COPY --from=assets-builder /app/package.json /app/package.json
@@ -140,14 +140,14 @@ COPY --from=assets-builder /app/scripts/sync-presentation-export.cjs /app/script
 COPY --from=assets-builder /app/scripts/export-permissions.cjs /app/scripts/export-permissions.cjs
 
 RUN test -f /app/presentation-export/runner.mjs \
-    && test -f /app/presentation-export/node_modules/@presenton/export-core/dist/index.js
+    && test -f /app/presentation-export/node_modules/@T0办公/export-core/dist/index.js
 
 COPY --from=nextjs-builder /app/servers/nextjs/.next-build/standalone/ /app/servers/nextjs/
 COPY --from=nextjs-builder /app/servers/nextjs/public /app/servers/nextjs/public
 COPY --from=nextjs-builder /app/servers/nextjs/.next-build/static /app/servers/nextjs/.next-build/static
 
 COPY start.js LICENSE NOTICE ./
-COPY scripts/presenton-terminal-banner.mjs /app/scripts/presenton-terminal-banner.mjs
+COPY scripts/T0办公-terminal-banner.mjs /app/scripts/T0办公-terminal-banner.mjs
 COPY scripts/user-config-env.cjs /app/scripts/user-config-env.cjs
 COPY scripts/run-node-script.mjs /app/scripts/run-node-script.mjs
 COPY nginx.conf /etc/nginx/nginx.conf

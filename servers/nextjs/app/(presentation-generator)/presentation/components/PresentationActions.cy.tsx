@@ -6,7 +6,7 @@ import "@/app/globals.css";
 import PresentationActions from "./PresentationActions";
 import type { ChatApiAdapter } from "./chat/chat-types";
 import type { ChatConversationSummary } from "../../services/api/chat";
-import { PRESENTON_BLANK_SLIDE_PROMPT_EVENT } from "../../_shared/blank-slide-prompt-event";
+import { t0_BLANK_SLIDE_PROMPT_EVENT } from "../../_shared/blank-slide-prompt-event";
 
 function Harness({ adapter }: { adapter: ChatApiAdapter }) {
   const [open, setOpen] = useState(false);
@@ -42,7 +42,7 @@ function submitBlankPrompt(prompt: string) {
   // StrictMode can defer the initial commit until after cy.mount resolves.
   cy.get('[aria-label="Editor tools"]').should("be.visible");
   cy.window().then((window) => {
-    window.dispatchEvent(new window.CustomEvent(PRESENTON_BLANK_SLIDE_PROMPT_EVENT, {
+    window.dispatchEvent(new window.CustomEvent(t0_BLANK_SLIDE_PROMPT_EVENT, {
       detail: { prompt, slideIndex: 1, promptKind: "blank" },
     }));
   });

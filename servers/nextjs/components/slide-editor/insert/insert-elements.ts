@@ -1453,10 +1453,10 @@ function makeInfographicElement(infographicType: InfographicType): SlideElement 
       data: {
         type: "org_chart",
         items: [
-          { id: "ceo", parent_id: null, heading: "Aarav Sharma", description: "Chief Executive Officer" },
-          { id: "coo", parent_id: "ceo", heading: "Nisha Kapoor", description: "Chief Operating Officer" },
-          { id: "cfo", parent_id: "ceo", heading: "Rohan Mehta", description: "Chief Financial Officer" },
-          { id: "cmo", parent_id: "ceo", heading: "Priya Malhotra", description: "Chief Marketing Officer" },
+          { id: "ceo", parent_id: null, heading: "Aarav Sharma", description: "Chief Executive t0r" },
+          { id: "coo", parent_id: "ceo", heading: "Nisha Kapoor", description: "Chief Operating t0r" },
+          { id: "cfo", parent_id: "ceo", heading: "Rohan Mehta", description: "Chief Financial t0r" },
+          { id: "cmo", parent_id: "ceo", heading: "Priya Malhotra", description: "Chief Marketing t0r" },
           { id: "operations", parent_id: "coo", heading: "Rohan Thapa", description: "Operations Manager" },
           { id: "product", parent_id: "cmo", heading: "Vikram Joshi", description: "Product Manager" },
           { id: "finance", parent_id: "cmo", heading: "Rahul Nair", description: "Finance Manager" },

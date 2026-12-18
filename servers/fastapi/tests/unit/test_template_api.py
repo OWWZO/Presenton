@@ -196,7 +196,7 @@ def _http_request(
     if forwarded_proto:
         headers.append((b"x-forwarded-proto", forwarded_proto.encode()))
     if mcp:
-        headers.append((b"x-presenton-mcp-request", b"1"))
+        headers.append((b"x-t0-mcp-request", b"1"))
     return Request(
         {
             "type": "http",
@@ -989,12 +989,12 @@ def test_list_templates_returns_paginated_summary():
 
 
 def test_list_templates_uses_configured_public_url_for_mcp(monkeypatch):
-    monkeypatch.setenv("PRESENTON_PUBLIC_URL", "https://public.example.com")
+    monkeypatch.setenv("T0_OFFICE_PUBLIC_URL", "https://public.example.com")
 
     response = asyncio.run(
         list_templates(
             request=_http_request(
-                forwarded_host="presenton-internal:80",
+                forwarded_host="t0-internal:80",
                 forwarded_proto="http",
                 mcp=True,
             ),

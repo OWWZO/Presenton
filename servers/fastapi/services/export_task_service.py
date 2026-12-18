@@ -162,7 +162,7 @@ class ExportTaskService:
         env["APP_DATA_DIRECTORY"] = app_data_directory
 
         temp_directory = get_temp_directory_env() or os.path.join(
-            tempfile.gettempdir(), "presenton"
+            tempfile.gettempdir(), "t0"
         )
         owner_id = get_current_owner_id()
         if owner_id is not None:
@@ -182,7 +182,7 @@ class ExportTaskService:
         os.makedirs(puppeteer_cache_directory, exist_ok=True)
         env["PUPPETEER_CACHE_DIR"] = puppeteer_cache_directory
 
-        if env.get("PRESENTON_ELECTRON", "").lower() == "true":
+        if env.get("T0_OFFICE_ELECTRON", "").lower() == "true":
             chromium_executable = (env.get("PUPPETEER_EXECUTABLE_PATH") or "").strip()
             if not chromium_executable or not os.path.isfile(chromium_executable):
                 raise HTTPException(
@@ -208,7 +208,7 @@ class ExportTaskService:
         package_entrypoint = os.path.join(
             self.export_dir,
             "node_modules",
-            "@presenton",
+            "@t0",
             "export-core",
             "dist",
             "index.js",
@@ -248,7 +248,7 @@ class ExportTaskService:
 
         allowed_roots = [
             get_app_data_directory_env(),
-            get_temp_directory_env() or os.path.join(tempfile.gettempdir(), "presenton"),
+            get_temp_directory_env() or os.path.join(tempfile.gettempdir(), "t0"),
         ]
         try:
             resolved = os.path.realpath(os.path.abspath(candidate))
@@ -277,12 +277,12 @@ class ExportTaskService:
 
     @staticmethod
     def _permission_roots() -> list[str | None]:
-        return [get_app_data_directory_env(), get_temp_directory_env() or os.path.join(tempfile.gettempdir(), "presenton")]
+        return [get_app_data_directory_env(), get_temp_directory_env() or os.path.join(tempfile.gettempdir(), "t0")]
 
     @staticmethod
     def _create_task_paths() -> tuple[str, str, str]:
         temp_root = get_temp_directory_env() or os.path.join(
-            tempfile.gettempdir(), "presenton"
+            tempfile.gettempdir(), "t0"
         )
         owner_id = get_current_owner_id()
         if owner_id is not None:

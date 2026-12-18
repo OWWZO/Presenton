@@ -51,7 +51,7 @@ async def clone_builtin_template(template: TemplateV2, session: AsyncSession) ->
     ):
         raise HTTPException(400, "Invalid built-in template ID")
 
-    app_data = Path(get_app_data_directory_env() or "/tmp/presenton")
+    app_data = Path(get_app_data_directory_env() or "/tmp/t0")
     source_root = (app_data / "templates").resolve()
     source = source_root / template.id / "static"
     if not source.resolve().is_relative_to(source_root):

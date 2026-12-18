@@ -352,12 +352,12 @@ class TestPresentationGenerationAPI:
                 task_id = task.id
 
             request = FakeRequest()
-            request.headers = {"X-Presenton-MCP-Request": "1"}
+            request.headers = {"X-T0办公-MCP-Request": "1"}
             try:
                 async with session_maker() as session:
                     with patch(
-                        "utils.mcp_public_urls.get_presenton_public_url",
-                        return_value="https://presenton.example",
+                        "utils.mcp_public_urls.get_t0_public_url",
+                        return_value="https://t0.example",
                     ):
                         response = await check_async_presentation_generation_status(
                             request=request,
@@ -375,7 +375,7 @@ class TestPresentationGenerationAPI:
         assert response["status"] == "pending"
         assert response["data"] == {
             "created_slides": 1,
-            "path": "https://presenton.example/app_data/deck.pptx",
+            "path": "https://t0.example/app_data/deck.pptx",
         }
         assert stored.data == {"created_slides": 1, "path": "/app_data/deck.pptx"}
 

@@ -1,4 +1,4 @@
-"""add global Presenton Cloud provider
+"""add global T0办公 Cloud provider
 
 Revision ID: c6e8f1a3b5d7
 Revises: f3a7c1d9e5b2
@@ -18,10 +18,10 @@ depends_on: str | Sequence[str] | None = None
 
 def upgrade() -> None:
     inspector = sa.inspect(op.get_bind())
-    if "presenton_cloud_provider" in inspector.get_table_names():
+    if "t0_cloud_provider" in inspector.get_table_names():
         return
     op.create_table(
-        "presenton_cloud_provider",
+        "t0_cloud_provider",
         sa.Column("id", sa.Integer(), nullable=False),
         sa.Column("issuer", sa.String(length=512), nullable=False),
         sa.Column("subject", sa.String(length=255), nullable=False),
@@ -36,5 +36,5 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     inspector = sa.inspect(op.get_bind())
-    if "presenton_cloud_provider" in inspector.get_table_names():
-        op.drop_table("presenton_cloud_provider")
+    if "t0_cloud_provider" in inspector.get_table_names():
+        op.drop_table("t0_cloud_provider")

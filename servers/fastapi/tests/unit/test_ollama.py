@@ -75,8 +75,8 @@ def test_list_models_returns_service_unavailable_when_ollama_is_unreachable(
     assert exc_info.value.status_code == 503
     assert exc_info.value.detail == (
         "Could not connect to Ollama at http://ollama.example:11434. "
-        "Make sure Ollama is running and reachable from Presenton. "
-        "When Presenton runs in Docker, use host.docker.internal instead of localhost."
+        "Make sure Ollama is running and reachable from T0办公. "
+        "When T0办公 runs in Docker, use host.docker.internal instead of localhost."
     )
 
 

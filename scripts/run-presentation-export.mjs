@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { runTask } from "@presenton/export-core";
+import { runTask } from "@T0办公/export-core";
 import { finalizeExportPermissions } from "./export-permissions.cjs";
 
 // Keep generated artifacts private until the owning service/proxy can read them.
@@ -43,7 +43,7 @@ function buildRunOptions(task, legacyTask) {
   const cookies = parseCookieHeader(legacyTask.cookieHeader);
   // Browser cookies cannot be scoped to a port. The desktop capability is
   // supplied below as an exact-origin header instead, including asset fetches.
-  if (cookies) delete cookies.presenton_desktop_session;
+  if (cookies) delete cookies.T0_OFFICE_desktop_session;
 
   const outputDirectory = appDataDirectory
     ? task.type === "export" || task.type === "html-to-any"
@@ -57,13 +57,13 @@ function buildRunOptions(task, legacyTask) {
       : [];
   // Export Chromium and Node asset downloads are outside Electron's session.
   // Never attach the desktop capability to arbitrary task/asset URLs.
-  const desktopToken = process.env.PRESENTON_DESKTOP_TOKEN;
-  if (process.env.PRESENTON_ELECTRON === "true" && desktopToken) {
-    for (const url of (process.env.PRESENTON_DESKTOP_ORIGINS || "").split(",")) {
+  const desktopToken = process.env.T0_OFFICE_DESKTOP_TOKEN;
+  if (process.env.T0_OFFICE_ELECTRON === "true" && desktopToken) {
+    for (const url of (process.env.T0_OFFICE_DESKTOP_ORIGINS || "").split(",")) {
       if (url) urlConfigs.push({
         url,
         match: "origin",
-        headers: { "x-presenton-desktop-token": desktopToken },
+        headers: { "x-t0-office-desktop-token": desktopToken },
       });
     }
   }

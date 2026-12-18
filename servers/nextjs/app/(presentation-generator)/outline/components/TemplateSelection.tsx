@@ -44,11 +44,11 @@ const TemplateSelection: React.FC<TemplateSelectionProps> = memo(
     onSelectTemplate,
     onCreateTemplate,
   }) {
-    const presentonCloudOnly = useSelector(
-      (state: RootState) => state.userConfig.llm_config.LLM === "presenton"
+    const t0CloudOnly = useSelector(
+      (state: RootState) => state.userConfig.llm_config.LLM === "t0-office"
     );
     const { defaultTemplates, customTemplates, loading, error } =
-      useTemplateSummaries({ presentonCloudOnly });
+      useTemplateSummaries({ t0CloudOnly });
 
     useEffect(() => {
       if (loading || !suggestedTemplate || selectedTemplateId) return;
@@ -151,7 +151,7 @@ const TemplateSelection: React.FC<TemplateSelectionProps> = memo(
           {suggestionNotice}
           <TemplateListSection label="Templates" selectionPage>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {!presentonCloudOnly && (
+              {!t0CloudOnly && (
                 <CreateCustomTemplate
                   selectionPage
                   onClick={onCreateTemplate}
@@ -171,7 +171,7 @@ const TemplateSelection: React.FC<TemplateSelectionProps> = memo(
         {suggestionNotice}
         <TemplateListSection label="Custom" selectionPage>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {!presentonCloudOnly && (
+            {!t0CloudOnly && (
               <CreateCustomTemplate
                 selectionPage
                 onClick={onCreateTemplate}

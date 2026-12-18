@@ -12,13 +12,13 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.v1.auth.config import get_or_create_auth_secret
-from models.sql.presenton_cloud_provider import PresentonCloudProvider
+from models.sql.t0_cloud_provider import T0办公CloudProvider
 from utils.datetime_utils import get_current_utc_datetime
 
 GLOBAL_PROVIDER_ID = 1
 
 
-class PresentonCloudError(RuntimeError):
+class T0办公CloudError(RuntimeError):
     def __init__(self, status_code: int, detail: str) -> None:
         super().__init__(detail)
         self.status_code = status_code
@@ -27,7 +27,7 @@ class PresentonCloudError(RuntimeError):
 
 def _token_cipher() -> Fernet:
     secret = get_or_create_auth_secret().encode("utf-8")
-    key = hashlib.sha256(b"presenton-oauth-credentials-v1:" + secret).digest()
+    key = hashlib.sha256(b"t0-oauth-credentials-v1:" + secret).digest()
     return Fernet(base64.urlsafe_b64encode(key))
 
 
@@ -41,9 +41,9 @@ def _decrypt_token(token: str | None) -> str | None:
     try:
         return _token_cipher().decrypt(token.encode("utf-8")).decode("utf-8")
     except (InvalidToken, ValueError) as exc:
-        raise PresentonCloudError(
+        raise T0办公CloudError(
             401,
-            "Stored Presenton credentials cannot be decrypted; reconnect the account",
+            "Stored T0办公 credentials cannot be decrypted; reconnect the account",
         ) from exc
 
 
@@ -53,7 +53,7 @@ def _as_utc(value: datetime) -> datetime:
     return value.astimezone(UTC)
 
 
-def has_cloud_credentials(provider: PresentonCloudProvider | None) -> bool:
+def has_cloud_credentials(provider: T0办公CloudProvider | None) -> bool:
     if (
         not provider
         or not provider.access_token_encrypted
@@ -66,22 +66,22 @@ def has_cloud_credentials(provider: PresentonCloudProvider | None) -> bool:
     )
 
 
-async def get_presenton_provider(
+async def get_t0_provider(
     session: AsyncSession,
     issuer: str,
     *,
     for_update: bool = False,
-) -> PresentonCloudProvider | None:
-    statement = select(PresentonCloudProvider).where(
-        PresentonCloudProvider.id == GLOBAL_PROVIDER_ID,
-        PresentonCloudProvider.issuer == issuer,
+) -> T0办公CloudProvider | None:
+    statement = select(T0办公CloudProvider).where(
+        T0办公CloudProvider.id == GLOBAL_PROVIDER_ID,
+        T0办公CloudProvider.issuer == issuer,
     )
     if for_update:
         statement = statement.with_for_update()
     return await session.scalar(statement)
 
 
-async def store_presenton_credentials(
+async def store_t0_credentials(
     session: AsyncSession,
     *,
     issuer: str,
@@ -89,14 +89,14 @@ async def store_presenton_credentials(
     email: str,
     access_token: str,
     expires_in: int,
-) -> PresentonCloudProvider:
+) -> T0办公CloudProvider:
     provider = await session.get(
-        PresentonCloudProvider,
+        T0办公CloudProvider,
         GLOBAL_PROVIDER_ID,
         with_for_update=True,
     )
     if provider is None:
-        provider = PresentonCloudProvider(
+        provider = T0办公CloudProvider(
             id=GLOBAL_PROVIDER_ID,
             issuer=issuer,
             subject=subject,
@@ -123,23 +123,23 @@ def _response_json(response: httpx.Response) -> dict[str, Any]:
     return payload if isinstance(payload, dict) else {}
 
 
-async def get_valid_presenton_access_token(
+async def get_valid_t0_access_token(
     session: AsyncSession,
     *,
     issuer: str,
-) -> tuple[str, PresentonCloudProvider]:
-    provider = await get_presenton_provider(session, issuer)
+) -> tuple[str, T0办公CloudProvider]:
+    provider = await get_t0_provider(session, issuer)
     if not has_cloud_credentials(provider):
-        raise PresentonCloudError(401, "Connect the global Presenton provider first")
+        raise T0办公CloudError(401, "Connect the global T0办公 provider first")
     assert provider is not None
 
     access_token = _decrypt_token(provider.access_token_encrypted)
     if not access_token:
-        raise PresentonCloudError(401, "Reconnect your Presenton account")
+        raise T0办公CloudError(401, "Reconnect your T0办公 account")
     return access_token, provider
 
 
-async def open_presenton_cloud_response(
+async def open_t0_cloud_response(
     session: AsyncSession,
     *,
     issuer: str,
@@ -150,7 +150,7 @@ async def open_presenton_cloud_response(
     content: bytes | None = None,
 ) -> tuple[httpx.AsyncClient, httpx.Response]:
     """Open a streaming cloud response with the global provider token."""
-    access_token, _provider = await get_valid_presenton_access_token(
+    access_token, _provider = await get_valid_t0_access_token(
         session,
         issuer=issuer,
     )
@@ -176,23 +176,23 @@ async def open_presenton_cloud_response(
             return client, response
         except httpx.HTTPError as exc:
             await client.aclose()
-            raise PresentonCloudError(
+            raise T0办公CloudError(
                 502,
-                "Could not connect to the Presenton cloud API",
+                "Could not connect to the T0办公 cloud API",
             ) from exc
 
     return await send(access_token)
 
 
-async def revoke_and_clear_presenton_provider(
+async def revoke_and_clear_t0_provider(
     session: AsyncSession,
-    provider: PresentonCloudProvider,
+    provider: T0办公CloudProvider,
     provider_request: Callable[..., Awaitable[httpx.Response]] | None = None,
 ) -> None:
     access_token: str | None
     try:
         access_token = _decrypt_token(provider.access_token_encrypted)
-    except PresentonCloudError:
+    except T0办公CloudError:
         access_token = None
 
     if access_token:

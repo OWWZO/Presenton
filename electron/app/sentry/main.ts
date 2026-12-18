@@ -47,7 +47,7 @@ function getRelease(): string {
     return process.env.SENTRY_RELEASE;
   }
 
-  return `presenton-electron@${app.getVersion()}`;
+  return `T0办公-electron@${app.getVersion()}`;
 }
 
 export function initMainSentry(): void {
@@ -117,7 +117,7 @@ export function setMainSentryRuntimeContext(context: MainSentryRuntimeContext): 
     if (context.cacheRecoveryMode) {
       Sentry.setTag("cache_recovery.mode", context.cacheRecoveryMode);
     }
-    Sentry.setContext("presenton", {
+    Sentry.setContext("T0办公", {
       profileHash: context.profileHash,
       cacheRecoveryStatus: context.cacheRecoveryStatus,
       cacheRecoveryMode: context.cacheRecoveryMode,
@@ -138,7 +138,7 @@ export function captureMainException(
   try {
     Sentry.withScope((scope) => {
       if (context) {
-        scope.setContext("presenton", context);
+        scope.setContext("T0办公", context);
       }
       Sentry.captureException(error);
     });
