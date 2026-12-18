@@ -28,7 +28,7 @@ jobs:
       - name: Extract version from filename
         run: |
           FILE=$(ls assets/ | head -n 1)
-          VERSION=$(echo "$FILE" | sed -E 's/^Presenton-(.+)\.(deb|dmg|exe|AppImage)$/\1/')
+          VERSION=$(echo "$FILE" | sed -E 's/^T0-Office-(.+)\.(deb|dmg|exe|AppImage)$/\1/')
           echo "Extracted version: $VERSION"
           echo "VERSION=$VERSION" >> $GITHUB_ENV
 
@@ -53,4 +53,4 @@ jobs:
       # 6. Upload to R2 (FINAL STEP)
       - name: Upload files to R2
         run: |
-          rclone copy assets r2:presenton-desktop/${{ env.VERSION }} --progress --transfers=8
+          rclone copy assets r2:T0-Office-desktop/${{ env.VERSION }} --progress --transfers=8

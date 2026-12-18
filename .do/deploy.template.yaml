@@ -1,12 +1,12 @@
 spec:
-  name: presenton
+  name: T0办公
   region: nyc
   services:
-    - name: presenton
+    - name: T0办公
       image:
         registry_type: GHCR
         registry: ghcr.io
-        repository: presenton/presenton
+        repository: T0办公/T0办公
         tag: latest
       http_port: 80
       instance_count: 1

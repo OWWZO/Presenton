@@ -49,7 +49,7 @@ test("application versions stay aligned", async () => {
   assert.equal(electronVersion.version, electronPackage.version);
   for (const downloadUrl of Object.values(electronVersion.downloads)) {
     assert.match(downloadUrl, new RegExp(`electron-v${electronPackage.version}/`));
-    assert.match(downloadUrl, new RegExp(`Presenton-${electronPackage.version}\\.`));
+    assert.match(downloadUrl, new RegExp(`T0-Office-${electronPackage.version}\\.`));
   }
 });
 
@@ -97,7 +97,7 @@ test("Docker and Electron use the same pinned presentation export", async () => 
 
 test("presentation export sync preserves a mounted runtime root", async (t) => {
   const runtimeRoot = await mkdtemp(
-    path.join(os.tmpdir(), "presenton-export-runtime-"),
+    path.join(os.tmpdir(), "T0-Office-export-runtime-"),
   );
   t.after(() => rm(runtimeRoot, { recursive: true, force: true }));
   await mkdir(path.join(runtimeRoot, "node_modules", "stale"), {

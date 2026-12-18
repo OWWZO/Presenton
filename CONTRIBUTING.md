@@ -1,15 +1,15 @@
-# Contributing to Presenton
+# 参与 T0办公开发
 
 Welcome! 🚀  
-Thanks for helping improve **Presenton — the open-source AI presentation generator.**
+感谢你参与改进 **T0办公 —— 本地优先的 AI 演示文稿平台**。
 
-## Quick Links
+## 快速链接
 
-- **GitHub:** https://github.com/presenton/presenton
-- **Docs:** https://docs.presenton.ai
-- **Website:** https://presenton.ai
-- **Discord:** https://discord.gg/9ZsKKxudNE
-- **X:** https://x.com/presentonai
+- **GitHub：** https://github.com/T0办公/T0办公
+- **文档：** https://docs.T0办公.ai
+- **项目主页：** https://T0办公.ai
+- **社区：** https://discord.gg/9ZsKKxudNE
+- **X：** https://x.com/T0办公ai
 
 ---
 
@@ -181,5 +181,5 @@ CODE_OF_CONDUCT.md
 
 ---
 
-Thanks for helping make **Presenton better for everyone.**
+感谢你让 **T0办公** 变得更好。
 ```

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./readme_assets/images/logo.png" alt="T0办公" width="180" />
+  <img src="./readme_assets/images/t0-office-logo.svg" alt="T0办公" width="180" />
 </p>
 
 <p align="center">
@@ -12,7 +12,6 @@
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=flat" alt="Apache 2.0" /></a>
   <a href="https://github.com/OWWZO/T0-Office"><img src="https://img.shields.io/github/stars/OWWZO/T0-Office?style=flat" alt="Stars" /></a>
-  <img src="https://img.shields.io/badge/Version-0.9.12--beta-purple?style=flat" alt="Version 0.9.12-beta" />
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat" alt="Platform" />
 </p>
 
@@ -20,13 +19,13 @@
 
 **T0办公（T0 Office）**是一款面向个人与中小团队的本地优先 AI 演示文稿平台。输入一句话、上传一份文档或基于已有 PPT，就能生成第一版可用演示文稿，再在可视化编辑器中反复修改，最终导出完全可编辑的 PPTX 或 PDF。
 
-项目名中的“T0”寓意把用户从零散素材和繁琐排版中解放出来，用最低的启动成本直接抵达“第一版可用演示文稿”。“T”也保留了对原开源项目模板能力的承接。
+项目名中的“T0”寓意把用户从零散素材和繁琐排版中解放出来，用最低的启动成本直接抵达“第一版可用演示文稿”。
 
 > **一句话定位：** 输入想法或文档，在本地生成一份好看、可改、可导出的演示文稿。
 
-本项目基于开源项目 [Presenton](https://github.com/presenton/presenton) 的课程实践定制版本，遵循原项目的 [Apache License 2.0](./LICENSE)。T0办公是该课程实践项目中使用的产品名称。
+T0办公由陈文主导设计与开发，围绕演示文稿创作中的真实痛点，设计了本地优先、模型自选、模板资产化和可视化编辑的一体化工作流。
 
-[▶ 查看产品演示](https://github.com/user-attachments/assets/93e541dc-8487-4dcf-a9a0-95ad5ca94453)
+[▶ 查看产品演示](./readme_assets/t0-office-demo.mp4)
 
 ## ✨ 产品特色
 
@@ -36,7 +35,7 @@
 - **生成不是终点**：所有生成结果都进入可视化编辑器，支持拖拽、缩放、改字、换图、图表编辑与 AI 对话改稿。
 - **可编辑交付**：导出可继续编辑的 PowerPoint（`.pptx`）与 PDF，而不是不可修改的图片快照。
 - **多端与可集成**：提供 Electron 桌面端、Docker 私有部署、REST API、异步任务、Webhook 与 MCP 服务。
-- **完全开源**：采用 Apache 2.0 许可证，源码可查看、修改和二次开发。
+- **源码开放**：项目按 Apache 2.0 许可证发布，便于查看、修改和二次开发。
 
 ## 🎯 目标用户
 
@@ -122,22 +121,22 @@ npm run dist
 docker compose up production
 ```
 
-浏览器打开 <http://localhost:5001>。如需更换端口，可设置 `PRESENTON_HTTP_HOST_PORT`，例如：
+浏览器打开 <http://localhost:5001>。如需更换端口，可设置 `T0办公_HTTP_HOST_PORT`，例如：
 
 ```bash
-PRESENTON_HTTP_HOST_PORT=8080 docker compose up production
+T0办公_HTTP_HOST_PORT=8080 docker compose up production
 ```
 
-也可以直接用官方上游镜像启动（镜像名仍为上游项目标识）：
+也可以直接使用已发布的 T0办公镜像：
 
 ```bash
-docker run -it --name t0-office -p 5001:80 -v "./app_data:/app_data" ghcr.io/presenton/presenton:latest
+docker run -it --name t0-office -p 5001:80 -v "./app_data:/app_data" ghcr.io/owwzo/t0-office:latest
 ```
 
 Windows PowerShell：
 
 ```powershell
-docker run -it --name t0-office -p 5001:80 -v "${PWD}\app_data:/app_data" ghcr.io/presenton/presenton:latest
+docker run -it --name t0-office -p 5001:80 -v "${PWD}\app_data:/app_data" ghcr.io/owwzo/t0-office:latest
 ```
 
 ### 方式三：分别启动前后端
@@ -160,22 +159,22 @@ python server.py
 
 ## ⚙️ 部署与配置
 
-项目的技术配置名沿用上游标识，以保证 Docker Compose、环境变量、数据库迁移与现有部署脚本继续可用。
+下表列出当前实际透传的环境变量。变量名是运行时接口的一部分，部署时应与配置文件保持一致。
 
 | 配置项 | 默认值 | 用途 |
 | --- | --- | --- |
-| `PRESENTON_PUBLIC_URL` | 空 | 面向浏览器的访问地址，用于生成下载、编辑和预览链接 |
+| `T0办公_PUBLIC_URL` | 空 | 面向浏览器的访问地址，用于生成下载、编辑和预览链接 |
 | `PRESENTATION_GENERATION_MODE` | `both` | 生成模式：`both`、`standard` 或 `smart` |
 | `LLM` | 空 | 文本模型提供商，如 `openai`、`deepseek`、`ollama`、`anthropic` 等 |
 | `IMAGE_PROVIDER` | 空 | 图像服务，如 `pexels`、`pixabay`、`gemini_flash`、`gpt-image-2`、`ollama` 兼容服务等 |
-| `PRESENTON_COMMUNITY_ENABLED` | `true` | 是否启用社区画廊；离线环境设为 `false` |
-| `PRESENTON_COMMUNITY_API_URL` | 官方社区 API | 社区画廊的数据来源 |
+| `T0办公_COMMUNITY_ENABLED` | `true` | 是否启用社区画廊；离线环境设为 `false` |
+| `T0办公_COMMUNITY_API_URL` | 官方社区 API | 社区画廊的数据来源 |
 | `DATABASE_URL` | 空 | 数据库地址；为空时使用 `app_data` 下的 SQLite |
 | `AUTH_USERNAME` / `AUTH_PASSWORD` | 空 | 首次启动时创建主管理员 |
 | `DISABLE_ANONYMOUS_TRACKING` | `false` | 设为 `true` 可关闭匿名统计 |
-| `PRESENTON_HTTP_HOST_PORT` | `5001` | Docker 宿主机端口 |
+| `T0办公_HTTP_HOST_PORT` | `5001` | Docker 宿主机端口 |
 
-完整环境变量表见上游项目的部署文档；本仓库的 `docker-compose.yml` 列出了当前实际透传的配置项。
+完整配置项可在 `docker-compose.yml` 中查看。
 
 ### 本地模型
 
@@ -188,7 +187,7 @@ docker run -it --name t0-office -p 5001:80 \
   -e IMAGE_PROVIDER="pexels" \
   -e PEXELS_API_KEY="your-key" \
   -v "./app_data:/app_data" \
-  ghcr.io/presenton/presenton:latest
+  ghcr.io/owwzo/t0-office:latest
 ```
 
 更多模型与图像服务配置可在应用内的设置页完成。
@@ -198,7 +197,7 @@ docker run -it --name t0-office -p 5001:80 \
 - 首个注册账号成为主管理员，可在 **Admin → Users** 中创建、重置或移除其他账号。
 - 每个账号拥有私有工作区，演示文稿、模板、任务和上传文件彼此隔离。
 - 管理员可在 **Admin → API keys** 中创建用户级 API Key。
-- 离线或受控网络环境建议设置 `PRESENTON_COMMUNITY_ENABLED=false`。
+- 离线或受控网络环境建议设置 `T0办公_COMMUNITY_ENABLED=false`。
 
 ## 🔌 API 与 MCP
 
@@ -211,7 +210,7 @@ T0办公提供 REST API 与 MCP（Streamable HTTP）端点。启用认证后，R
       "url": "http://localhost:5001/mcp",
       "type": "http",
       "headers": {
-        "Authorization": "Bearer sk-presenton-YOUR_KEY"
+        "Authorization": "Bearer sk-T0办公-YOUR_KEY"
       }
     }
   }
@@ -223,7 +222,7 @@ T0办公提供 REST API 与 MCP（Streamable HTTP）端点。启用认证后，R
 ```bash
 curl \
   -X POST http://localhost:5001/api/v1/ppt/presentation/generate \
-  -H "Authorization: Bearer sk-presenton-YOUR_KEY" \
+  -H "Authorization: Bearer sk-T0办公-YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "content": "人工智能课程期末汇报",
@@ -234,7 +233,7 @@ curl \
   }'
 ```
 
-API Key 的前缀和环境变量名属于运行协议的一部分，目前仍沿用上游标识；这不影响产品名称显示为 T0办公。
+API Key 的前缀属于运行协议的一部分，部署和调用时应保持一致。
 
 ## 📁 项目结构
 
@@ -249,17 +248,6 @@ T0办公/
 └── docker-compose.yml    # 本地私有部署配置
 ```
 
-## 👥 课程项目团队
-
-| 成员 | 分工 |
-| --- | --- |
-| 肖扬 | 需求分析 |
-| 王翊嘉 | 架构设计 |
-| 王文正 | 后端开发 |
-| 何广奇 | 前端开发 |
-
-本项目对应《人机交互与设计心理学》课程期末综合实践，报告版本为 `0.9.12-beta`。
-
 ## 📄 许可证
 
-本项目基于 [Presenton](https://github.com/presenton/presenton) 定制，继续使用 [Apache License 2.0](./LICENSE)。
+T0办公依据 [Apache License 2.0](./LICENSE) 发布；第三方组件的版权与许可声明随项目一并保留。
